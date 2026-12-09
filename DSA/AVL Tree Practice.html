@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AVL Tree Practice</title>
+<meta name="claude:search" content="Step-by-step AVL tree practice tool. Insert values one at a time, click any node to see its balance factor, guess the rotation case (LL, RR, LR, RL), and watch colored arrows show how to rotate. Also has a branching factor check with left subtree red and right subtree green.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--mut:#6b6b66;--card:#fff;--bd:#dcdcd4;--node:#e8e8e0;--red:#d93a3a;--green:#2e9e4f;--acc:#3b5bdb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17171a;--fg:#ececea;--mut:#9a9a95;--card:#212126;--bd:#38383f;--node:#34343b;--red:#ff6b6b;--green:#4cd27a;--acc:#7c93ff}}
+:root[data-theme="dark"]{--bg:#17171a;--fg:#ececea;--mut:#9a9a95;--card:#212126;--bd:#38383f;--node:#34343b;--red:#ff6b6b;--green:#4cd27a;--acc:#7c93ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:20px}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px}
+p.s{margin:0 0 14px;color:var(--mut);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+input[type=text]{flex:1;min-width:200px;padding:10px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg);font-size:16px}
+button{padding:9px 13px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg);font-size:14px;cursor:pointer}
+button.p{background:var(--acc);border-color:var(--acc);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+.case{font-weight:700;color:#fff;border:0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px;overflow-x:auto}
+svg{display:block;margin:0 auto;max-width:100%}
+.info{margin-top:12px;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--card);font-size:14px;min-height:56px}
+.r{color:var(--red);font-weight:600}.g{color:var(--green);font-weight:600}
+label{font-size:14px;color:var(--mut)}
+.node{cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>AVL Tree Practice</h1>
+<p class="s">Insert one value at a time. Click any node to see its balance factor.</p>
+<div class="row">
+<input type="text" id="seq" value="30, 20, 10, 40, 50, 25, 5, 22" aria-label="Sequence">
+<button class="p" id="load">Load sequence</button>
+<button id="reset">Reset</button>
+</div>
+<div class="row">
+<button class="p" id="step">Insert next</button>
+<button id="rotate" disabled>Rotate</button>
+<button id="bf">Branching factor</button>
+<label><input type="checkbox" id="prac" checked> Guess the case first</label>
+</div>
+<div class="row" id="guess" style="display:none">
+<span style="font-size:14px">Which case?</span>
+<button class="case" data-c="LL" style="background:#3b82f6">LL</button>
+<button class="case" data-c="RR" style="background:#d97706">RR</button>
+<button class="case" data-c="LR" style="background:#a855f7">LR</button>
+<button class="case" data-c="RL" style="background:#0d9488">RL</button>
+</div>
+<div class="card"><svg id="svg" viewBox="0 0 600 100" height="100"></svg></div>
+<div class="info" id="info">Load a sequence, then press Insert next.</div>
+</div>
+<script>
+const COL={LL:'#3b82f6',RR:'#d97706',LR:'#a855f7',RL:'#0d9488'};
+const NAME={LL:'Left-Left → one right rotation',RR:'Right-Right → one left rotation',LR:'Left-Right → left rotate child, then right rotate',RL:'Right-Left → right rotate child, then left rotate'};
+let root=null,queue=[],pend=null,revealed=false,sel=null,showBF=false;
+const H=n=>n?n.h:0,bal=n=>n?H(n.l)-H(n.r):0;
+const cnt=n=>n?1+cnt(n.l)+cnt(n.r):0,inner=n=>!n?0:((n.l||n.r)?1:0)+inner(n.l)+inner(n.r);
+function rec(n){if(!n)return;rec(n.l);rec(n.r);n.h=1+Math.max(H(n.l),H(n.r))}
+function bst(n,k){if(!n)return{k,l:null,r:null,h:1};if(k<n.k)n.l=bst(n.l,k);else if(k>n.k)n.r=bst(n.r,k);return n}
+function rotR(y){const x=y.l;y.l=x.r;x.r=y;return x}
+function rotL(x){const y=x.r;x.r=y.l;y.l=x;return y}
+function findBad(n){if(!n)return null;return findBad(n.l)||findBad(n.r)||(Math.abs(bal(n))>1?n:null)}
+function kind(z){if(bal(z)>1)return bal(z.l)>=0?'LL':'LR';return bal(z.r)<=0?'RR':'RL'}
+function fix(n,z,t){if(!n)return n;if(n===z){
+  if(t==='LL')return rotR(n);if(t==='RR')return rotL(n);
+  if(t==='LR'){n.l=rotL(n.l);return rotR(n)}n.r=rotR(n.r);return rotL(n)}
+  n.l=fix(n.l,z,t);n.r=fix(n.r,z,t);return n}
+const $=id=>document.getElementById(id);
+function info(t){$('info').innerHTML=t}
+function ui(){
+  $('step').disabled=!!pend||!queue.length;
+  $('rotate').disabled=!(pend&&revealed);
+  $('guess').style.display=pend&&!revealed?'flex':'none';
+}
+$('load').onclick=()=>{root=null;pend=null;revealed=false;sel=null;showBF=false;
+  queue=$('seq').value.split(/[\s,]+/).filter(Boolean).map(Number).filter(x=>!isNaN(x));
+  draw();ui();info(queue.length+' values queued. Press Insert next.')};
+$('reset').onclick=()=>$('load').click();
+$('step').onclick=()=>{
+  showBF=false;const k=queue.shift();
+  if(cnt(root)&&find(root,k)){info(k+' is already in the tree, skipped.');ui();return}
+  root=bst(root,k);rec(root);const z=findBad(root);sel=null;
+  if(z){pend={z:z,t:kind(z)};revealed=!$('prac').checked;
+    draw();ui();
+    info(revealed?revealMsg():'Inserted <b>'+k+'</b>. Node <b>'+z.k+'</b> has BF '+bal(z)+' (outside −1…1). Which rotation case is it?')}
+  else{pend=null;draw();ui();info('Inserted <b>'+k+'</b>. All balance factors are within −1…1. '+(queue.length?queue.length+' left.':'Queue finished.'))}};
+function find(n,k){return n&&(n.k===k||find(k<n.k?n.l:n.r,k))}
+function revealMsg(){const c=pend.t;return '<b style="color:'+COL[c]+'">'+c+'</b> at node <b>'+pend.z.k+'</b>: '+NAME[c]+'. Press Rotate.'}
+document.querySelectorAll('.case').forEach(b=>b.onclick=()=>{
+  if(!pend)return;
+  if(b.dataset.c===pend.t){revealed=true;draw();ui();info('Correct! '+revealMsg())}
+  else info('Not '+b.dataset.c+'. Hint: BF of node '+pend.z.k+' is '+bal(pend.z)+' ('+(bal(pend.z)>0?'left':'right')+'-heavy). Check its heavy child’s BF ('+bal(bal(pend.z)>0?pend.z.l:pend.z.r)+').')});
+$('rotate').onclick=()=>{const c=pend.t;root=fix(root,pend.z,c);rec(root);pend=null;sel=null;showBF=false;revealed=false;draw();ui();
+  info('Applied '+c+' rotation. Tree is balanced again. '+(queue.length?queue.length+' left.':'Queue finished.'))};
+$('bf').onclick=()=>{if(!root)return;const g=$('svg').querySelector('.node[data-k="'+(sel||root).k+'"]');if(g)g.onclick()};
+function arc(cx,cy,cw,c,lbl){
+  const R=33,a=Math.PI/180,p=d=>[cx+R*Math.cos(d*a),cy+R*Math.sin(d*a)];
+  const s=cw?p(-150):p(-30),e=cw?p(-30):p(-150);
+  return '<path d="M'+s[0]+' '+s[1]+' A'+R+' '+R+' 0 0 '+(cw?1:0)+' '+e[0]+' '+e[1]+'" fill="none" stroke="'+c+'" stroke-width="3" marker-end="url(#m'+c.slice(1)+')"/>'
+   +'<text x="'+cx+'" y="'+(cy-R-6)+'" text-anchor="middle" font-size="11" font-weight="700" fill="'+c+'">'+lbl+'</text>'}
+function draw(){
+  const svg=$('svg');
+  if(!root){svg.innerHTML='';svg.setAttribute('viewBox','0 0 600 100');svg.setAttribute('height',100);return}
+  let i=0;
+  (function w(n,d){if(!n)return;w(n.l,d+1);n.x=i++;n.d=d;w(n.r,d+1)})(root,0);
+  (function t(n,s){if(!n)return;n.s=s;t(n.l,s);t(n.r,s)})(root,'');
+  if(showBF&&sel){(function t(n,s){if(!n)return;n.s=s;t(n.l,s);t(n.r,s)})(sel.l,'L');(function t(n,s){if(!n)return;n.s=s;t(n.l,s);t(n.r,s)})(sel.r,'R')}
+  const all=[];(function c(n){if(!n)return;all.push(n);c(n.l);c(n.r)})(root);
+  const gx=58,gy=82,m=44,W=Math.max(600,i*gx+m*2),Hh=(H(root))*gy+m+30;
+  svg.setAttribute('viewBox','0 0 '+W+' '+Hh);svg.setAttribute('height',Math.min(Hh,560));svg.setAttribute('width',W>900?W:'100%');
+  const X=n=>m+n.x*gx,Y=n=>m+22+n.d*gy;
+  // nodes involved in rotation
+  const inv=new Map();let cc=null;
+  if(pend&&revealed){cc=COL[pend.t];const z=pend.z,t=pend.t,y=t[0]==='L'?z.l:z.r,x=t==='LR'?y.r:t==='RL'?y.l:(t==='LL'?y.l:y.r);
+    [z,y,x].forEach(n=>n&&inv.set(n,1));}
+  let o='<defs>'+Object.values(COL).map(c=>'<marker id="m'+c.slice(1)+'" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="'+c+'"/></marker>').join('')+'</defs>';
+  all.forEach(n=>[n.l,n.r].forEach(c=>{if(!c)return;
+    let col='var(--mut)';if(showBF&&c.s)col=c.s==='L'?'var(--red)':'var(--green)';
+    if(inv.has(n)&&inv.has(c))col=cc;
+    o+='<line x1="'+X(n)+'" y1="'+Y(n)+'" x2="'+X(c)+'" y2="'+Y(c)+'" stroke="'+col+'" stroke-width="'+(col===cc?4:2)+'"/>'}));
+  all.forEach(n=>{
+    let fill='var(--node)',st='var(--mut)',tx='var(--fg)',sw=2;
+    if(showBF&&n.s){fill=n.s==='L'?'var(--red)':'var(--green)';st=fill;tx='#fff'}
+    if(inv.has(n)){fill=cc;st=cc;tx='#fff'}
+    if(pend&&n===pend.z&&!revealed){st='var(--red)';sw=4}
+    if(n===sel){st='var(--acc)';sw=4}
+    const b=bal(n),bad=Math.abs(b)>1;
+    o+='<g class="node" data-k="'+n.k+'"><circle cx="'+X(n)+'" cy="'+Y(n)+'" r="20" fill="'+fill+'" stroke="'+st+'" stroke-width="'+sw+'"/>'
+     +'<text x="'+X(n)+'" y="'+(Y(n)+5)+'" text-anchor="middle" font-size="14" font-weight="700" fill="'+tx+'">'+n.k+'</text>'
+     +'<text x="'+X(n)+'" y="'+(Y(n)+38)+'" text-anchor="middle" font-size="11" font-weight="'+(bad?700:400)+'" fill="'+(bad?'var(--red)':'var(--mut)')+'">h'+n.h+' · bf '+(b>0?'+':'')+b+'</text></g>'});
+  if(pend&&revealed){const z=pend.z,t=pend.t,y=t[0]==='L'?z.l:z.r;
+    if(t==='LL')o+=arc(X(z),Y(z),true,cc,'rotate right');
+    if(t==='RR')o+=arc(X(z),Y(z),false,cc,'rotate left');
+    if(t==='LR')o+=arc(X(y),Y(y),false,cc,'1: left')+arc(X(z),Y(z),true,cc,'2: right');
+    if(t==='RL')o+=arc(X(y),Y(y),true,cc,'1: right')+arc(X(z),Y(z),false,cc,'2: left')}
+  svg.innerHTML=o;
+  svg.querySelectorAll('.node').forEach(g=>g.onclick=()=>{
+    const n=(function f(n,k){return !n?null:n.k===k?n:f(n.l,k)||f(n.r,k)})(root,+g.dataset.k);
+    sel=n;showBF=true;draw();const b=bal(n),c=(n.l?1:0)+(n.r?1:0);
+    info('Node <b>'+n.k+'</b>: <b>branching factor = '+c+'</b> (max 2). <span class="r">Red = left subtree ('+cnt(n.l)+' nodes)</span> · <span class="g">Green = right subtree ('+cnt(n.r)+' nodes)</span>.<br>Height = 1 + max('+H(n.l)+', '+H(n.r)+') = <b>'+n.h+'</b>'+(n===root?' (full tree)':'')+' · Balance factor = '+H(n.l)+' − '+H(n.r)+' = <b>'+b+'</b> '+(Math.abs(b)>1?'<span class="r">(unbalanced, '+(b>0?'left':'right')+'-heavy)</span>':'(balanced)'))});
+}
+$('load').click();
+</script>
+</body>
+</html>
