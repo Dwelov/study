@@ -1,0 +1,2065 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OFFER ENGINE // Agentic AI Hiring &amp; Execution OS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#090C10',
+              900: '#11161D',
+              800: '#1E2633',
+              700: '#2D3748',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #2D3748; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #10B981; }
+
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-enter {
+      animation: pageEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes pulseUrgent {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); }
+    }
+    .timer-urgent {
+      animation: pulseUrgent 1.4s infinite;
+    }
+
+    .ring-transition {
+      transition: stroke-dashoffset 450ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#090C10] dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-300">
+
+  <!-- TOP HEADER & NAVIGATION -->
+  <header class="sticky top-0 z-50 border-b border-slate-200 dark:border-[#1E2633] bg-white/90 dark:bg-[#090C10]/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand & Boot Badge -->
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="#/hub" class="flex items-center gap-2.5 group focus:outline-none">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-500 group-hover:bg-emerald-500 group-hover:text-slate-950 transition-colors shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <div class="truncate">
+              <span class="font-extrabold tracking-tight text-sm sm:text-base block leading-tight">OFFER ENGINE</span>
+              <span class="font-mono text-[10px] sm:text-[11px] text-emerald-600 dark:text-[#00E599] block leading-tight truncate">AGENTIC AI HIRING &amp; EXECUTION OS</span>
+            </div>
+          </a>
+          <span class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-600 dark:text-[#00E599] border border-emerald-500/25">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            SYS.READY // 4-GATE FILTER ACTIVE
+          </span>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <nav id="desktop-nav" class="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+          <a href="#/hub" data-route="/hub" class="nav-link px-3 py-2 rounded-xl text-sm font-medium transition-all">1. Command Hub</a>
+          <a href="#/arena" data-route="/arena" class="nav-link px-3 py-2 rounded-xl text-sm font-medium transition-all">2. Coding Arena</a>
+          <a href="#/diagnostic" data-route="/diagnostic" class="nav-link px-3 py-2 rounded-xl text-sm font-medium transition-all">3. Skip-Basics Matrix</a>
+          <a href="#/outreach" data-route="/outreach" class="nav-link px-3 py-2 rounded-xl text-sm font-medium transition-all">4. Proof &amp; Outreach</a>
+          <a href="#/sprints" data-route="/sprints" class="nav-link px-3 py-2 rounded-xl text-sm font-medium transition-all">5. 12-Week Sprints</a>
+        </nav>
+
+        <!-- Right Status + Theme + Mobile Toggle -->
+        <div class="flex items-center gap-2 shrink-0">
+          <div id="crunch-header-badge" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-600 dark:text-amber-400 font-mono text-xs font-semibold">
+            <span>CRUNCH MODE: 90M</span>
+          </div>
+
+          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#11161D] border border-slate-200 dark:border-[#1E2633] font-mono text-xs">
+            <span class="text-slate-500 dark:text-slate-400">OFFER ODDS:</span>
+            <span id="header-offer-score" class="text-emerald-600 dark:text-[#00E599] font-bold">0%</span>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button id="theme-toggle-btn" type="button" title="Toggle Dark/Light Theme" class="p-2.5 rounded-xl border border-slate-200 dark:border-[#1E2633] bg-slate-100 dark:bg-[#11161D] text-slate-700 dark:text-slate-300 hover:border-emerald-500/50 transition-colors">
+            <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl border border-slate-200 dark:border-[#1E2633] bg-slate-100 dark:bg-[#11161D] text-slate-700 dark:text-slate-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav" class="hidden lg:hidden border-t border-slate-200 dark:border-[#1E2633] bg-white dark:bg-[#11161D] px-4 pt-2 pb-4 space-y-1">
+      <a href="#/hub" data-route="/hub" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium">1. Command Hub &amp; Bandwidth Allocator</a>
+      <a href="#/arena" data-route="/arena" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium">2. No-Autocomplete Coding Arena</a>
+      <a href="#/diagnostic" data-route="/diagnostic" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium">3. Skip-the-Basics Diagnostic Matrix</a>
+      <a href="#/outreach" data-route="/outreach" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium">4. Proof-of-Work &amp; Outreach Engine</a>
+      <a href="#/sprints" data-route="/sprints" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium">5. 12-Week Adaptive Execution Roadmap</a>
+    </div>
+  </header>
+
+  <!-- NON-BLOCKING TOAST CONTAINER -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- CUSTOM CONFIRMATION MODAL (No alert/confirm) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E2633] rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <h3 id="modal-title" class="text-lg font-bold mb-2">Confirm Reset</h3>
+      <p id="modal-body" class="text-sm text-slate-600 dark:text-slate-400 mb-6"></p>
+      <div class="flex justify-end gap-3">
+        <button id="modal-cancel" type="button" class="px-4 py-2 rounded-xl text-sm font-medium border border-slate-300 dark:border-[#1E2633] hover:bg-slate-100 dark:hover:bg-[#1E2633] transition-colors">Cancel</button>
+        <button id="modal-confirm" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-500 text-white transition-colors">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN ROUTE CONTAINER -->
+  <main id="app-root" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8"></main>
+
+  <!-- PERSISTENT FOOTER -->
+  <footer class="border-t border-slate-200 dark:border-[#1E2633] bg-white dark:bg-[#090C10] mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-xs font-mono text-slate-500 dark:text-slate-400">
+        OFFER ENGINE v2.6 &bull; 50% Build/Evals &bull; 25% Timed Python &bull; 15% System Design &bull; 10% Distribution
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button id="footer-export-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-slate-100 dark:bg-[#11161D] border border-slate-300 dark:border-[#1E2633] hover:border-emerald-500 text-slate-800 dark:text-slate-200 transition-colors">
+          Export State (JSON)
+        </button>
+        <label class="px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-slate-100 dark:bg-[#11161D] border border-slate-300 dark:border-[#1E2633] hover:border-sky-500 text-slate-800 dark:text-slate-200 transition-colors cursor-pointer">
+          Import JSON
+          <input id="footer-import-input" type="file" accept=".json" class="hidden" />
+        </label>
+        <button id="footer-reset-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-rose-500/10 border border-rose-500/30 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 transition-colors">
+          Reset All
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. PERSISTENT STATE STORE
+    // =========================================================================
+    const STORAGE_KEY = 'offer_engine_agentic_os_v1';
+
+    const DEFAULT_STATE = {
+      theme: 'dark',
+      dailyHours: 3.0,
+      targetTrack: 'Remote AI Startups',
+      crunchMode: false,
+
+      // Coding Arena
+      selectedProblemId: 1,
+      solvedProblems: [],
+      scratchpads: {},
+      rubricChecks: {}, // { [problemId]: { complexity: bool, edgeCases: bool, naming: bool, outLoud: bool } }
+
+      // Diagnostic Matrix
+      masteredBasics: [], // array of domain IDs
+      completedUpgrades: [], // array of upgrade item IDs
+
+      // Outreach & Proof-of-Work
+      completedDrops: [],
+      outreachForm: {
+        recipientName: 'Alex Rivera',
+        companyName: 'Vektor AI',
+        recipientRole: 'Founder / CTO',
+        hardMetric: 'cut p95 multi-step agent latency by 44% using semantic caching and built a 50-case automated claim-level eval harness (<1.8% hallucination rate)',
+        repoLink: 'https://github.com/yourhandle/citation-locked-agent'
+      },
+      crmLeads: [
+        { id: 'lead-1', company: 'Anthropic Ecosystem Startup', contact: 'Founding AI Eng', channel: 'X / Twitter DM', stage: 'Proof Sent', nextAction: '2026-12-12' },
+        { id: 'lead-2', company: 'Enterprise Workflow AI', contact: 'VP Engineering', channel: 'Direct Email', stage: 'Target', nextAction: '2026-12-14' }
+      ],
+
+      // 12-Week Sprints
+      completedSprintTasks: [],
+      sprintNotes: {},
+      sprintFilterPhase: 'all',
+      sprintFilterTag: 'all'
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(saved);
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+          ...parsed,
+          outreachForm: { ...DEFAULT_STATE.outreachForm, ...(parsed.outreachForm || {}) }
+        };
+      } catch (err) {
+        console.error('State load error:', err);
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateGlobalTelemetry();
+      } catch (err) {
+        console.error('State save error:', err);
+      }
+    }
+
+    // =========================================================================
+    // 2. CURATED DOMAIN DATASETS
+    // =========================================================================
+
+    // --- 10 LIVE CODING PROBLEMS (No-Autocomplete Interview Simulation) ---
+    const CODING_PROBLEMS = [
+      {
+        id: 1,
+        title: 'Sliding Window Token & Request Rate Limiter',
+        difficulty: 'Medium',
+        pattern: 'Sliding Window / Deque',
+        prompt: 'Design an in-memory multi-tenant rate limiter for an LLM API gateway. Each tenant has a maximum request quota (max_requests) and a maximum token quota (max_tokens) within a rolling window of window_seconds. Implement allow_request(tenant_id: str, timestamp: float, tokens: int) -> bool which returns True and records the usage only if BOTH the request count and total tokens in (timestamp - window_seconds, timestamp] do not exceed the limits.',
+        example: 'limiter = TokenRateLimiter(window_seconds=60, max_requests=2, max_tokens=1000)\nlimiter.allow_request("t1", 10.0, 600) -> True\nlimiter.allow_request("t1", 25.0, 500) -> False  # 600 + 500 > 1000 tokens\nlimiter.allow_request("t1", 71.0, 500) -> True   # t=10.0 expired (>60s ago)',
+        edgeCases: [
+          'A single request whose tokens > max_tokens must immediately return False without mutating state.',
+          'Expired entries at the front of the deque must be evicted BEFORE checking capacity.',
+          'Boundary condition: timestamps <= timestamp - window_seconds are expired.'
+        ],
+        hint: 'Maintain a collections.deque of (timestamp, tokens) tuples and a running token_sum per tenant_id. On each call, popleft() while deque[0][0] <= timestamp - window_seconds and subtract expired tokens from token_sum.',
+        solution: `from collections import defaultdict, deque\nfrom typing import Deque, Dict, Tuple\n\nclass TokenRateLimiter:\n    def __init__(self, window_seconds: float, max_requests: int, max_tokens: int):\n        self.window = window_seconds\n        self.max_requests = max_requests\n        self.max_tokens = max_tokens\n        self.logs: Dict[str, Deque[Tuple[float, int]]] = defaultdict(deque)\n        self.token_sums: Dict[str, int] = defaultdict(int)\n\n    def allow_request(self, tenant_id: str, timestamp: float, tokens: int) -> bool:\n        if tokens > self.max_tokens or self.max_requests <= 0:\n            return False\n\n        q = self.logs[tenant_id]\n        cutoff = timestamp - self.window\n\n        # Evict expired events outside rolling window\n        while q and q[0][0] <= cutoff:\n            _, old_tokens = q.popleft()\n            self.token_sums[tenant_id] -= old_tokens\n\n        if len(q) + 1 > self.max_requests:\n            return False\n        if self.token_sums[tenant_id] + tokens > self.max_tokens:\n            return False\n\n        q.append((timestamp, tokens))\n        self.token_sums[tenant_id] += tokens\n        return True\n\n# Time Complexity: Amortized O(1) per request (each event enters & leaves deque once).\n# Space Complexity: O(U * R) where U = active tenants, R = max_requests per window.`
+      },
+      {
+        id: 2,
+        title: 'Agent DAG Tool Execution Order & Cycle Detection',
+        difficulty: 'Medium',
+        pattern: 'Graphs / Topological Sort (Kahn\'s)',
+        prompt: 'An autonomous planner generates a list of tool tasks and directed dependency pairs [prereq_tool, dependent_tool]. Before executing the plan, validate that there are no circular dependencies (infinite agent loops) and return the parallelizable execution waves (list of lists of tools that can run concurrently at each step). If a cycle exists, raise ValueError("Cycle detected in agent plan").',
+        example: 'tasks = ["fetch_user", "fetch_orders", "check_policy", "draft_refund"]\ndeps = [["fetch_user", "fetch_orders"], ["fetch_user", "check_policy"], ["fetch_orders", "draft_refund"], ["check_policy", "draft_refund"]]\n-> [["fetch_user"], ["fetch_orders", "check_policy"], ["draft_refund"]]',
+        edgeCases: [
+          'Disconnected tasks with zero dependencies must still appear in Wave 0.',
+          'Self-loops like ["tool_a", "tool_a"] must raise ValueError.',
+          'Duplicate dependency edges in input should not double-count in-degrees.'
+        ],
+        hint: 'Use Kahn\'s BFS Topological Sort, processing level-by-level (for _ in range(len(queue))). Deduplicate edges first using a set of tuples so in_degree counts stay exact.',
+        solution: `from collections import defaultdict, deque\nfrom typing import List, Tuple\n\ndef build_execution_waves(tasks: List[str], deps: List[Tuple[str, str]]) -> List[List[str]]:\n    in_degree = {t: 0 for t in tasks}\n    adj = defaultdict(list)\n    seen_edges = set()\n\n    for u, v in deps:\n        if u == v:\n            raise ValueError("Cycle detected in agent plan")\n        if (u, v) not in seen_edges:\n            seen_edges.add((u, v))\n            adj[u].append(v)\n            in_degree[v] = in_degree.get(v, 0) + 1\n\n    queue = deque([t for t, deg in in_degree.items() if deg == 0])\n    waves: List[List[str]] = []\n    visited = 0\n\n    while queue:\n        wave_size = len(queue)\n        current_wave = []\n        for _ in range(wave_size):\n            node = queue.popleft()\n            current_wave.append(node)\n            visited += 1\n            for nxt in adj[node]:\n                in_degree[nxt] -= 1\n                if in_degree[nxt] == 0:\n                    queue.append(nxt)\n        waves.append(current_wave)\n\n    if visited != len(in_degree):\n        raise ValueError("Cycle detected in agent plan")\n    return waves\n\n# Time Complexity: O(V + E) where V = tasks, E = unique dependencies.\n# Space Complexity: O(V + E) for adjacency list and in-degree map.`
+      },
+      {
+        id: 3,
+        title: 'Semantic Cache with TTL & LRU Eviction',
+        difficulty: 'Hard',
+        pattern: 'Hash Map + Doubly Linked List / OrderedDict',
+        prompt: 'Implement an in-memory LLM response cache with a fixed capacity and per-entry Time-To-Live (ttl_seconds). Implement get(key: str, now: float) -> Optional[str] and put(key: str, value: str, now: float) -> None. Expired entries must not be returned and should be purged lazily on access or proactively on capacity eviction so active keys are not evicted unnecessarily.',
+        example: 'cache = TTLLRUCache(capacity=2, ttl_seconds=30)\ncache.put("q1", "ans1", now=0)\ncache.put("q2", "ans2", now=10)\ncache.get("q1", now=20) -> "ans1"  # q1 is now MRU\ncache.put("q3", "ans3", now=25)      # evicts q2 (LRU)\ncache.get("q1", now=35) -> None    # expired (35 - 0 > 30)',
+        edgeCases: [
+          'Updating an existing key refreshes both its recency AND its expiration timestamp.',
+          'When cache is full, purge expired entries first before evicting a still-valid LRU item.',
+          'capacity <= 0 should safely no-op on put and return None on get.'
+        ],
+        hint: 'Use collections.OrderedDict storing key -> (value, expires_at). On get(), check expiration first; if valid, call move_to_end(key). On put(), purge expired keys before popping the oldest item via popitem(last=False).',
+        solution: `from collections import OrderedDict\nfrom typing import Optional, Tuple\n\nclass TTLLRUCache:\n    def __init__(self, capacity: int, ttl_seconds: float):\n        self.capacity = capacity\n        self.ttl = ttl_seconds\n        self.store: OrderedDict[str, Tuple[str, float]] = OrderedDict()\n\n    def get(self, key: str, now: float) -> Optional[str]:\n        if key not in self.store:\n            return None\n        val, expires_at = self.store[key]\n        if now >= expires_at:\n            del self.store[key]\n            return None\n        self.store.move_to_end(key)\n        return val\n\n    def put(self, key: str, value: str, now: float) -> None:\n        if self.capacity <= 0:\n            return\n        if key in self.store:\n            del self.store[key]\n        elif len(self.store) >= self.capacity:\n            # Purge expired entries first to avoid evicting live data\n            expired = [k for k, (_, exp) in self.store.items() if now >= exp]\n            for k in expired:\n                del self.store[k]\n            if len(self.store) >= self.capacity:\n                self.store.popitem(last=False)\n\n        self.store[key] = (value, now + self.ttl)\n\n# Time Complexity: O(1) amortized for get() and put().\n# Space Complexity: O(capacity).`
+      },
+      {
+        id: 4,
+        title: 'Async Retry Scheduler with Exponential Backoff & Idempotency',
+        difficulty: 'Medium',
+        pattern: 'Min-Heap / Priority Queue + State Deduplication',
+        prompt: 'Build a deterministic job scheduler for unreliable LLM tool calls. Each job has (idempotency_key, payload, max_retries). Implement submit(key, payload, now), fetch_ready(now) -> List[str], and report_failure(key, now) -> str ("RETRY_SCHEDULED" or "DEAD_LETTER"). Failed jobs retry after delay = base_delay * (2 ** attempt_index). Duplicate keys with active/completed status must be ignored.',
+        example: 'sched = RetryScheduler(base_delay=2.0, max_retries=2)\nsched.submit("pay_123", "charge $50", now=0.0) -> True\nsched.fetch_ready(now=0.0) -> ["pay_123"]\nsched.report_failure("pay_123", now=1.0) -> "RETRY_SCHEDULED" # next_run = 1.0 + 2*(2^0) = 3.0\nsched.fetch_ready(now=2.5) -> []\nsched.fetch_ready(now=3.0) -> ["pay_123"]',
+        edgeCases: [
+          'Submitting an idempotency_key that already succeeded, is queued, or is in DLQ must return False.',
+          'Ensure max_retries=0 moves directly to DEAD_LETTER on the first failure.',
+          'Multiple jobs ready at the exact same timestamp should pop in deterministic order.'
+        ],
+        hint: 'Maintain a min-heap of (next_run_time, seq_num, key) alongside a dict tracking {key: {"attempts": int, "status": str}}.',
+        solution: `import heapq\nfrom typing import Dict, List, Tuple\n\nclass RetryScheduler:\n    def __init__(self, base_delay: float = 1.0, max_retries: int = 3):\n        self.base_delay = base_delay\n        self.max_retries = max_retries\n        self.heap: List[Tuple[float, int, str]] = []\n        self.jobs: Dict[str, dict] = {}\n        self._seq = 0\n\n    def submit(self, key: str, payload: str, now: float) -> bool:\n        if key in self.jobs:\n            return False  # Idempotency guard\n        self.jobs[key] = {"payload": payload, "attempts": 0, "status": "QUEUED"}\n        self._seq += 1\n        heapq.heappush(self.heap, (now, self._seq, key))\n        return True\n\n    def fetch_ready(self, now: float) -> List[str]:\n        ready = []\n        while self.heap and self.heap[0][0] <= now:\n            _, _, key = heapq.heappop(self.heap)\n            if self.jobs[key]["status"] == "QUEUED":\n                self.jobs[key]["status"] = "IN_FLIGHT"\n                ready.append(key)\n        return ready\n\n    def report_failure(self, key: str, now: float) -> str:\n        job = self.jobs[key]\n        if job["attempts"] >= self.max_retries:\n            job["status"] = "DEAD_LETTER"\n            return "DEAD_LETTER"\n        delay = self.base_delay * (2 ** job["attempts"])\n        job["attempts"] += 1\n        job["status"] = "QUEUED"\n        self._seq += 1\n        heapq.heappush(self.heap, (now + delay, self._seq, key))\n        return "RETRY_SCHEDULED"\n\n# Time Complexity: O(log N) per submit/fetch/failure.\n# Space Complexity: O(N) for active and historical idempotency keys.`
+      },
+      {
+        id: 5,
+        title: 'RAG Chunk Span Merger & Context Deduplicator',
+        difficulty: 'Easy',
+        pattern: 'Intervals / Sorting',
+        prompt: 'During hybrid retrieval, multiple overlapping chunks from the same document page are retrieved (e.g., character spans [100, 350] and [280, 500]). Sending overlapping text wastes LLM tokens and confuses citation indexing. Given a list of [start, end] token intervals on a document, merge all overlapping or adjacent intervals and return the minimal sorted list of spans.',
+        example: 'spans = [[280, 500], [100, 350], [600, 750], [750, 900]]\n-> [[100, 500], [600, 900]]',
+        edgeCases: [
+          'Empty list input -> return [].',
+          'Adjacent intervals like [600, 750] and [750, 900] touch at boundary 750 and should merge.',
+          'One interval completely nested inside another: [[10, 500], [50, 120]] -> [[10, 500]].'
+        ],
+        hint: 'Sort intervals by start position ascending. Compare current interval start against merged[-1][1]; if current.start <= last.end, extend last.end = max(last.end, current.end).',
+        solution: `from typing import List\n\ndef merge_rag_spans(spans: List[List[int]]) -> List[List[int]]:\n    if not spans:\n        return []\n\n    sorted_spans = sorted(spans, key=lambda x: (x[0], x[1]))\n    merged = [list(sorted_spans[0])]\n\n    for start, end in sorted_spans[1:]:\n        last_end = merged[-1][1]\n        if start <= last_end:\n            merged[-1][1] = max(last_end, end)\n        else:\n            merged.append([start, end])\n\n    return merged\n\n# Time Complexity: O(N log N) dominated by sorting.\n# Space Complexity: O(N) for the merged output list.`
+      },
+      {
+        id: 6,
+        title: 'Streaming LLM Tool-Call Brace & String State Parser',
+        difficulty: 'Hard',
+        pattern: 'Finite State Machine / Stack',
+        prompt: 'When streaming LLM responses over SSE, a tool call JSON block arrives in arbitrary character chunks mixed with plain text (e.g., "Thinking... {\\"tool\\": \\"search\\", \\"q\\": \\"a}b\\"} done"). Write a stateful StreamingJSONExtractor class with feed(chunk: str) -> List[str] that extracts complete top-level JSON objects as soon as their closing brace arrives—properly ignoring braces inside quoted strings and handling escaped quotes (\\\\").',
+        example: 'parser = StreamingJSONExtractor()\nparser.feed(\'Wait {"a": "x}y",\')\n-> []\nparser.feed(\' "b": {"c": 1}} ok\')\n-> [\'{"a": "x}y", "b": {"c": 1}}\']',
+        edgeCases: [
+          'Braces inside JSON string literals ("a}b") must NOT increment/decrement brace depth.',
+          'Escaped quotes (\\") inside strings must NOT toggle string state; escaped backslashes (\\\\") DO allow the quote to close the string.',
+          'Multiple JSON objects arriving in a single chunk must all be returned in order.'
+        ],
+        hint: 'Track boolean flags in_string and escape_next, plus an integer depth counter and buffer list. Only modify depth when not in_string.',
+        solution: `from typing import List\n\nclass StreamingJSONExtractor:\n    def __init__(self):\n        self.depth = 0\n        self.in_string = False\n        self.escape_next = False\n        self.buf: List[str] = []\n\n    def feed(self, chunk: str) -> List[str]:\n        completed: List[str] = []\n        for ch in chunk:\n            if self.depth == 0:\n                if ch == "{":\n                    self.depth = 1\n                    self.buf = [ch]\n                continue\n\n            self.buf.append(ch)\n\n            if self.escape_next:\n                self.escape_next = False\n                continue\n\n            if ch == "\\\\" and self.in_string:\n                self.escape_next = True\n                continue\n\n            if ch == \'"\':\n                self.in_string = not self.in_string\n                continue\n\n            if not self.in_string:\n                if ch == "{":\n                    self.depth += 1\n                elif ch == "}":\n                    self.depth -= 1\n                    if self.depth == 0:\n                        completed.append("".join(self.buf))\n                        self.buf = []\n\n        return completed\n\n# Time Complexity: O(N) where N = total streamed characters.\n# Space Complexity: O(M) where M = size of the largest buffered JSON object.`
+      },
+      {
+        id: 7,
+        title: 'Hybrid BM25 + Vector Reciprocal Rank Fusion (RRF)',
+        difficulty: 'Easy',
+        pattern: 'Hash Maps / Custom Sorting',
+        prompt: 'Implement Reciprocal Rank Fusion (RRF) to merge two ranked retrieval lists: bm25_ids (ordered best-to-worst) and vector_ids (ordered best-to-worst). For each document d, its RRF score is sum(1 / (k + rank_i(d))) across lists where it appears (1-indexed rank, default k=60). Return the top_k document IDs sorted by RRF score descending (break ties lexicographically by doc_id ascending).',
+        example: 'bm25 = ["doc_b", "doc_a", "doc_c"]\nvector = ["doc_a", "doc_d"]\n# doc_a: 1/(60+2) + 1/(60+1) = 0.03252\n# doc_b: 1/(60+1) = 0.01639\n-> ["doc_a", "doc_b"]',
+        edgeCases: [
+          'Documents appearing in only one list still receive their partial RRF score.',
+          'Deterministic tie-breaking (-score, doc_id) ensures reproducible evaluation runs.',
+          'top_k larger than total unique documents should safely return all unique documents.'
+        ],
+        hint: 'Iterate over each ranked list with enumerate(ranked_list, start=1), accumulate 1.0 / (k + rank) into a defaultdict(float), then sort items by (-score, doc_id).',
+        solution: `from collections import defaultdict\nfrom typing import List\n\ndef reciprocal_rank_fusion(\n    bm25_ids: List[str],\n    vector_ids: List[str],\n    k: int = 60,\n    top_k: int = 5\n) -> List[str]:\n    scores = defaultdict(float)\n\n    for ranked_list in (bm25_ids, vector_ids):\n        for rank, doc_id in enumerate(ranked_list, start=1):\n            scores[doc_id] += 1.0 / (k + rank)\n\n    ranked_docs = sorted(scores.items(), key=lambda item: (-item[1], item[0]))\n    return [doc_id for doc_id, _ in ranked_docs[:top_k]]\n\n# Time Complexity: O(N log N) where N = unique retrieved documents.\n# Space Complexity: O(N) for the score aggregation dictionary.`
+      },
+      {
+        id: 8,
+        title: 'Multi-Agent Subtree Token & Cost Aggregator',
+        difficulty: 'Medium',
+        pattern: 'Trees / Post-Order DFS',
+        prompt: 'In a hierarchical multi-agent system, a Supervisor agent spawns child sub-agents, each recording its own direct_tokens used. Given a list of nodes (agent_id, parent_id, direct_tokens) where root has parent_id=None, compute the total subtree token consumption for every agent_id (its own tokens plus all descendants) and return a list of agent_ids whose total subtree tokens exceed budget_limit.',
+        example: 'nodes = [("root", None, 200), ("research", "root", 900), ("sql", "research", 500), ("writer", "root", 300)]\nbudget_limit = 1000\n# sql=500, research=1400, writer=300, root=1900\n-> ["research", "root"]',
+        edgeCases: [
+          'Input nodes are not guaranteed to be topologically ordered (children may appear before parents).',
+          'Single-node tree with no children.',
+          'Check strictly greater than budget_limit (> budget_limit).'
+        ],
+        hint: 'Build a children adjacency map parent_id -> List[agent_id], then run a recursive post-order DFS starting from root to sum direct_tokens + sum(dfs(child)).',
+        solution: `from collections import defaultdict\nfrom typing import List, Optional, Tuple\n\ndef find_over_budget_agents(\n    nodes: List[Tuple[str, Optional[str], int]],\n    budget_limit: int\n) -> List[str]:\n    children = defaultdict(list)\n    direct_cost = {}\n    root = None\n\n    for agent_id, parent_id, tokens in nodes:\n        direct_cost[agent_id] = tokens\n        if parent_id is None:\n            root = agent_id\n        else:\n            children[parent_id].append(agent_id)\n\n    flagged: List[str] = []\n\n    def dfs(node_id: str) -> int:\n        total = direct_cost[node_id]\n        for child in children[node_id]:\n            total += dfs(child)\n        if total > budget_limit:\n            flagged.append(node_id)\n        return total\n\n    if root is not None:\n        dfs(root)\n    return flagged\n\n# Time Complexity: O(N) visiting every agent node once.\n# Space Complexity: O(N) for adjacency list and recursion stack.`
+      },
+      {
+        id: 9,
+        title: 'LLM Provider Circuit Breaker State Machine',
+        difficulty: 'Medium',
+        pattern: 'Finite State Machine',
+        prompt: 'Implement a production CircuitBreaker for an upstream LLM API with states CLOSED, OPEN, and HALF_OPEN. In CLOSED, if consecutive_failures reaches failure_threshold, transition to OPEN and record opened_at. In OPEN, reject requests until cooldown_seconds have elapsed, then transition to HALF_OPEN allowing 1 probe request. If the probe succeeds, reset to CLOSED; if it fails, return to OPEN.',
+        example: 'cb = CircuitBreaker(failure_threshold=2, cooldown_seconds=10)\ncb.allow_request(now=0) -> True; cb.record_failure(now=1)\ncb.allow_request(now=2) -> True; cb.record_failure(now=2) # -> OPEN\ncb.allow_request(now=8) -> False\ncb.allow_request(now=12) -> True  # -> HALF_OPEN probe',
+        edgeCases: [
+          'In HALF_OPEN, concurrent second requests must be blocked until the single probe resolves.',
+          'A single success in CLOSED resets consecutive_failures to 0.',
+          'Exact timestamp now == opened_at + cooldown_seconds should allow transitioning to HALF_OPEN.'
+        ],
+        hint: 'Track state string, consecutive_failures, opened_at, and a boolean half_open_probe_in_flight.',
+        solution: `class CircuitBreaker:\n    def __init__(self, failure_threshold: int, cooldown_seconds: float):\n        self.failure_threshold = failure_threshold\n        self.cooldown = cooldown_seconds\n        self.state = "CLOSED"\n        self.failures = 0\n        self.opened_at = 0.0\n        self.probe_in_flight = False\n\n    def allow_request(self, now: float) -> bool:\n        if self.state == "CLOSED":\n            return True\n        if self.state == "OPEN":\n            if now - self.opened_at >= self.cooldown:\n                self.state = "HALF_OPEN"\n                self.probe_in_flight = True\n                return True\n            return False\n        # HALF_OPEN: block extra traffic while probe runs\n        return False\n\n    def record_success(self) -> None:\n        self.state = "CLOSED"\n        self.failures = 0\n        self.probe_in_flight = False\n\n    def record_failure(self, now: float) -> None:\n        self.probe_in_flight = False\n        if self.state == "HALF_OPEN":\n            self.state = "OPEN"\n            self.opened_at = now\n            return\n        self.failures += 1\n        if self.failures >= self.failure_threshold:\n            self.state = "OPEN"\n            self.opened_at = now\n\n# Time Complexity: O(1) for all state transitions.\n# Space Complexity: O(1).`
+      },
+      {
+        id: 10,
+        title: 'Streaming Top-K Reranked Evidence Selector',
+        difficulty: 'Easy',
+        pattern: 'Min-Heap (heapq)',
+        prompt: 'You receive a massive stream of scored candidate passages (score: float, doc_id: str) across distributed shards. Maintain only the top K highest-scoring passages in O(K) memory and return them sorted from highest score to lowest score. Filter out any candidate below min_confidence before considering it.',
+        example: 'candidates = [(0.42, "d1"), (0.91, "d2"), (0.85, "d3"), (0.95, "d4"), (0.30, "d5")]\ntop_k_evidence(candidates, k=2, min_confidence=0.70)\n-> [(0.95, "d4"), (0.91, "d2")]',
+        edgeCases: [
+          'All candidates fall below min_confidence -> return [].',
+          'k == 0 or empty stream -> return [].',
+          'Do not sort the entire N-element stream; keep memory strictly O(K).'
+        ],
+        hint: 'Maintain a min-heap of size at most K. Push (score, doc_id) for items >= min_confidence; whenever len(heap) > k, heapq.heappop(heap) evicts the smallest of the top K.',
+        solution: `import heapq\nfrom typing import Iterable, List, Tuple\n\ndef top_k_evidence(\n    candidates: Iterable[Tuple[float, str]],\n    k: int,\n    min_confidence: float = 0.5\n) -> List[Tuple[float, str]]:\n    if k <= 0:\n        return []\n\n    min_heap: List[Tuple[float, str]] = []\n    for score, doc_id in candidates:\n        if score < min_confidence:\n            continue\n        if len(min_heap) < k:\n            heapq.heappush(min_heap, (score, doc_id))\n        elif score > min_heap[0][0]:\n            heapq.heapreplace(min_heap, (score, doc_id))\n\n    return sorted(min_heap, key=lambda x: (-x[0], x[1]))\n\n# Time Complexity: O(N log K) vs O(N log N) full sort.\n# Space Complexity: O(K) — ideal for streaming shards.`
+      }
+    ];
+
+    // --- 6 DIAGNOSTIC DOMAINS (Skip Basics -> Reinvest in Senior Differentiators) ---
+    const DIAGNOSTIC_DOMAINS = [
+      {
+        id: 'diag-backend',
+        domain: 'Async Backend & Streaming APIs',
+        daysSaved: 4,
+        basicTitle: 'Basic FastAPI CRUD, REST JSON endpoints & Docker Compose setup',
+        basicNote: 'Skip if you have already shipped async FastAPI apps with Pydantic models.',
+        upgrades: [
+          { id: 'upg-b1', text: 'Implement Redis Lua sliding-window RPM + TPM (token-per-minute) dual rate limiter' },
+          { id: 'upg-b2', text: 'Run k6/Locust load tests verifying 500+ concurrent SSE streams with <200ms p95 overhead' }
+        ]
+      },
+      {
+        id: 'diag-postgres',
+        domain: 'PostgreSQL & Transactional Agent State',
+        daysSaved: 5,
+        basicTitle: 'Standard SQL tables, basic SELECT/JOIN queries & ORM migrations',
+        basicNote: 'Skip if you already know SQL schema design and Alembic/Prisma migrations.',
+        upgrades: [
+          { id: 'upg-p1', text: 'Enforce Postgres Idempotency Keys + SELECT FOR UPDATE so retries never duplicate side effects' },
+          { id: 'upg-p2', text: 'Configure PgBouncer transaction pooling + EXPLAIN (ANALYZE, BUFFERS) on composite/HNSW indexes' }
+        ]
+      },
+      {
+        id: 'diag-rag',
+        domain: 'Retrieval & Hybrid RAG Pipelines',
+        daysSaved: 4,
+        basicTitle: 'Naive text splitting, single-vector cosine search & basic prompt stuffing',
+        basicNote: 'Skip tutorial-level vector store wrappers (Chroma/LangChain basic chains).',
+        upgrades: [
+          { id: 'upg-r1', text: 'Build Hybrid Search (Postgres tsvector BM25 + pgvector HNSW + RRF) + Cross-Encoder Reranker' },
+          { id: 'upg-r2', text: 'Add Claim-Level Citation Verification that refuses to answer when retrieved context lacks proof' }
+        ]
+      },
+      {
+        id: 'diag-agents',
+        domain: 'Agent Control & Tool Execution Safety',
+        daysSaved: 4,
+        basicTitle: 'Unbounded while-True ReAct loops & basic function calling demos',
+        basicNote: 'Skip toy multi-agent chat demos that lack step caps or state persistence.',
+        upgrades: [
+          { id: 'upg-a1', text: 'Build deterministic finite state machine with Postgres node checkpointing & crash resume' },
+          { id: 'upg-a2', text: 'Implement Human-in-the-Loop (HITL) approval interrupts before high-risk write/refund tools' }
+        ]
+      },
+      {
+        id: 'diag-evals',
+        domain: 'Evals & Automated Regression Gates',
+        daysSaved: 3,
+        basicTitle: 'Manual "vibe-checking" prompts in Playground or ad-hoc print debugging',
+        basicNote: 'Skip manual spot-checking—replace immediately with automated CI scoring.',
+        upgrades: [
+          { id: 'upg-e1', text: 'Curate 50+ golden test cases measuring Retrieval Recall@5, Tool Trajectory & Faithfulness' },
+          { id: 'upg-e2', text: 'Gate GitHub Actions PRs so prompt/model changes fail CI if accuracy drops below threshold' }
+        ]
+      },
+      {
+        id: 'diag-sec',
+        domain: 'Security, Routing & Production Ops',
+        daysSaved: 4,
+        basicTitle: 'Basic .env API key loading & single-model hardcoded calls',
+        basicNote: 'Skip generic web tutorials; focus on AI-specific security and unit economics.',
+        upgrades: [
+          { id: 'upg-s1', text: 'Defend against Indirect Prompt Injection (XML data sandboxing) + reversible PII redaction vault' },
+          { id: 'upg-s2', text: 'Build Semantic Cache + Complexity Model Router cutting cost per 1,000 requests by >45%' }
+        ]
+      }
+    ];
+
+    // --- 8 PUBLIC PROOF-OF-WORK DROPS ---
+    const PROOF_DROPS = [
+      { id: 'drop-1', week: 'Week 4', title: 'Hybrid Search + Reranker Benchmark Table', metric: 'Recall@5 jumped from 61% -> 89% on 50 messy PDFs', format: 'GitHub README chart + 200-word X/LinkedIn breakdown' },
+      { id: 'drop-2', week: 'Week 5', title: 'Claim-Level Citation Verifier & Abstention Demo', metric: '0% hallucinated citations across 25 adversarial unanswerable queries', format: '30-sec screen recording showing refusal on missing evidence' },
+      { id: 'drop-3', week: 'Week 6', title: 'Crash-Recovery & Idempotency Replay Demo', metric: 'Killed worker mid-workflow; resumed from Postgres checkpoint with 0 duplicate writes', format: 'Terminal split-screen video + architecture diagram' },
+      { id: 'drop-4', week: 'Week 7', title: 'Human-in-the-Loop (HITL) Approval Gate UI', metric: 'Pauses high-risk SQL/email execution for human payload inspection', format: 'Interactive GIF/video of live SSE stream pausing & resuming' },
+      { id: 'drop-5', week: 'Week 8', title: 'CI/CD Automated Eval Harness (GitHub Actions)', metric: 'Blocks prompt regressions automatically on 50-case golden dataset', format: 'Screenshot of failing/passing PR eval diff + open-source eval script' },
+      { id: 'drop-6', week: 'Week 9', title: 'Semantic Cache & Model Router Unit Economics Report', metric: 'Cut p95 latency by 44% and USD cost/1k requests by 58%', format: 'Clean latency/cost scatter plot + routing logic snippet' },
+      { id: 'drop-7', week: 'Week 10', title: 'k6 Concurrency Load Test & PgBouncer Tuning Post-Mortem', metric: 'Sustained 500 concurrent streaming sessions without connection exhaustion', format: 'Grafana/k6 p99 dashboard + bottleneck write-up' },
+      { id: 'drop-8', week: 'Week 11', title: 'Flagship System Architecture Case Study (ARCHITECTURE.md)', metric: 'Full end-to-end production blueprint + 3-minute founder-ready Loom demo', format: 'Pinned GitHub repo + direct cold outreach link' }
+    ];
+
+    // --- 12-WEEK ADAPTIVE EXECUTION ROADMAP ---
+    const SPRINT_WEEKS = [
+      {
+        week: 1, phase: 1, title: 'Diagnostic Audit & Async Streaming Core',
+        tasks: [
+          { id: 'w1-build', tag: 'Build & Evals', text: 'Run Diagnostic Matrix; ship async FastAPI SSE streaming gateway + Redis RPM/TPM limiter.' },
+          { id: 'w1-code', tag: 'Timed Python', text: 'Solve Problems #1 (Sliding Window Rate Limiter) & #5 (Span Merger) in 45m no-autocomplete.' },
+          { id: 'w1-design', tag: 'System Design', text: 'Whiteboard out loud: SSE vs WebSockets and Redis Lua atomic rate limiting at 10k RPS.' },
+          { id: 'w1-outreach', tag: 'Proof & Outreach', text: 'Set up clean GitHub profile + pinned Flagship Repo skeleton with ARCHITECTURE.md stub.' }
+        ]
+      },
+      {
+        week: 2, phase: 1, title: 'Postgres State Durability & Idempotency',
+        tasks: [
+          { id: 'w2-build', tag: 'Build & Evals', text: 'Implement UUIDv7 schemas, Idempotency Keys, SELECT FOR UPDATE & PgBouncer pooling.' },
+          { id: 'w2-code', tag: 'Timed Python', text: 'Solve Problem #4 (Async Retry Scheduler + Idempotency) under strict 45-min timer.' },
+          { id: 'w2-design', tag: 'System Design', text: 'Explain out loud: Why transaction pooling prevents connection exhaustion under async spikes.' },
+          { id: 'w2-outreach', tag: 'Proof & Outreach', text: 'Build target list of 25 AI startups / teams hiring Agentic AI engineers & founders.' }
+        ]
+      },
+      {
+        week: 3, phase: 1, title: 'High-Precision Hybrid Retrieval & Reranking',
+        tasks: [
+          { id: 'w3-build', tag: 'Build & Evals', text: 'Build Docling PDF parser + Postgres tsvector BM25 + pgvector HNSW RRF + Cross-Encoder Reranker.' },
+          { id: 'w3-code', tag: 'Timed Python', text: 'Solve Problems #7 (Reciprocal Rank Fusion) & #10 (Streaming Top-K Min-Heap).' },
+          { id: 'w3-design', tag: 'System Design', text: 'Whiteboard out loud: Pre-filtering tenant ACLs in SQL vs post-filtering security leaks.' },
+          { id: 'w3-outreach', tag: 'Proof & Outreach', text: 'Curate 50 real, messy domain Q&A pairs for your baseline retrieval benchmark.' }
+        ]
+      },
+      {
+        week: 4, phase: 1, title: 'Citation-Locked Grounding & First Public Drop',
+        tasks: [
+          { id: 'w4-build', tag: 'Build & Evals', text: 'Add Claim-Level Citation Verifier & strict abstention when evidence is missing.' },
+          { id: 'w4-code', tag: 'Timed Python', text: 'Re-solve Problems #1 & #7 cold without hints; hit <20 mins each with verbal explanation.' },
+          { id: 'w4-design', tag: 'System Design', text: 'Whiteboard out loud: Designing a Citation-Locked Synthesis Engine for 5M enterprise users.' },
+          { id: 'w4-outreach', tag: 'Proof & Outreach', text: 'SHIP DROP #1 & #2: Publish Recall@5 benchmark table + 30s abstention video; send 5 DMs.' }
+        ]
+      },
+      {
+        week: 5, phase: 2, title: 'Deterministic Agent State Machines & Checkpoints',
+        tasks: [
+          { id: 'w5-build', tag: 'Build & Evals', text: 'Build bounded state graph with max_steps cap and node-by-node Postgres checkpointing.' },
+          { id: 'w5-code', tag: 'Timed Python', text: 'Solve Problem #2 (Agent DAG Execution Waves & Cycle Detection) in 45m.' },
+          { id: 'w5-design', tag: 'System Design', text: 'Explain out loud: Deterministic state machines vs unbounded autonomous while-loops.' },
+          { id: 'w5-outreach', tag: 'Proof & Outreach', text: 'SHIP DROP #3: Record split-screen crash-recovery demo & send to 5 AI engineering leads.' }
+        ]
+      },
+      {
+        week: 6, phase: 2, title: 'MCP Tool Contracts & Human-in-the-Loop Gates',
+        tasks: [
+          { id: 'w6-build', tag: 'Build & Evals', text: 'Implement strict Pydantic tool schemas, MCP server integration & HITL approval breakpoints.' },
+          { id: 'w6-code', tag: 'Timed Python', text: 'Solve Problem #6 (Streaming SSE JSON Tool-Call State Parser) in 45m.' },
+          { id: 'w6-design', tag: 'System Design', text: 'Whiteboard out loud: Safe refund/write execution with HITL interrupts and audit logs.' },
+          { id: 'w6-outreach', tag: 'Proof & Outreach', text: 'SHIP DROP #4: Post 30-sec video of live SSE agent pausing for human approval.' }
+        ]
+      },
+      {
+        week: 7, phase: 2, title: 'Memory Compaction & Prompt Injection Hardening',
+        tasks: [
+          { id: 'w7-build', tag: 'Build & Evals', text: 'Add rolling context compaction, XML untrusted-data sandboxing & reversible PII redaction.' },
+          { id: 'w7-code', tag: 'Timed Python', text: 'Solve Problem #8 (Multi-Agent Subtree Token & Cost Aggregator) in 45m.' },
+          { id: 'w7-design', tag: 'System Design', text: 'Explain out loud: Defending against indirect prompt injection hidden inside retrieved PDFs.' },
+          { id: 'w7-outreach', tag: 'Proof & Outreach', text: 'Follow up with all Week 4–6 contacts with new security/memory benchmark update.' }
+        ]
+      },
+      {
+        week: 8, phase: 2, title: 'Automated CI/CD Eval Harness & Regression Gates',
+        tasks: [
+          { id: 'w8-build', tag: 'Build & Evals', text: 'Wire 50-case eval suite into GitHub Actions (Tool Accuracy, Faithfulness, Loop Efficiency).' },
+          { id: 'w8-code', tag: 'Timed Python', text: 'Solve Problem #9 (LLM Provider Circuit Breaker State Machine) in 45m.' },
+          { id: 'w8-design', tag: 'System Design', text: 'Whiteboard out loud: Shadow-deploying and evaluating new foundation models safely.' },
+          { id: 'w8-outreach', tag: 'Proof & Outreach', text: 'SHIP DROP #5: Share CI/CD eval PR gate screenshot + send 8 tailored founder emails.' }
+        ]
+      },
+      {
+        week: 9, phase: 3, title: 'Semantic Caching, Model Routing & Unit Economics',
+        tasks: [
+          { id: 'w9-build', tag: 'Build & Evals', text: 'Deploy tenant-scoped Semantic Cache + Complexity Router (Flash/Haiku vs Frontier).' },
+          { id: 'w9-code', tag: 'Timed Python', text: 'Solve Problem #3 (TTL + LRU Semantic Cache) under strict 45-min interview conditions.' },
+          { id: 'w9-design', tag: 'System Design', text: 'Whiteboard out loud: Designing a 50k RPS Multi-Model AI Gateway with fallback breakers.' },
+          { id: 'w9-outreach', tag: 'Proof & Outreach', text: 'SHIP DROP #6: Publish latency & cost/1k requests reduction chart; send 8 more DMs.' }
+        ]
+      },
+      {
+        week: 10, phase: 3, title: 'Millions-Scale Load Testing & OpenTelemetry',
+        tasks: [
+          { id: 'w10-build', tag: 'Build & Evals', text: 'Instrument end-to-end OpenTelemetry traces + run k6 burst concurrency load tests.' },
+          { id: 'w10-code', tag: 'Timed Python', text: 'Random 2-problem timed mock coding gauntlet (90 mins total, zero autocomplete).' },
+          { id: 'w10-design', tag: 'System Design', text: 'Explain out loud: Capacity math for 10M users (vector RAM, Postgres IOPS, worker queues).' },
+          { id: 'w10-outreach', tag: 'Proof & Outreach', text: 'SHIP DROP #7: Publish k6 load-test post-mortem & bottleneck resolution notes.' }
+        ]
+      },
+      {
+        week: 11, phase: 3, title: 'Flagship Case Study Polish & Full Mock Loops',
+        tasks: [
+          { id: 'w11-build', tag: 'Build & Evals', text: 'Finalize ARCHITECTURE.md, trade-off tables, unit tests & 3-min crisp live demo video.' },
+          { id: 'w11-code', tag: 'Timed Python', text: 'Complete 2 full 45-min mock live coding rounds speaking every trade-off aloud.' },
+          { id: 'w11-design', tag: 'System Design', text: 'Complete 2 full 45-min mock AI System Design whiteboard sessions.' },
+          { id: 'w11-outreach', tag: 'Proof & Outreach', text: 'SHIP DROP #8: Pin flagship case study & run 15 high-conviction outreach touches.' }
+        ]
+      },
+      {
+        week: 12, phase: 3, title: 'Targeted Gap Remediation & Offer Closing',
+        tasks: [
+          { id: 'w12-build', tag: 'Build & Evals', text: 'Patch the #1 technical or eval weak spot uncovered during Week 11 mock interviews.' },
+          { id: 'w12-code', tag: 'Timed Python', text: 'Speed-drill any remaining problems from the 10-problem bank until 100% solved.' },
+          { id: 'w12-design', tag: 'System Design', text: 'Drill 2-minute STAR stories on hardest bug debugged, eval trade-offs & failure recovery.' },
+          { id: 'w12-outreach', tag: 'Proof & Outreach', text: 'Convert active pipeline replies into technical screens, onsite loops & competing offers.' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. TELEMETRY & CONVERSION SCORE ENGINE
+    // =========================================================================
+    function computeMetrics() {
+      // Pillar 1: Coding Readiness (out of 10 problems) -> 25% weight
+      const solvedCount = state.solvedProblems.length;
+      const codingPct = Math.min(100, Math.round((solvedCount / CODING_PROBLEMS.length) * 100));
+
+      // Pillar 2: Diagnostic & Senior Upgrades (out of 12 senior upgrades) -> 25% weight
+      const totalUpgrades = DIAGNOSTIC_DOMAINS.reduce((acc, d) => acc + d.upgrades.length, 0);
+      const completedUpgradesCount = state.completedUpgrades.length;
+      const diagnosticPct = Math.min(100, Math.round((completedUpgradesCount / totalUpgrades) * 100));
+      const daysSaved = DIAGNOSTIC_DOMAINS
+        .filter(d => state.masteredBasics.includes(d.id))
+        .reduce((acc, d) => acc + d.daysSaved, 0);
+
+      // Pillar 3: Proof-of-Work & Active Outreach -> 25% weight
+      const dropsPct = (state.completedDrops.length / PROOF_DROPS.length) * 70;
+      const activeLeads = state.crmLeads.filter(l => l.stage !== 'Target').length;
+      const leadsPct = Math.min(30, activeLeads * 6);
+      const outreachPct = Math.min(100, Math.round(dropsPct + leadsPct));
+
+      // Pillar 4: 12-Week Adaptive Execution -> 25% weight
+      const totalSprintTasks = SPRINT_WEEKS.reduce((acc, w) => acc + w.tasks.length, 0);
+      const completedSprintCount = state.completedSprintTasks.length;
+      const sprintsPct = Math.min(100, Math.round((completedSprintCount / totalSprintTasks) * 100));
+
+      // Overall Offer Conversion Score
+      const offerScore = Math.round((codingPct * 0.25) + (diagnosticPct * 0.25) + (outreachPct * 0.25) + (sprintsPct * 0.25));
+
+      return {
+        offerScore,
+        codingPct,
+        solvedCount,
+        diagnosticPct,
+        completedUpgradesCount,
+        totalUpgrades,
+        daysSaved,
+        outreachPct,
+        completedDropsCount: state.completedDrops.length,
+        activeLeads,
+        totalLeads: state.crmLeads.length,
+        sprintsPct,
+        completedSprintCount,
+        totalSprintTasks
+      };
+    }
+
+    function updateGlobalTelemetry() {
+      const m = computeMetrics();
+      const scoreEl = document.getElementById('header-offer-score');
+      if (scoreEl) scoreEl.textContent = `${m.offerScore}%`;
+
+      const crunchBadge = document.getElementById('crunch-header-badge');
+      if (crunchBadge) {
+        if (state.crunchMode) {
+          crunchBadge.classList.remove('hidden');
+          crunchBadge.classList.add('flex');
+        } else {
+          crunchBadge.classList.add('hidden');
+          crunchBadge.classList.remove('flex');
+        }
+      }
+    }
+
+    // =========================================================================
+    // 4. UI HELPERS (Toast, Clipboard, Modal, Escaping)
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = type === 'amber'
+        ? 'bg-amber-500 text-slate-950 border-amber-400'
+        : type === 'sky'
+        ? 'bg-sky-500 text-slate-950 border-sky-400'
+        : 'bg-emerald-500 text-slate-950 border-emerald-400';
+
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-xl font-mono text-xs font-bold flex items-center gap-2 transition-all duration-200 ${colors}`;
+      toast.innerHTML = `<span>&#10003;</span><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(6px)';
+        setTimeout(() => toast.remove(), 220);
+      }, 2400);
+    }
+
+    function copyTextToClipboard(text, label = 'Copied to clipboard') {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(label);
+      } catch (err) {
+        showToast('Copy failed — select manually', 'amber');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function openConfirmModal(title, body, onConfirm) {
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').textContent = body;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      const cancelBtn = document.getElementById('modal-cancel');
+      const confirmBtn = document.getElementById('modal-confirm');
+
+      const cleanup = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        cancelBtn.onclick = null;
+        confirmBtn.onclick = null;
+      };
+
+      cancelBtn.onclick = cleanup;
+      confirmBtn.onclick = () => {
+        cleanup();
+        onConfirm();
+      };
+    }
+
+    // =========================================================================
+    // 5. LIVE CODING ARENA TIMER ENGINE
+    // =========================================================================
+    let timerState = {
+      totalSeconds: 45 * 60,
+      remainingSeconds: 45 * 60,
+      running: false,
+      intervalId: null
+    };
+
+    function formatTimer(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerDOM() {
+      const display = document.getElementById('arena-timer-display');
+      const card = document.getElementById('arena-timer-card');
+      const toggleBtn = document.getElementById('arena-timer-toggle');
+      if (!display) return;
+
+      display.textContent = formatTimer(timerState.remainingSeconds);
+
+      if (timerState.remainingSeconds <= 300 && timerState.remainingSeconds > 0) {
+        display.classList.add('text-rose-500');
+        display.classList.remove('text-emerald-500', 'dark:text-[#00E599]');
+        if (card && timerState.running) card.classList.add('timer-urgent');
+      } else {
+        display.classList.remove('text-rose-500');
+        display.classList.add('text-emerald-500', 'dark:text-[#00E599]');
+        if (card) card.classList.remove('timer-urgent');
+      }
+
+      if (toggleBtn) {
+        toggleBtn.textContent = timerState.running ? 'Pause Timer' : 'Start Interview Clock';
+      }
+    }
+
+    function toggleArenaTimer() {
+      if (timerState.running) {
+        clearInterval(timerState.intervalId);
+        timerState.running = false;
+        updateTimerDOM();
+        return;
+      }
+      if (timerState.remainingSeconds <= 0) {
+        timerState.remainingSeconds = timerState.totalSeconds;
+      }
+      timerState.running = true;
+      timerState.intervalId = setInterval(() => {
+        if (timerState.remainingSeconds > 0) {
+          timerState.remainingSeconds -= 1;
+          updateTimerDOM();
+        } else {
+          clearInterval(timerState.intervalId);
+          timerState.running = false;
+          updateTimerDOM();
+          showToast('Time is up! Grade your solution using the 4-point rubric.', 'amber');
+        }
+      }, 1000);
+      updateTimerDOM();
+    }
+
+    function setArenaPreset(minutes) {
+      clearInterval(timerState.intervalId);
+      timerState.running = false;
+      timerState.totalSeconds = minutes * 60;
+      timerState.remainingSeconds = minutes * 60;
+      updateTimerDOM();
+    }
+
+    // =========================================================================
+    // 6. PAGE RENDERERS (5 FULL ROUTES)
+    // =========================================================================
+
+    // -------------------------------------------------------------------------
+    // PAGE 1: #/hub — COMMAND CENTER & BANDWIDTH ALLOCATOR
+    // -------------------------------------------------------------------------
+    function renderHubPage() {
+      const m = computeMetrics();
+      const effectiveHours = state.crunchMode ? 1.5 : state.dailyHours;
+      const totalMinutes = Math.round(effectiveHours * 60);
+
+      const minBuild = Math.round(totalMinutes * 0.50);
+      const minCode = Math.round(totalMinutes * 0.25);
+      const minDesign = Math.round(totalMinutes * 0.15);
+      const minOutreach = totalMinutes - (minBuild + minCode + minDesign);
+
+      const trackGuidance = {
+        'Remote AI Startups': {
+          badge: 'HIGH VELOCITY // PROOF-OF-WORK FIRST',
+          buildTip: 'Prioritize live end-to-end agent demos, latency/cost optimizations, and clean GitHub repos with 30-sec Loom videos.',
+          codeTip: 'Focus on practical async state machines, rate limiters, SSE streaming parsers, and caching problems.',
+          designTip: 'Emphasize lean single-Postgres architectures (pgvector + tsvector) that ship fast without bloated microservices.',
+          outreachTip: 'DM startup founders & CTOs directly on X/LinkedIn with a concrete benchmark GIF + repo link.'
+        },
+        'AI Engineering Internships': {
+          badge: 'HIGH SIGNAL // BEAT 99% OF STUDENT APPLICANTS',
+          buildTip: 'Avoid toy ChatGPT wrappers. Ship ONE real domain tool with automated evals/ and unit tests.',
+          codeTip: 'Master core Python data structures (sliding window, graphs, heaps, hash maps) cleanly without AI autocomplete.',
+          designTip: 'Practice explaining RAG failure modes, chunking trade-offs, and basic API rate limiting clearly.',
+          outreachTip: 'Message founding engineers and alumni with your benchmark report asking for a 10-min feedback chat.'
+        },
+        'Big-Tech / Grad SWE-AI': {
+          badge: 'RIGOROUS // ALGORITHMIC & SCALE GATES',
+          buildTip: 'Highlight distributed durability, idempotency keys, OpenTelemetry traces, and CI/CD eval regression gates.',
+          codeTip: 'Strict 45-min optimal time/space complexity + verbalizing edge cases before writing code.',
+          designTip: 'Drill 10M+ user capacity math, PgBouncer pooling, multi-tenant ACL isolation, and circuit breakers.',
+          outreachTip: 'Pair referrals with a concise 1-page ARCHITECTURE.md link demonstrating production systems maturity.'
+        }
+      }[state.targetTrack];
+
+      const circumference = 2 * Math.PI * 44;
+      const dashOffset = circumference - (m.offerScore / 100) * circumference;
+
+      return `
+        <div class="page-enter space-y-8">
+          <!-- Hero & Top Telemetry Strip -->
+          <section class="rounded-2xl border border-slate-200 dark:border-[#1E2633] bg-white dark:bg-[#11161D] p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div class="max-w-2xl space-y-2">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-[#00E599] font-mono text-xs font-semibold">
+                  <span>HIRING CONVERSION OS</span>
+                  <span>&bull;</span>
+                  <span>CLOSING THE 4 INTERVIEW GATES</span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                  Turn Technical Skills Into <span class="text-emerald-600 dark:text-[#00E599]">100% Offer Readiness</span>
+                </h1>
+                <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Technical roadmaps fail when they ignore hiring filters. Execute the <strong>50 / 25 / 15 / 10</strong> split: build high-stakes agent systems, drill 45-minute no-autocomplete Python, skip commoditized basics, and ship public benchmarks before Day 90.
+                </p>
+              </div>
+
+              <!-- Animated SVG Offer Conversion Gauge -->
+              <div class="flex items-center gap-5 p-4 rounded-2xl bg-slate-50 dark:bg-[#090C10] border border-slate-200 dark:border-[#1E2633] shrink-0">
+                <div class="relative w-28 h-28 flex items-center justify-center">
+                  <svg class="w-28 h-28 -rotate-90" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="44" stroke="currentColor" stroke-width="8" fill="transparent" class="text-slate-200 dark:text-[#1E2633]" />
+                    <circle cx="50" cy="50" r="44" stroke="currentColor" stroke-width="8" fill="transparent"
+                      stroke-dasharray="${circumference}"
+                      stroke-dashoffset="${dashOffset}"
+                      stroke-linecap="round"
+                      class="text-emerald-500 dark:text-[#00E599] ring-transition" />
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <span class="font-mono text-2xl font-extrabold">${m.offerScore}%</span>
+                    <span class="font-mono text-[10px] text-slate-500 uppercase">Offer Odds</span>
+                  </div>
+                </div>
+                <div class="space-y-1.5 font-mono text-xs">
+                  <div class="flex items-center justify-between gap-4">
+                    <span class="text-slate-500">Days Saved:</span>
+                    <span class="font-bold text-sky-500">+${m.daysSaved}d</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-4">
+                    <span class="text-slate-500">Coding Bank:</span>
+                    <span class="font-bold text-emerald-500">${m.solvedCount}/10</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-4">
+                    <span class="text-slate-500">Active Leads:</span>
+                    <span class="font-bold text-amber-500">${m.activeLeads} active</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-4">
+                    <span class="text-slate-500">Sprint Tasks:</span>
+                    <span class="font-bold">${m.completedSprintCount}/${m.totalSprintTasks}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Interactive Daily Bandwidth Allocator -->
+          <section class="rounded-2xl border border-slate-200 dark:border-[#1E2633] bg-white dark:bg-[#11161D] p-6 sm:p-8 space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-[#1E2633] pb-5">
+              <div>
+                <h2 class="text-lg sm:text-xl font-bold flex items-center gap-2">
+                  <span>Daily Bandwidth Allocator</span>
+                  <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/30">${trackGuidance.badge}</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                  Adjust your realistic daily hours, target role track, or toggle University Exam / Crunch Mode to protect your streak.
+                </p>
+              </div>
+
+              <!-- Exam / Crunch Mode Toggle -->
+              <button id="toggle-crunch-btn" type="button" class="flex items-center justify-between sm:justify-start gap-3 px-4 py-2.5 rounded-xl border transition-all ${state.crunchMode ? 'bg-amber-500/15 border-amber-500 text-amber-600 dark:text-amber-300' : 'bg-slate-50 dark:bg-[#090C10] border-slate-200 dark:border-[#1E2633] text-slate-700 dark:text-slate-300 hover:border-amber-500/50'}">
+                <div class="text-left">
+                  <div class="text-xs font-bold uppercase tracking-wide">Exam / Crunch Mode</div>
+                  <div class="font-mono text-[11px] opacity-80">${state.crunchMode ? 'ACTIVE: 90m Min-Viable Streak' : 'OFF: Standard Execution Pace'}</div>
+                </div>
+                <div class="w-11 h-6 rounded-full p-0.5 transition-colors ${state.crunchMode ? 'bg-amber-500' : 'bg-slate-300 dark:bg-slate-700'}">
+                  <div class="w-5 h-5 rounded-full bg-white shadow transform transition-transform ${state.crunchMode ? 'translate-x-5' : 'translate-x-0'}"></div>
+                </div>
+              </button>
+            </div>
+
+            <!-- Controls Row: Daily Hours + Target Track -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <!-- Hours Selector -->
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#090C10] border border-slate-200 dark:border-[#1E2633] space-y-3">
+                <div class="flex items-center justify-between">
+                  <label class="text-xs font-mono uppercase tracking-wider text-slate-500">Daily Focused Bandwidth</label>
+                  <span class="font-mono text-sm font-bold ${state.crunchMode ? 'text-amber-500' : 'text-emerald-600 dark:text-[#00E599]'}">
+                    ${effectiveHours.toFixed(1)} hrs / day (${totalMinutes} mins)
+                  </span>
+                </div>
+                <div class="grid grid-cols-6 gap-2">
+                  ${[1.5, 2.0, 2.5, 3.0, 4.0, 5.0].map(hr => {
+                    const active = !state.crunchMode && state.dailyHours === hr;
+                    return `<button type="button" data-hours="${hr}" class="hours-pill py-2 rounded-lg font-mono text-xs font-bold border transition-all ${active ? 'bg-emerald-500 text-slate-950 border-emerald-400 shadow' : 'bg-white dark:bg-[#11161D] border-slate-200 dark:border-[#1E2633] hover:border-emerald-500/50'}">${hr.toFixed(1)}h</button>`;
+                  }).join('')}
+                </div>
+                ${state.crunchMode ? `<p class="text-xs text-amber-600 dark:text-amber-400 font-mono">Crunch override active: compressed to 90 mins/day so university exams never break your momentum.</p>` : ''}
+              </div>
+
+              <!-- Target Track Selector -->
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#090C10] border border-slate-200 dark:border-[#1E2633] space-y-3">
+                <label class="text-xs font-mono uppercase tracking-wider text-slate-500 block">Primary Offer Target Track</label>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  ${['Remote AI Startups', 'AI Engineering Internships', 'Big-Tech / Grad SWE-AI'].map(track => {
+                    const active = state.targetTrack === track;
+                    return `<button type="button" data-track="${track}" class="track-pill px-3 py-2 rounded-lg text-xs font-semibold border text-center transition-all ${active ? 'bg-sky-500 text-slate-950 border-sky-400 font-bold shadow' : 'bg-white dark:bg-[#11161D] border-slate-200 dark:border-[#1E2633] hover:border-sky-500/50'}">${track}</button>`;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- 50 / 25 / 15 / 10 Live Minute-by-Minute Split Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="p-4 rounded-xl border border-emerald-500/30 bg-emerald-500/5 space-y-2">
+                <div class="flex items-center justify-between font-mono text-xs">
+                  <span class="font-bold text-emerald-600 dark:text-[#00E599]">50% BUILD &amp; EVALS</span>
+                  <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold">${minBuild} min</span>
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${trackGuidance.buildTip}</p>
+              </div>
+
+              <div class="p-4 rounded-xl border border-sky-500/30 bg-sky-500/5 space-y-2">
+                <div class="flex items-center justify-between font-mono text-xs">
+                  <span class="font-bold text-sky-600 dark:text-sky-400">25% TIMED PYTHON</span>
+                  <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-700 dark:text-sky-300 font-bold">${minCode} min</span>
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${trackGuidance.codeTip}</p>
+              </div>
+
+              <div class="p-4 rounded-xl border border-purple-500/30 bg-purple-500/5 space-y-2">
+                <div class="flex items-center justify-between font-mono text-xs">
+                  <span class="font-bold text-purple-600 dark:text-purple-400">15% SYSTEM DESIGN</span>
+                  <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-700 dark:text-purple-300 font-bold">${minDesign} min</span>
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${trackGuidance.designTip}</p>
+              </div>
+
+              <div class="p-4 rounded-xl border border-amber-500/30 bg-amber-500/5 space-y-2">
+                <div class="flex items-center justify-between font-mono text-xs">
+                  <span class="font-bold text-amber-600 dark:text-amber-400">10% DISTRIBUTION</span>
+                  <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-700 dark:text-amber-300 font-bold">${minOutreach} min</span>
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${trackGuidance.outreachTip}</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4-Pillar Gap Radar & Direct Navigation Cards -->
+          <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Pillar 1 -->
+            <div class="rounded-2xl border border-slate-200 dark:border-[#1E2633] bg-white dark:bg-[#11161D] p-6 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs text-sky-500 font-bold">GATE 01 // ALGORITHMIC &amp; STATE SPEED</span>
+                  <span class="font-mono text-sm font-bold">${m.codingPct}%</span>
+                </div>
+                <h3 class="text-lg font-bold">No-Autocomplete Live Coding Arena</h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                  Simulate 45-minute CoderPad screens on rate limiters, agent DAGs, TTL/LRU caches, and streaming JSON parsers without AI autocomplete.
+                </p>
+                <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-[#090C10] overflow-hidden mt-2">
+                  <div class="h-full bg-sky-500 rounded-full transition-all duration-300" style="width: ${m.codingPct}%"></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-2">
+                <span class="font-mono text-xs text-slate-500">${m.solvedCount} of 10 core problems solved</span>
+                <a href="#/arena" class="px-4 py-2 rounded-xl text-xs font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 transition-colors">Enter Coding Arena &rarr;</a>
+              </div>
+            </div>
+
+            <!-- Pillar 2 -->
+            <div class="rounded-2xl border border-slate-200 dark:border-[#1E2633] bg-white dark:bg-[#11161D] p-6 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs text-emerald-500 font-bold">GATE 02 // TIME REINVESTMENT</span>
+                  <span class="font-mono text-sm font-bold">${m.diagnosticPct}%</span>
+                </div>
+                <h3 class="text-lg font-bold">Skip-the-Basics Diagnostic Matrix</h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                  Check off commoditized CRUD/RAG basics you already know to reclaim up to 24 days, then reinvest them into claim-level evals &amp; concurrency.
+                </p>
+                <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-[#090C10] overflow-hidden mt-2">
+                  <div class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: ${m.diagnosticPct}%"></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-2">
+                <span class="font-mono text-xs text-slate-500">${m.daysSaved} tutorial days reclaimed</span>
+                <a href="#/diagnostic" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-colors">Run Diagnostic &rarr;</a>
+              </div>
+            </div>
+
+            <!-- Pillar 3 -->
+            <div class="rounded-2xl border border-slate-200 dark:border-[#1E2633] bg-white dark:bg-[#11161D] p-6 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs text-amber-500 font-bold">GATE 03 // SIGNAL OVER NOISE</span>
+                  <span class="font-mono text-sm font-bold">${m.outreachPct}%</span>
+                </div>
+                <h3 class="text-lg font-bold">Public Proof-of-Work &amp; Outreach Engine</h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                  Never build in silence until Day 90. Ship 8 weekly benchmark artifacts starting Week 4 and generate tailored founder/lead DMs.
+                </p>
+                <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-[#090C10] overflow-hidden mt-2">
+                  <div class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width: ${m.outreachPct}%"></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-2">
+                <span class="font-mono text-xs text-slate-500">${m.completedDropsCount}/8 drops shipped &bull; ${m.activeLeads} leads</span>
+                <a href="#/outreach" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition-colors">Launch Outreach &rarr;</a>
+              </div>
+            </div>
+
+            <!-- Pillar 4 -->
+            <div class="rounded-2xl border border-slate-200 dark:border-[#1E2633] bg-white dark:bg-[#11161D] p-6 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs text-purple-500 font-bold">GATE 04 // ADAPTIVE CONSISTENCY</span>
+                  <span class="font-mono text-sm font-bold">${m.sprintsPct}%</span>
+                </div>
+                <h3 class="text-lg font-bold">12-Week Adaptive Execution Sprints</h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                  Outcome-driven weekly sprints balancing building, coding, architecture whiteboarding, and outreach without rigid daily burnout.
+                </p>
+                <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-[#090C10] overflow-hidden mt-2">
+                  <div class="h-full bg-purple-500 rounded-full transition-all duration-300" style="width: ${m.sprintsPct}%"></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-2">
+                <span class="font-mono text-xs text-slate-500">${m.completedSprintCount} of ${m.totalSprintTasks} sprint milestones</span>
+                <a href="#/sprints" class="px-4 py-2 rounded-xl text-xs font-bold bg-purple-500 hover:bg-purple-400 text-white transition-colors">Open 12-Week Plan &rarr;</a>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function bindHubEvents() {
+      const crunchBtn = document.getElementById('toggle-crunch-btn');
+      if (crunchBtn) {
+        crunchBtn.addEventListener('click', () => {
+          state.crunchMode = !state.crunchMode;
+          saveState();
+          showToast(state.crunchMode ? 'Exam / Crunch Mode ON (90m streak mode)' : 'Standard execution hours restored', state.crunchMode ? 'amber' : 'success');
+          renderApp();
+        });
+      }
+
+      document.querySelectorAll('.hours-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.dailyHours = parseFloat(btn.dataset.hours);
+          state.crunchMode = false;
+          saveState();
+          renderApp();
+        });
+      });
+
+      document.querySelectorAll('.track-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.targetTrack = btn.dataset.track;
+          saveState();
+          renderApp();
+        });
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // PAGE 2: #/arena — NO-AUTOCOMPLETE CODING & STATE-MACHINE ARENA
+    // -------------------------------------------------------------------------
+    function renderArenaPage() {
+      const prob = CODING_PROBLEMS.find(p => p.id === state.selectedProblemId) || CODING_PROBLEMS[0];
+      const isSolved = state.solvedProblems.includes(prob.id);
+      const savedCode = state.scratchpads[prob.id] !== undefined
+        ? state.scratchpads[prob.id]
+        : `# Write clean, production-grade Python without AI autocomplete.\n# Speak your time & space complexity out loud before coding.\n\ndef solve():\n    pass\n`;
+      const lineCount = savedCode.split('\n').length;
+      const rubric = state.rubricChecks[prob.id] || { complexity: false, edgeCases: false, naming: false, outLoud: false };
+
+      const diffBadge = prob.difficulty === 'Easy'
+        ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
+        : prob.difficulty === 'Medium'
+        ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30'
+        : 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30';
+
+      return `
+        <div class="page-enter space-y-6">
+          <!-- Top Bar: Title + Live 45:00 Interview Clock -->
+          <div class="rounded-2xl border border-slate-200 dark:border-[#1E2633] bg-white dark:bg-[#11161D] p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <div class="font-mono text-xs text-sky-500 font-bold uppercase">Gate 01 // Live CoderPad &amp; State-Machine Simulation</div>
+              <h1 class="text-xl sm:text-2xl font-extrabold mt-0.5">No-Autocomplete Python Interview Arena</h1>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                ${state.solvedProblems.length}/10 problems mastered. Write pure Python from memory and grade yourself against the 4-point rubric.
+              </p>
+            </div>
+
+            <!-- Interactive Countdown Clock -->
+            <div id="arena-timer-card" class="flex flex-wrap items-center gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-[#090C10] border border-slate-200 dark:border-[#1E2633]">
+              <div id="arena-timer-display" class="font-mono text-2xl sm:text-3xl font-extrabold text-emerald-500 dark:text-[#00E599] px-2">
+                ${formatTimer(timerState.remainingSeconds)}
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-preset="45" class="timer-preset px-2.5 py-1.5 rounded-lg font-mono text-xs border border-slate-300 dark:border-[#1E2633] hover:border-emerald-500">45m</button>
+                <button type="button" data-preset="25" class="timer-preset px-2.5 py-1.5 rounded-lg font-mono text-xs border border-slate-300 dark:border-[#1E2633] hover:border-emerald-500">25m</button>
+                <button type="button" data-preset="15" class="timer-preset px-2.5 py-1.5 rounded-lg font-mono text-xs border border-slate-300 dark:border-[#1E2633] hover:border-emerald-500">15m</button>
+              </div>
+              <button id="arena-timer-toggle" type="button" class="px-4 py-2 rounded-xl font-mono text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-colors">
+                ${timerState.running ? 'Pause Timer' : 'Start Interview Clock'}
+              </button>
+            </div>
+          </div>
+
+          <!-- Split Workspace: Left Problem Selector & Spec | Right No-Autocomplete Scratchpad -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Problem Selector Sidebar (4 cols) -->
+            <div class="lg:col-span-4 space-y-2.5">
+              <div class="font-mono text-xs uppercase tracking-wider text-slate-500 px-1">10 High-Signal Interview Problems</div>
+              <div class="space-y-2 max-h-[680px] overflow-y-auto pr-1">
+                ${CODING_PROBLEMS.map(p => {
+                  const selected = p.id === prob.id;
+                  const solved = state.solvedProblems.includes(p.id);
+                  return `
+                    <button type="button" data-prob-id="${p.id}" class="prob-select-btn w-full text-left p-3.5 rounded-xl border transition-all ${selected ? 'bg-emerald-500/10 border-emerald-500 shadow-sm' : 'bg-white dark:bg-[#11161D] border-slate-200 dark:border-[#1E2633] hover:border-slate-400 dark:hover:border-slate-600'}">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-mono text-[11px] text-slate-500">#${String(p.id).padStart(2, '0')} &bull; ${escapeHtml(p.pattern)}</span>
+                        ${solved ? '<span class="px-2 py-0.5 rounded-md font-mono text-[10px] font-bold bg-emerald-500 text-slate-950">SOLVED</span>' : `<span class="font-mono text-[10px] text-slate-400">${p.difficulty}</span>`}
+                      </div>
+                      <div class="font-semibold text-sm mt-1 ${selected ? 'text-emerald-600 dark:text-[#00E599]' : ''}">${escapeHtml(p.title)}</div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Active Problem + Scratchpad (8 cols) -->
+            <div class="lg:col-span-8 space-y-5">
+              <!-- Problem Statement Card -->
+              <div class="rounded-2xl border border-slate-200 dark:border-[#1E2633] bg-white dark:bg-[#11161D] p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-1 rounded-lg font-mono text-xs font-bold border ${diffBadge}">${prob.difficulty}</span>
+                    <span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#090C10] border border-slate-200 dark:border-[#1E2633]">${escapeHtml(prob.pattern)}</span>
+                  </div>
+                  <button id="mark-prob-solved-btn" type="button" class="px-4 py-2 rounded-xl font-mono text-xs font-bold transition-colors ${isSolved ? 'bg-emerald-500 text-slate-950' : 'bg-slate-100 dark:bg-[#090C10] border border-slate-300 dark:border-[#1E2633] hover:border-emerald-500'}">
+                    ${isSolved ? '&#10003; Marked Solved' : 'Mark Problem Solved'}
+                  </button>
+                </div>
+
+                <h2 class="text-xl font-bold">${escapeHtml(prob.title)}</h2>
+                <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(prob.prompt)}</p>
+
+                <div class="space-y-1.5">
+                  <div class="font-mono text-xs text-slate-500 uppercase">Input / Output Example</div>
+                  <pre class="p-3.5 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto border border-slate-800">${escapeHtml(prob.example)}</pre>
+                </div>
+
+                <div class="space-y-1.5">
+                  <div class="font-mono text-xs text-amber-500 uppercase font-bold">Edge-Case Traps Interviewers Check</div>
+                  <ul class="list-disc list-inside text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-1">
+                    ${prob.edgeCases.map(ec => `<li>${escapeHtml(ec)}</li>`).join('')}
+                  </ul>
+                </div>
+
+                <!-- Collapsible Hint & Reference Solution -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                  <details class="rounded-xl border border-slate-200 dark:border-[#1E2633] bg-slate-50 dark:bg-[#090C10] p-3.5">
+                    <summary class="cursor-pointer font-mono text-xs font-bold text-sky-500 select-none">Reveal Structured Hint</summary>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">${escapeHtml(prob.hint)}</p>
+                  </details>
+
+                  <details class="rounded-xl border border-slate-200 dark:border-[#1E2633] bg-slate-50 dark:bg-[#090C10] p-3.5">
+                    <summary class="cursor-pointer font-mono text-xs font-bold text-emerald-500 select-none">Reveal Reference Python Solution</summary>
+                    <div class="mt-2.5 space-y-2">
+                      <pre class="p-3 rounded-lg bg-slate-950 text-emerald-300 font-mono text-[11px] overflow-x-auto border border-slate-800">${escapeHtml(prob.solution)}</pre>
+                      <button type="button" id="copy-ref-solution-btn" class="px-3 py-1.5 rounded-lg font-mono text-[11px] bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30">Copy Reference Code</button>
+                    </div>
+                  </details>
+                </div>
+              </div>
+
+              <!-- Distraction-Free Python Scratchpad -->
+              <div class="rounded-2xl border border-slate-200 dark:border-[#1E2633] bg-white dark:bg-[#11161D] p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2 font-mono text-xs">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                    <span class="ml-1 font-bold text-slate-700 dark:text-slate-300">solution.py (No-Autocomplete Mode)</span>
+                  </div>
+                  <div class="flex items-center gap-3 font-mono text-xs">
+                    <span id="scratchpad-lines" class="text-slate-500">${lineCount} lines</span>
+                    <button type="button" id="clear-scratchpad-btn" class="text-rose-500 hover:underline">Reset Buffer</button>
+                  </div>
+                </div>
+
+                <textarea id="arena-scratchpad" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" rows="13" class="w-full rounded-xl bg-[#090C10] text-emerald-300 font-mono text-xs sm:text-sm p-4 border border-slate-800 focus:border-emerald-500 focus:outline-none leading-relaxed">${escapeHtml(savedCode)}</textarea>
+
+                <!-- 4-Point Self-Grading Interview Rubric -->
+                <div class="pt-2 border-t border-slate-200 dark:border-[#1E2633]">
+                  <div class="font-mono text-xs text-slate-500 uppercase mb-2.5">4-Point Live Interview Self-Grading Rubric</div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    ${[
+                      { key: 'complexity', label: 'Optimal Time & Space Complexity Verified' },
+                      { key: 'edgeCases', label: 'All 3 Edge-Case Traps Handled Cleanly' },
+                      { key: 'naming', label: 'Production-Grade Types & Variable Naming' },
+                      { key: 'outLoud', label: 'Explained Approach Out Loud Before Coding' }
+                    ].map(item => `
+                      <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-[#090C10] border border-slate-200 dark:border-[#1E2633] cursor-pointer text-xs font-medium">
+                        <input type="checkbox" data-rubric-key="${item.key}" class="rubric-checkbox w-4 h-4 accent-emerald-500 rounded" ${rubric[item.key] ? 'checked' : ''} />
+                        <span>${item.label}</span>
+                      </label>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindArenaEvents() {
+      updateTimerDOM();
+
+      const toggleBtn = document.getElementById('arena-timer-toggle');
+      if (toggleBtn) toggleBtn.addEventListener('click', toggleArenaTimer);
+
+      document.querySelectorAll('.timer-preset').forEach(btn => {
+        btn.addEventListener('click', () => setArenaPreset(parseInt(btn.dataset.preset, 10)));
+      });
+
+      document.querySelectorAll('.prob-select-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedProblemId = parseInt(btn.dataset.probId, 10);
+          saveState();
+          renderApp();
+        });
+      });
+
+      const solveBtn = document.getElementById('mark-prob-solved-btn');
+      if (solveBtn) {
+        solveBtn.addEventListener('click', () => {
+          const id = state.selectedProblemId;
+          if (state.solvedProblems.includes(id)) {
+            state.solvedProblems = state.solvedProblems.filter(x => x !== id);
+            showToast('Unmarked problem', 'amber');
+          } else {
+            state.solvedProblems.push(id);
+            showToast('Problem marked SOLVED! Offer odds updated.');
+          }
+          saveState();
+          renderApp();
+        });
+      }
+
+      const copyRefBtn = document.getElementById('copy-ref-solution-btn');
+      if (copyRefBtn) {
+        copyRefBtn.addEventListener('click', () => {
+          const prob = CODING_PROBLEMS.find(p => p.id === state.selectedProblemId) || CODING_PROBLEMS[0];
+          copyTextToClipboard(prob.solution, 'Reference Python solution copied');
+        });
+      }
+
+      const pad = document.getElementById('arena-scratchpad');
+      if (pad) {
+        // Support Tab key -> 4 spaces
+        pad.addEventListener('keydown', (e) => {
+          if (e.key === 'Tab') {
+            e.preventDefault();
+            const start = pad.selectionStart;
+            const end = pad.selectionEnd;
+            pad.value = pad.value.substring(0, start) + '    ' + pad.value.substring(end);
+            pad.selectionStart = pad.selectionEnd = start + 4;
+            state.scratchpads[state.selectedProblemId] = pad.value;
+            saveState();
+          }
+        });
+        pad.addEventListener('input', () => {
+          state.scratchpads[state.selectedProblemId] = pad.value;
+          const linesEl = document.getElementById('scratchpad-lines');
+          if (linesEl) linesEl.textContent = `${pad.value.split('\n').length} lines`;
+          saveState();
+        });
+      }
+
+      const clearBtn = document.getElementById('clear-scratchpad-btn');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          delete state.scratchpads[state.selectedProblemId];
+          saveState();
+          renderApp();
+        });
+      }
+
+      document.querySelectorAll('.rubric-checkbox').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const id = state.selectedProblemId;
+          if (!state.rubricChecks[id]) {
+            state.rubricChecks[id] = { complexity: false, edgeCases: false, naming: false, outLoud: false };
+          }
+          state.rubricChecks[id][cb.dataset.rubricKey] = cb.checked;
+          saveState();
+        });
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // PAGE 3: #/diagnostic — SKIP-THE-BASICS DIAGNOSTIC & SENIOR UPGRADE MATRIX
+    // -------------------------------------------------------------------------
+    function renderDiagnosticPage() {
+      const m = computeMetrics();
+
+      // Build dynamic Senior Reinvestment Queue from uncompleted upgrades (prioritizing domains where basics are already mastered)
+      const prioritizedQueue = [];
+      DIAGNOSTIC_DOMAINS.forEach(dom => {
+        const skipped = state.masteredBasics.includes(dom.id);
+        dom.upgrades.forEach(upg => {
+          if (!state.completedUpgrades.includes(upg.id)) {
+            prioritizedQueue.push({
+              domain: dom.domain,
+              text: upg.text,
+              fastTracked: skipped
+            });
+          }
+        });
+      });
+      prioritizedQueue.sort((a, b) => (b.fastTracked === a.fastTracked ? 0 : b.fastTracked ? 1 : -1));
+
+      return `
+        <div class="page-enter space-y-6">
+          <!-- Live Summary Banner -->
+          <div class="rounded-2xl border border-slate-200 dark:border-[#1E2633] bg-white dark:bg-[#11161D] p-6 sm:p-8">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div class="space-y-2 max-w-2xl">
+                <div class="font-mono text-xs text-emerald-500 font-bold uppercase">Gate 02 // Diagnostic Compression</div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold">Skip-the-Basics &amp; Senior Reinvestment Matrix</h1>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Do not waste weeks repeating Docker, FastAPI CRUD, or basic RAG tutorials you have already shipped. Check off mastered basics below to reclaim tutorial days and reinvest them into high-signal senior differentiators.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 shrink-0">
+                <div class="p-4 rounded-2xl bg-sky-500/10 border border-sky-500/30 text-center">
+                  <div class="font-mono text-2xl sm:text-3xl font-extrabold text-sky-500">+${m.daysSaved}d</div>
+                  <div class="font-mono text-[11px] text-slate-500 uppercase mt-1">Tutorial Days Saved</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center">
+                  <div class="font-mono text-2xl sm:text-3xl font-extrabold text-emerald-500">${m.completedUpgradesCount}/${m.totalUpgrades}</div>
+                  <div class="font-mono text-[11px] text-slate-500 uppercase mt-1">Senior Upgrades Done</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Senior Reinvestment Queue -->
+          <div class="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-5 sm:p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm sm:text-base font-bold text-emerald-700 dark:text-[#00E599] flex items-center gap-2">
+                <span>&#9889; Prioritized Senior Reinvestment Queue</span>
+                <span class="font-mono text-xs px-2 py-0.5 rounded bg-emerald-500/20">${prioritizedQueue.length} remaining</span>
+              </h2>
+              <span class="font-mono text-[11px] text-slate-500 hidden sm:inline">Fast-tracked items come from skipped basics</span>
+            </div>
+            ${prioritizedQueue.length === 0 ? `
+              <p class="text-sm text-emerald-600 dark:text-emerald-300 font-medium">All 12 Senior Differentiators completed! Your technical portfolio is operating at staff/senior interview depth.</p>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                ${prioritizedQueue.slice(0, 6).map((item, idx) => `
+                  <div class="p-3 rounded-xl bg-white dark:bg-[#090C10] border border-slate-200 dark:border-[#1E2633] flex items-start gap-2.5">
+                    <span class="font-mono text-xs font-bold px-2 py-0.5 rounded ${item.fastTracked ? 'bg-sky-500/20 text-sky-500' : 'bg-slate-200 dark:bg-slate-800 text-slate-500'}">#${idx + 1}</span>
+                    <div class="text-xs">
+                      <div class="font-mono text-[10px] text-slate-500 uppercase">${escapeHtml(item.domain)} ${item.fastTracked ? '&bull; FAST-TRACKED' : ''}</div>
+                      <div class="font-medium text-slate-800 dark:text-slate-200 mt-0.5">${escapeHtml(item.text)}</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+
+          <!-- 6 Engineering Domain Cards -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            ${DIAGNOSTIC_DOMAINS.map(dom => {
+              const basicChecked = state.masteredBasics.includes(dom.id);
+              return `
+                <div class="rounded-2xl border border-slate-200 dark:border-[#1E2633] bg-white dark:bg-[#11161D] p-6 space-y-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-base sm:text-lg font-bold">${escapeHtml(dom.domain)}</h3>
+                    <span class="px-2.5 py-1 rounded-lg font-mono text-xs font-bold ${basicChecked ? 'bg-sky-500 text-slate-950' : 'bg-slate-100 dark:bg-[#090C10] text-slate-500 border border-slate-200 dark:border-[#1E2633]'}">
+                      ${basicChecked ? `SAVED +${dom.daysSaved} DAYS` : `SAVE ${dom.daysSaved} DAYS`}
+                    </span>
+                  </div>
+
+                  <!-- Commoditized Basic Box -->
+                  <label class="block p-4 rounded-xl border transition-all cursor-pointer ${basicChecked ? 'bg-sky-500/10 border-sky-500/40' : 'bg-slate-50 dark:bg-[#090C10] border-slate-200 dark:border-[#1E2633]'}">
+                    <div class="flex items-start gap-3">
+                      <input type="checkbox" data-basic-id="${dom.id}" class="diag-basic-cb mt-1 w-4 h-4 accent-sky-500 rounded" ${basicChecked ? 'checked' : ''} />
+                      <div class="space-y-1">
+                        <div class="font-mono text-[11px] font-bold uppercase text-sky-600 dark:text-sky-400">
+                          Commoditized Basic (Check to Skip)
+                        </div>
+                        <div class="text-sm font-semibold ${basicChecked ? 'line-through opacity-75' : ''}">${escapeHtml(dom.basicTitle)}</div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml(dom.basicNote)}</p>
+                      </div>
+                    </div>
+                  </label>
+
+                  <!-- Senior Differentiators -->
+                  <div class="space-y-2">
+                    <div class="font-mono text-[11px] font-bold uppercase text-emerald-600 dark:text-[#00E599]">
+                      Senior Differentiators (Reinvest Saved Time Here)
+                    </div>
+                    ${dom.upgrades.map(upg => {
+                      const upgChecked = state.completedUpgrades.includes(upg.id);
+                      return `
+                        <label class="flex items-start gap-3 p-3 rounded-xl border transition-all cursor-pointer ${upgChecked ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-slate-50 dark:bg-[#090C10] border-slate-200 dark:border-[#1E2633] hover:border-emerald-500/40'}">
+                          <input type="checkbox" data-upg-id="${upg.id}" class="diag-upg-cb mt-0.5 w-4 h-4 accent-emerald-500 rounded" ${upgChecked ? 'checked' : ''} />
+                          <span class="text-xs sm:text-sm font-medium leading-snug ${upgChecked ? 'text-emerald-700 dark:text-emerald-300' : ''}">${escapeHtml(upg.text)}</span>
+                        </label>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function bindDiagnosticEvents() {
+      document.querySelectorAll('.diag-basic-cb').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const id = cb.dataset.basicId;
+          if (cb.checked && !state.masteredBasics.includes(id)) {
+            state.masteredBasics.push(id);
+            showToast('Basics skipped — days reinvested into Senior Queue!', 'sky');
+          } else {
+            state.masteredBasics = state.masteredBasics.filter(x => x !== id);
+          }
+          saveState();
+          renderApp();
+        });
+      });
+
+      document.querySelectorAll('.diag-upg-cb').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const id = cb.dataset.upgId;
+          if (cb.checked && !state.completedUpgrades.includes(id)) {
+            state.completedUpgrades.push(id);
+            showToast('Senior differentiator completed!');
+          } else {
+            state.completedUpgrades = state.completedUpgrades.filter(x => x !== id);
+          }
+          saveState();
+          renderApp();
+        });
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // PAGE 4: #/outreach — PUBLIC PROOF-OF-WORK & DIRECT OUTREACH ENGINE
+    // -------------------------------------------------------------------------
+    function generateOutreachTemplates(form) {
+      const name = form.recipientName.trim() || 'there';
+      const company = form.companyName.trim() || 'your team';
+      const metric = form.hardMetric.trim() || 'built a fault-tolerant agentic pipeline with automated evals';
+      const link = form.repoLink.trim() || 'https://github.com/yourhandle/agent-system';
+
+      const roleContext = form.recipientRole === 'Founder / CTO'
+        ? `shipping reliable AI agents fast without breaking production`
+        : form.recipientRole === 'AI Engineering Lead'
+        ? `eliminating hallucinations and tail-latency bottlenecks in agent workflows`
+        : `hiring engineers who already build production-evaluated AI systems`;
+
+      const dm = `Hey ${name} — been following what ${company} is building around ${roleContext}.\n\nInstead of sending a generic resume, I just shipped a benchmarked agent system where I ${metric}.\n\n30-sec demo + architecture breakdown: ${link}\n\nOpen to a quick 10-min chat if you're hiring Agentic AI builders?`;
+
+      const email = `Subject: Production Agentic AI benchmark (${company}) — ${metric.slice(0, 48)}...\n\nHi ${name},\n\nI'm an Agentic AI Engineer focused on deterministic state machines, hybrid retrieval, and automated evaluation harnesses. Looking at ${company}'s stack, I wanted to share a concrete system I recently built and benchmarked:\n\n• Impact: ${metric}\n• Stack: Async FastAPI + SSE, PostgreSQL (pgvector + tsvector RRF + node checkpointing), Redis rate limiting, and CI-gated evals\n• Repo & Live Architecture Doc: ${link}\n\nWould love to connect for 10 minutes this week to discuss how I could contribute to ${company}'s engineering team.\n\nBest,\n[Your Name]`;
+
+      const followup = `Hey ${name} — quick bump with a fresh benchmark update on the repo I shared (${link}).\n\nJust added a k6 concurrency load test (500 concurrent streaming sessions) and a CI regression gate that blocks prompt changes if faithfulness drops below 95%. Would love to hear if ${company} has open AI engineering roles this quarter.`;
+
+      return { dm, email, followup };
+    }
+
+    function renderOutreachPage() {
+      const templates = generateOutreachTemplates(state.outreachForm);
+      const stages = ['Target', 'Proof Sent', 'Reply / Intro', 'Live Coding', 'System Design', 'Offer'];
+
+      return `
+        <div class="page-enter space-y-8">
+          <!-- Header -->
+          <div class="rounded-2xl border border-slate-200 dark:border-[#1E2633] bg-white dark:bg-[#11161D] p-6 sm:p-8">
+            <div class="font-mono text-xs text-amber-500 font-bold uppercase">Gate 03 // Anti-Silence Distribution Engine</div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold mt-1">Public Proof-of-Work &amp; Direct Outreach</h1>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 max-w-3xl leading-relaxed">
+              Waiting until Day 90 to apply cold on job boards wastes 80% of your leverage. Ship weekly engineering proof starting Week 4 and send high-signal metrics directly to Founders and AI Engineering Leads.
+            </p>
+          </div>
+
+          <!-- Section A: 8 High-Signal Proof-of-Work Drops -->
+          <section class="rounded-2xl border border-slate-200 dark:border-[#1E2633] bg-white dark:bg-[#11161D] p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 class="text-lg font-bold">Section A: 8 High-Signal Proof-of-Work Drops (Weeks 4–11)</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Ship one concrete artifact every week. Check off as you publish.</p>
+              </div>
+              <span class="font-mono text-xs font-bold px-3 py-1.5 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
+                ${state.completedDrops.length} / 8 DROPS PUBLISHED
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              ${PROOF_DROPS.map(drop => {
+                const done = state.completedDrops.includes(drop.id);
+                return `
+                  <label class="p-4 rounded-xl border transition-all cursor-pointer flex items-start gap-3 ${done ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-slate-50 dark:bg-[#090C10] border-slate-200 dark:border-[#1E2633] hover:border-amber-500/40'}">
+                    <input type="checkbox" data-drop-id="${drop.id}" class="proof-drop-cb mt-1 w-4 h-4 accent-emerald-500 rounded" ${done ? 'checked' : ''} />
+                    <div class="space-y-1 min-w-0">
+                      <div class="flex items-center gap-2 font-mono text-[11px]">
+                        <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-600 dark:text-amber-400 font-bold">${drop.week}</span>
+                        <span class="text-slate-500 truncate">${escapeHtml(drop.format)}</span>
+                      </div>
+                      <div class="font-bold text-sm">${escapeHtml(drop.title)}</div>
+                      <div class="font-mono text-xs text-emerald-600 dark:text-[#00E599]">Target Proof: ${escapeHtml(drop.metric)}</div>
+                    </div>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- Section B: High-Signal Cold Outreach Generator -->
+          <section class="rounded-2xl border border-slate-200 dark:border-[#1E2633] bg-white dark:bg-[#11161D] p-6 space-y-5">
+            <div>
+              <h2 class="text-lg font-bold">Section B: Zero-Fluff Cold Outreach Generator</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Plug in your hard benchmark metric and repo URL to generate 3 crisp outreach templates.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div>
+                <label class="block font-mono text-xs text-slate-500 mb-1">Recipient Name</label>
+                <input id="outreach-recipient" type="text" value="${escapeHtml(state.outreachForm.recipientName)}" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#090C10] border border-slate-300 dark:border-[#1E2633] text-sm focus:border-emerald-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block font-mono text-xs text-slate-500 mb-1">Company / Startup</label>
+                <input id="outreach-company" type="text" value="${escapeHtml(state.outreachForm.companyName)}" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#090C10] border border-slate-300 dark:border-[#1E2633] text-sm focus:border-emerald-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block font-mono text-xs text-slate-500 mb-1">Recipient Role</label>
+                <select id="outreach-role" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#090C10] border border-slate-300 dark:border-[#1E2633] text-sm focus:border-emerald-500 focus:outline-none">
+                  ${['Founder / CTO', 'AI Engineering Lead', 'Technical Recruiter'].map(r => `<option value="${r}" ${state.outreachForm.recipientRole === r ? 'selected' : ''}>${r}</option>`).join('')}
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block font-mono text-xs text-slate-500 mb-1">Your Hard Engineering Metric / Proof</label>
+                <input id="outreach-metric" type="text" value="${escapeHtml(state.outreachForm.hardMetric)}" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#090C10] border border-slate-300 dark:border-[#1E2633] text-sm focus:border-emerald-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block font-mono text-xs text-slate-500 mb-1">GitHub Repo / Demo Link</label>
+                <input id="outreach-link" type="text" value="${escapeHtml(state.outreachForm.repoLink)}" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#090C10] border border-slate-300 dark:border-[#1E2633] text-sm focus:border-emerald-500 focus:outline-none" />
+              </div>
+            </div>
+
+            <!-- 3 Generated Output Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 pt-2">
+              ${[
+                { id: 'tpl-dm', title: '1. X / Twitter or LinkedIn DM', text: templates.dm },
+                { id: 'tpl-email', title: '2. Direct Founder / Lead Email', text: templates.email },
+                { id: 'tpl-followup', title: '3. 5-Day Benchmark Follow-Up', text: templates.followup }
+              ].map(card => `
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#090C10] border border-slate-200 dark:border-[#1E2633] flex flex-col justify-between gap-3">
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                      <span class="font-mono text-xs font-bold text-emerald-600 dark:text-[#00E599]">${card.title}</span>
+                    </div>
+                    <pre id="${card.id}" class="whitespace-pre-wrap font-sans text-xs text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(card.text)}</pre>
+                  </div>
+                  <button type="button" data-copy-target="${card.id}" class="copy-tpl-btn w-full py-2 rounded-xl font-mono text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500 hover:text-slate-950 text-emerald-600 dark:text-[#00E599] border border-emerald-500/30 transition-colors">
+                    Copy Message
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Section C: Lightweight Application & Outreach CRM -->
+          <section class="rounded-2xl border border-slate-200 dark:border-[#1E2633] bg-white dark:bg-[#11161D] p-6 space-y-4">
+            <div>
+              <h2 class="text-lg font-bold">Section C: Direct Outreach &amp; Pipeline CRM</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Track every founder DM, referral, and technical loop in one place.</p>
+            </div>
+
+            <!-- Add New Lead Form -->
+            <form id="crm-add-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 p-4 rounded-xl bg-slate-50 dark:bg-[#090C10] border border-slate-200 dark:border-[#1E2633]">
+              <input id="crm-company" type="text" required placeholder="Company Name *" class="px-3 py-2 rounded-xl bg-white dark:bg-[#11161D] border border-slate-300 dark:border-[#1E2633] text-xs" />
+              <input id="crm-contact" type="text" required placeholder="Contact / Role *" class="px-3 py-2 rounded-xl bg-white dark:bg-[#11161D] border border-slate-300 dark:border-[#1E2633] text-xs" />
+              <select id="crm-channel" class="px-3 py-2 rounded-xl bg-white dark:bg-[#11161D] border border-slate-300 dark:border-[#1E2633] text-xs">
+                <option value="X / Twitter DM">X / Twitter DM</option>
+                <option value="LinkedIn DM">LinkedIn DM</option>
+                <option value="Direct Email">Direct Email</option>
+                <option value="Warm Referral">Warm Referral</option>
+              </select>
+              <input id="crm-date" type="date" value="2026-12-15" class="px-3 py-2 rounded-xl bg-white dark:bg-[#11161D] border border-slate-300 dark:border-[#1E2633] text-xs font-mono" />
+              <button type="submit" class="px-4 py-2 rounded-xl font-mono text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-colors">
+                + Add to Pipeline
+              </button>
+            </form>
+
+            <!-- CRM Table -->
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 dark:border-[#1E2633] font-mono text-[11px] text-slate-500 uppercase">
+                    <th class="py-2.5 px-3">Company</th>
+                    <th class="py-2.5 px-3">Contact</th>
+                    <th class="py-2.5 px-3">Channel</th>
+                    <th class="py-2.5 px-3">Pipeline Stage</th>
+                    <th class="py-2.5 px-3">Next Action</th>
+                    <th class="py-2.5 px-3 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-[#1E2633] text-xs sm:text-sm">
+                  ${state.crmLeads.length === 0 ? `
+                    <tr><td colspan="6" class="py-6 text-center text-slate-500 font-mono text-xs">No leads tracked yet. Add your first target company above.</td></tr>
+                  ` : state.crmLeads.map(lead => `
+                    <tr class="hover:bg-slate-50 dark:hover:bg-[#090C10]/60">
+                      <td class="py-3 px-3 font-bold">${escapeHtml(lead.company)}</td>
+                      <td class="py-3 px-3 text-slate-600 dark:text-slate-300">${escapeHtml(lead.contact)}</td>
+                      <td class="py-3 px-3 font-mono text-xs">${escapeHtml(lead.channel)}</td>
+                      <td class="py-3 px-3">
+                        <select data-lead-id="${lead.id}" class="crm-stage-select px-2.5 py-1 rounded-lg font-mono text-xs font-semibold bg-slate-100 dark:bg-[#090C10] border border-slate-300 dark:border-[#1E2633]">
+                          ${stages.map(st => `<option value="${st}" ${lead.stage === st ? 'selected' : ''}>${st}</option>`).join('')}
+                        </select>
+                      </td>
+                      <td class="py-3 px-3 font-mono text-xs text-slate-500">${escapeHtml(lead.nextAction || '')}</td>
+                      <td class="py-3 px-3 text-right">
+                        <button type="button" data-del-id="${lead.id}" class="crm-del-btn text-xs font-mono text-rose-500 hover:underline">Remove</button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function bindOutreachEvents() {
+      document.querySelectorAll('.proof-drop-cb').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const id = cb.dataset.dropId;
+          if (cb.checked && !state.completedDrops.includes(id)) {
+            state.completedDrops.push(id);
+            showToast('Proof-of-Work drop logged!');
+          } else {
+            state.completedDrops = state.completedDrops.filter(x => x !== id);
+          }
+          saveState();
+          renderApp();
+        });
+      });
+
+      const refreshTemplates = () => {
+        state.outreachForm.recipientName = document.getElementById('outreach-recipient').value;
+        state.outreachForm.companyName = document.getElementById('outreach-company').value;
+        state.outreachForm.recipientRole = document.getElementById('outreach-role').value;
+        state.outreachForm.hardMetric = document.getElementById('outreach-metric').value;
+        state.outreachForm.repoLink = document.getElementById('outreach-link').value;
+        saveState();
+
+        const t = generateOutreachTemplates(state.outreachForm);
+        document.getElementById('tpl-dm').textContent = t.dm;
+        document.getElementById('tpl-email').textContent = t.email;
+        document.getElementById('tpl-followup').textContent = t.followup;
+      };
+
+      ['outreach-recipient', 'outreach-company', 'outreach-role', 'outreach-metric', 'outreach-link'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', refreshTemplates);
+      });
+
+      document.querySelectorAll('.copy-tpl-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.copyTarget);
+          if (target) copyTextToClipboard(target.textContent, 'Outreach message copied!');
+        });
+      });
+
+      const crmForm = document.getElementById('crm-add-form');
+      if (crmForm) {
+        crmForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const company = document.getElementById('crm-company').value.trim();
+          const contact = document.getElementById('crm-contact').value.trim();
+          const channel = document.getElementById('crm-channel').value;
+          const nextAction = document.getElementById('crm-date').value;
+          if (!company || !contact) return;
+
+          state.crmLeads.unshift({
+            id: 'lead-' + Date.now(),
+            company,
+            contact,
+            channel,
+            stage: 'Proof Sent',
+            nextAction
+          });
+          saveState();
+          showToast(`Added ${company} to outreach pipeline`);
+          renderApp();
+        });
+      }
+
+      document.querySelectorAll('.crm-stage-select').forEach(sel => {
+        sel.addEventListener('change', () => {
+          const lead = state.crmLeads.find(l => l.id === sel.dataset.leadId);
+          if (lead) {
+            lead.stage = sel.value;
+            saveState();
+            showToast(`Updated ${lead.company} -> ${sel.value}`);
+          }
+        });
+      });
+
+      document.querySelectorAll('.crm-del-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.crmLeads = state.crmLeads.filter(l => l.id !== btn.dataset.delId);
+          saveState();
+          renderApp();
+        });
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // PAGE 5: #/sprints — 12-WEEK ADAPTIVE EXECUTION ROADMAP
+    // -------------------------------------------------------------------------
+    function renderSprintsPage() {
+      const m = computeMetrics();
+      const filteredWeeks = SPRINT_WEEKS.filter(w => {
+        if (state.sprintFilterPhase !== 'all' && String(w.phase) !== String(state.sprintFilterPhase)) {
+          return false;
+        }
+        return true;
+      });
+
+      const tagColors = {
+        'Build & Evals': 'bg-emerald-500/15 text-emerald-600 dark:text-[#00E599] border-emerald-500/30',
+        'Timed Python': 'bg-sky-500/15 text-sky-600 dark:text-sky-400 border-sky-500/30',
+        'System Design': 'bg-purple-500/15 text-purple-600 dark:text-purple-400 border-purple-500/30',
+        'Proof & Outreach': 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30'
+      };
+
+      return `
+        <div class="page-enter space-y-6">
+          <!-- Top Header & Filters -->
+          <div class="rounded-2xl border border-slate-200 dark:border-[#1E2633] bg-white dark:bg-[#11161D] p-6 space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div>
+                <div class="font-mono text-xs text-purple-500 font-bold uppercase">Gate 04 // Resilient Weekly Milestones</div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold mt-0.5">12-Week Adaptive Execution Roadmap</h1>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+                  Every week enforces the <strong>50% Build/Evals &bull; 25% Timed Python &bull; 15% System Design &bull; 10% Distribution</strong> balance—immune to single-day disruptions.
+                </p>
+              </div>
+              <div class="px-4 py-3 rounded-2xl bg-slate-50 dark:bg-[#090C10] border border-slate-200 dark:border-[#1E2633] font-mono text-xs shrink-0">
+                <span class="text-slate-500">MILESTONES COMPLETED:</span>
+                <span class="font-extrabold text-emerald-500 ml-1">${m.completedSprintCount} / ${m.totalSprintTasks} (${m.sprintsPct}%)</span>
+              </div>
+            </div>
+
+            <!-- Phase & Focus Tag Filters -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-slate-200 dark:border-[#1E2633]">
+              <div class="flex flex-wrap gap-1.5">
+                ${[
+                  { id: 'all', label: 'All 12 Weeks' },
+                  { id: '1', label: 'Phase 1: Wks 1–4 (Core & RAG)' },
+                  { id: '2', label: 'Phase 2: Wks 5–8 (Agents & Evals)' },
+                  { id: '3', label: 'Phase 3: Wks 9–12 (Scale & Offers)' }
+                ].map(tab => `
+                  <button type="button" data-phase="${tab.id}" class="sprint-phase-btn px-3 py-1.5 rounded-xl font-mono text-xs font-semibold border transition-colors ${String(state.sprintFilterPhase) === tab.id ? 'bg-emerald-500 text-slate-950 border-emerald-400' : 'bg-slate-50 dark:bg-[#090C10] border-slate-200 dark:border-[#1E2633] hover:border-emerald-500/50'}">
+                    ${tab.label}
+                  </button>
+                `).join('')}
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                ${['all', 'Build & Evals', 'Timed Python', 'System Design', 'Proof & Outreach'].map(tag => `
+                  <button type="button" data-tag="${tag}" class="sprint-tag-btn px-2.5 py-1.5 rounded-xl font-mono text-[11px] font-semibold border transition-colors ${state.sprintFilterTag === tag ? 'bg-sky-500 text-slate-950 border-sky-400' : 'bg-slate-50 dark:bg-[#090C10] border-slate-200 dark:border-[#1E2633]'}">
+                    ${tag === 'all' ? 'All Pillars' : tag}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Weekly Milestone Cards Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            ${filteredWeeks.map(w => {
+              const visibleTasks = state.sprintFilterTag === 'all'
+                ? w.tasks
+                : w.tasks.filter(t => t.tag === state.sprintFilterTag);
+              const weekDoneCount = w.tasks.filter(t => state.completedSprintTasks.includes(t.id)).length;
+              const noteVal = state.sprintNotes[w.week] || '';
+
+              return `
+                <div class="rounded-2xl border border-slate-200 dark:border-[#1E2633] bg-white dark:bg-[#11161D] p-6 flex flex-col justify-between gap-4">
+                  <div class="space-y-3.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/30">
+                        WEEK ${String(w.week).padStart(2, '0')} &bull; PHASE ${w.phase}
+                      </span>
+                      <span class="font-mono text-xs font-bold ${weekDoneCount === 4 ? 'text-emerald-500' : 'text-slate-500'}">
+                        ${weekDoneCount}/4 Done
+                      </span>
+                    </div>
+
+                    <h3 class="text-lg font-bold">${escapeHtml(w.title)}</h3>
+
+                    <div class="space-y-2">
+                      ${visibleTasks.map(task => {
+                        const checked = state.completedSprintTasks.includes(task.id);
+                        return `
+                          <label class="flex items-start gap-3 p-3 rounded-xl border transition-all cursor-pointer ${checked ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-slate-50 dark:bg-[#090C10] border-slate-200 dark:border-[#1E2633] hover:border-slate-400 dark:hover:border-slate-600'}">
+                            <input type="checkbox" data-task-id="${task.id}" class="sprint-task-cb mt-0.5 w-4 h-4 accent-emerald-500 rounded" ${checked ? 'checked' : ''} />
+                            <div class="space-y-1">
+                              <span class="inline-block px-2 py-0.5 rounded font-mono text-[10px] font-bold border ${tagColors[task.tag]}">${task.tag}</span>
+                              <p class="text-xs sm:text-sm leading-snug ${checked ? 'line-through opacity-75' : ''}">${escapeHtml(task.text)}</p>
+                            </div>
+                          </label>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+
+                  <!-- Per-Week Engineering Log / Notes -->
+                  <div class="pt-2 border-t border-slate-200 dark:border-[#1E2633]">
+                    <input type="text" data-week-note="${w.week}" value="${escapeHtml(noteVal)}" placeholder="Week ${w.week} log: paste PR link, eval score, or blocker note..." class="sprint-note-input w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#090C10] border border-slate-200 dark:border-[#1E2633] font-mono text-xs focus:border-emerald-500 focus:outline-none" />
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function bindSprintsEvents() {
+      document.querySelectorAll('.sprint-phase-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.sprintFilterPhase = btn.dataset.phase;
+          saveState();
+          renderApp();
+        });
+      });
+
+      document.querySelectorAll('.sprint-tag-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.sprintFilterTag = btn.dataset.tag;
+          saveState();
+          renderApp();
+        });
+      });
+
+      document.querySelectorAll('.sprint-task-cb').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const id = cb.dataset.taskId;
+          if (cb.checked && !state.completedSprintTasks.includes(id)) {
+            state.completedSprintTasks.push(id);
+            showToast('Sprint milestone completed!');
+          } else {
+            state.completedSprintTasks = state.completedSprintTasks.filter(x => x !== id);
+          }
+          saveState();
+          renderApp();
+        });
+      });
+
+      document.querySelectorAll('.sprint-note-input').forEach(inp => {
+        inp.addEventListener('input', () => {
+          state.sprintNotes[inp.dataset.weekNote] = inp.value;
+          saveState();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 7. ROUTER & APPLICATION BOOTSTRAP
+    // =========================================================================
+    const ROUTES = {
+      '/hub': { render: renderHubPage, bind: bindHubEvents },
+      '/arena': { render: renderArenaPage, bind: bindArenaEvents },
+      '/diagnostic': { render: renderDiagnosticPage, bind: bindDiagnosticEvents },
+      '/outreach': { render: renderOutreachPage, bind: bindOutreachEvents },
+      '/sprints': { render: renderSprintsPage, bind: bindSprintsEvents }
+    };
+
+    function getCurrentRoute() {
+      const hash = window.location.hash.replace(/^#/, '');
+      return ROUTES[hash] ? hash : '/hub';
+    }
+
+    function updateNavHighlights(activeRoute) {
+      document.querySelectorAll('.nav-link').forEach(link => {
+        const isMatch = link.dataset.route === activeRoute;
+        if (isMatch) {
+          link.className = 'nav-link px-3 py-2 rounded-xl text-sm font-bold bg-emerald-500/15 text-emerald-600 dark:text-[#00E599] border border-emerald-500/30 transition-all';
+        } else {
+          link.className = 'nav-link px-3 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#11161D] transition-all';
+        }
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        const isMatch = link.dataset.route === activeRoute;
+        if (isMatch) {
+          link.className = 'mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-bold bg-emerald-500/15 text-emerald-600 dark:text-[#00E599]';
+        } else {
+          link.className = 'mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1E2633]';
+        }
+      });
+    }
+
+    function applyTheme() {
+      const html = document.documentElement;
+      if (state.theme === 'dark') {
+        html.classList.add('dark');
+      } else {
+        html.classList.remove('dark');
+      }
+    }
+
+    function renderApp() {
+      applyTheme();
+      updateGlobalTelemetry();
+      const route = getCurrentRoute();
+      updateNavHighlights(route);
+
+      const root = document.getElementById('app-root');
+      const handler = ROUTES[route];
+      root.innerHTML = handler.render();
+      handler.bind();
+    }
+
+    // Global Event Listeners
+    window.addEventListener('hashchange', () => {
+      const mobileNav = document.getElementById('mobile-nav');
+      if (mobileNav) mobileNav.classList.add('hidden');
+      renderApp();
+    });
+
+    document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+    });
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      const mobileNav = document.getElementById('mobile-nav');
+      mobileNav.classList.toggle('hidden');
+    });
+
+    // Export JSON
+    document.getElementById('footer-export-btn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `offer-engine-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Progress exported as JSON');
+    });
+
+    // Import JSON
+    document.getElementById('footer-import-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        try {
+          const imported = JSON.parse(evt.target.result);
+          state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...imported };
+          saveState();
+          showToast('Progress restored from JSON!');
+          renderApp();
+        } catch (err) {
+          showToast('Invalid JSON backup file', 'amber');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // Reset All
+    document.getElementById('footer-reset-btn').addEventListener('click', () => {
+      openConfirmModal(
+        'Reset All Offer Engine Progress?',
+        'This will clear your solved coding problems, diagnostic checkmarks, outreach CRM leads, and 12-week sprint progress from this browser.',
+        () => {
+          localStorage.removeItem(STORAGE_KEY);
+          state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+          saveState();
+          showToast('All state reset to clean defaults', 'amber');
+          renderApp();
+        }
+      );
+    });
+
+    // Initial Boot
+    if (!window.location.hash) {
+      window.location.hash = '#/hub';
+    } else {
+      renderApp();
+    }
+  </script>
+</body>
+</html>

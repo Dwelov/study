@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agentic AI Systems — 90-Day Production &amp; Interview Roadmap</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#090D16',
+              900: '#111827',
+              800: '#1E293B',
+              700: '#334155',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Smooth scrolling and subtle custom scrollbars */
+    html { scroll-behavior: smooth; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #10B981; }
+    .fade-in { animation: fadeIn 0.22s ease-out forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#090D16] dark:text-[#F8FAFC] font-sans antialiased min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-300">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-50 border-b border-slate-200 dark:border-[#1E293B] bg-white/90 dark:bg-[#090D16]/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand -->
+        <a href="#/overview" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-500 group-hover:bg-emerald-500 group-hover:text-slate-950 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-bold tracking-tight text-sm sm:text-base block leading-tight">Agentic AI Systems</span>
+            <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 block leading-tight">90-DAY PROD &amp; INTERVIEW OS</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav id="desktop-nav" class="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+          <a href="#/overview" data-route="/overview" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Command Center</a>
+          <a href="#/roadmap" data-route="/roadmap" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">90-Day Roadmap</a>
+          <a href="#/architecture" data-route="/architecture" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Millions-Scale Arch</a>
+          <a href="#/capstone" data-route="/capstone" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Capstone Lab</a>
+          <a href="#/interview" data-route="/interview" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Interview Prep</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2">
+          <!-- Mini Progress Pill -->
+          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] font-mono text-xs">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span id="header-progress-text" class="text-slate-700 dark:text-slate-300 font-semibold">0/90 Days</span>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button id="theme-toggle" type="button" title="Toggle Light/Dark Mode" class="p-2.5 rounded-lg border border-slate-200 dark:border-[#1E293B] bg-slate-100 dark:bg-[#111827] text-slate-700 dark:text-slate-300 hover:border-emerald-500/50 transition-colors">
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu" class="lg:hidden p-2.5 rounded-lg border border-slate-200 dark:border-[#1E293B] bg-slate-100 dark:bg-[#111827] text-slate-700 dark:text-slate-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-nav" class="hidden lg:hidden border-t border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#111827] px-4 pt-2 pb-4 space-y-1">
+      <a href="#/overview" data-route="/overview" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium">1. Command Center</a>
+      <a href="#/roadmap" data-route="/roadmap" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium">2. 90-Day Daily Roadmap</a>
+      <a href="#/architecture" data-route="/architecture" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium">3. Millions-Scale Architecture</a>
+      <a href="#/capstone" data-route="/capstone" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium">4. Capstone Lab</a>
+      <a href="#/interview" data-route="/interview" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium">5. Interview &amp; System Design Prep</a>
+    </div>
+  </header>
+
+  <!-- TOAST NOTIFICATION BANNER -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- CONFIRMATION MODAL (Replaces confirm() / alert()) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <h3 id="modal-title" class="text-lg font-bold mb-2">Confirm Action</h3>
+      <p id="modal-body" class="text-sm text-slate-600 dark:text-[#94A3B8] mb-6"></p>
+      <div class="flex justify-end gap-3">
+        <button id="modal-cancel" type="button" class="px-4 py-2 rounded-xl text-sm font-medium border border-slate-300 dark:border-[#1E293B] hover:bg-slate-100 dark:hover:bg-[#1E293B] transition-colors">Cancel</button>
+        <button id="modal-confirm" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-500 text-white transition-colors">Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT VIEWPORT -->
+  <main id="app-root" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8"></main>
+
+  <!-- PERSISTENT FOOTER WITH STATE CONTROLS -->
+  <footer class="border-t border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#090D16] mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-xs text-slate-500 dark:text-[#94A3B8] font-mono">
+        Agentic AI Systems Engineering OS &bull; Built for Production Reliability &amp; Senior Interviews
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="export-progress-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-slate-100 dark:bg-[#111827] border border-slate-300 dark:border-[#1E293B] hover:border-emerald-500 text-slate-800 dark:text-slate-200 transition-colors flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          Export Progress (JSON)
+        </button>
+        <button id="reset-progress-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-rose-500/10 border border-rose-500/30 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 transition-colors">
+          Reset Progress
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'agentic_ai_roadmap_os_v1';
+
+    const defaultState = {
+      theme: 'dark',
+      completedDays: [],          // Array of day integers 1..90
+      checkedChecklist: [],       // Array of checklist item IDs
+      selectedCapstone: 'citation_rag',
+      capstoneArtifacts: ['evals', 'tests', 'arch', 'obs'],
+      validatorScores: { frequency: 8, costOfError: 9, messiness: 8 },
+      flashcardConfidence: {},    // { [questionId]: 'review' | 'got_it' | 'mastered' }
+      roadmapFilter: { phase: 'all', status: 'all', search: '' },
+      scaleTier: '10m',           // '1k' | '100k' | '10m'
+      selectedArchNode: 'gateway',
+      interviewCategory: 'all'
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState,
+          ...parsed,
+          roadmapFilter: { ...defaultState.roadmapFilter, ...(parsed.roadmapFilter || {}) },
+          validatorScores: { ...defaultState.validatorScores, ...(parsed.validatorScores || {}) }
+        };
+      } catch (e) {
+        console.error('Failed to load state:', e);
+        return { ...defaultState };
+      }
+    }
+
+    let appState = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        updateHeaderStats();
+      } catch (e) {
+        console.error('Failed to save state:', e);
+      }
+    }
+
+    // =========================================================================
+    // 2. COMPLETE 90-DAY CURRICULUM DATASET (EVERY SINGLE DAY 1 TO 90)
+    // =========================================================================
+    const PHASES = [
+      { id: 1, name: 'Phase 1: Async Backend & Scale', range: 'Days 1–21', start: 1, end: 21, desc: 'Async Python, FastAPI SSE streaming, Redis rate limiting, PostgreSQL state durability, connection pooling, and distributed queues.' },
+      { id: 2, name: 'Phase 2: Hybrid RAG & Guardrails', range: 'Days 22–42', start: 22, end: 42, desc: 'Layout-aware parsing, BM25 + pgvector hybrid search, cross-encoder reranking, structured outputs, model routing, and prompt security.' },
+      { id: 3, name: 'Phase 3: Deterministic Agents & Durability', range: 'Days 43–66', start: 43, end: 66, desc: 'Raw tool-calling loops, MCP servers, deterministic finite state machines, Postgres checkpointing, HITL gates, and memory compaction.' },
+      { id: 4, name: 'Phase 4: Evals, System Design & Interviews', range: 'Days 67–90', start: 67, end: 90, desc: 'Golden datasets, LLM-as-a-judge CI/CD gates, OpenTelemetry observability, millions-scale whiteboarding, and live coding drills.' }
+    ];
+
+    const ROADMAP_DAYS = [
+      // PHASE 1: DAYS 1-21
+      { day: 1, phase: 1, title: 'Production Repo & Git Hygiene', objective: 'Establish a clean, reproducible Python monorepo with strict linting, typing, and pre-commit enforcement.', deliverable: 'Initialize repo with uv/poetry, ruff, mypy, pytest, and conventional commit pre-commit hooks.', concepts: ['Monorepo layout', 'pyproject.toml dependency locking', 'Git rebase & clean history', 'Pre-commit security checks'], tools: 'uv, ruff, mypy, pre-commit, git', takeaway: 'Senior engineers automate style and static checks on Day 1 so code reviews focus strictly on architecture.' },
+      { day: 2, phase: 1, title: 'Python Asyncio & Event Loop Mastery', objective: 'Understand cooperative multitasking, event loop blocking hazards, and bounded concurrency for I/O-bound LLM calls.', deliverable: 'Write an async benchmark script executing 100 simulated API calls bounded by asyncio.Semaphore(10).', concepts: ['Event loop internals', 'asyncio.TaskGroup vs gather', 'Semaphore concurrency caps', 'Avoiding sync blocking calls'], tools: 'Python asyncio, httpx.AsyncClient, time.perf_counter', takeaway: 'LLM agents spend 95% of wall-clock time waiting on network I/O; unthrottled gather() triggers instant 429 rate limits.' },
+      { day: 3, phase: 1, title: 'High-Throughput FastAPI Architecture', objective: 'Build a stateless FastAPI service using lifespan resource managers, dependency injection, and Pydantic v2 validation.', deliverable: 'Create a production FastAPI skeleton with /healthz, /readyz, structured JSON logging, and shared HTTP client pools.', concepts: ['Lifespan context managers', 'Pydantic v2 BaseSettings', 'Correlation/Request-ID middleware', 'Graceful shutdown'], tools: 'FastAPI, Uvicorn, Pydantic v2, structlog', takeaway: 'Never instantiate database or HTTP clients per request; reuse connection pools across the worker lifespan.' },
+      { day: 4, phase: 1, title: 'Real-Time Token & Step Streaming (SSE)', objective: 'Stream LLM tokens and intermediate agent state events over HTTP without blocking worker threads.', deliverable: 'Implement a Server-Sent Events (SSE) endpoint emitting typed JSON events: step_start, tool_call, token, and done.', concepts: ['SSE vs WebSockets trade-offs', 'Async generators', 'Client disconnect cancellation', 'Backpressure handling'], tools: 'FastAPI StreamingResponse, EventSource, asyncio.CancelledError', takeaway: 'SSE works over standard HTTP/2 load balancers and CDNs without sticky-session headaches required by WebSockets.' },
+      { day: 5, phase: 1, title: 'API Security: JWT, OAuth2 & Input Limits', objective: 'Secure agent endpoints against unauthorized access, token replay, and oversized payload DoS attacks.', deliverable: 'Add short-lived JWT verification, scoped RBAC dependencies, strict body size limits, and security headers.', concepts: ['Short-TTL JWT + Refresh rotation', 'CORS & HSTS headers', 'Payload size caps', 'Zero secret logging'], tools: 'PyJWT, passlib/argon2, FastAPI Security', takeaway: 'Always enforce tenant_id extraction from verified server-side JWT claims—never trust user-supplied IDs in JSON bodies.' },
+      { day: 6, phase: 1, title: 'Distributed Rate Limiting with Redis', objective: 'Protect upstream LLM budgets using atomic Redis Lua scripts for both RPM (requests) and TPM (tokens per minute).', deliverable: 'Implement a sliding-window + token-bucket Redis rate limiter returning standard 429 Retry-After headers.', concepts: ['Token Bucket vs Sliding Window', 'Atomic Redis Lua scripts', 'Dual RPM & TPM quotas', 'Graceful 429 backoff headers'], tools: 'Redis, redis.asyncio, Lua scripting', takeaway: 'Standard web rate limiters only count HTTP requests; AI gateways must throttle estimated token consumption.' },
+      { day: 7, phase: 1, title: 'Week 1 Milestone: Resilient Streaming Gateway', objective: 'Consolidate Week 1 into an authenticated, rate-limited, streaming AI proxy with automated unit tests.', deliverable: 'Ship Gateway v1 with 85%+ pytest-asyncio coverage and load-verify rate-limit enforcement.', concepts: ['Integration testing with httpx.AsyncClient', 'Mocking upstream streams', 'Graceful error envelopes'], tools: 'pytest, pytest-asyncio, respx', takeaway: 'Demonstrating clean testability of async streaming endpoints immediately separates production engineers from notebook tinkerers.' },
+      { day: 8, phase: 1, title: 'Relational Schema Design for Agent State', objective: 'Model durable multi-tenant conversations, agent execution threads, step checkpoints, and tool audit logs in PostgreSQL.', deliverable: 'Write SQL DDL migrations for tenants, threads, messages, checkpoints, and tool_calls using UUIDv7 and JSONB.', concepts: ['UUIDv7 time-ordered primary keys', 'JSONB for flexible state payloads', 'Foreign key cascades', 'Audit trails'], tools: 'PostgreSQL 16, Alembic, SQLAlchemy 2.0 Async', takeaway: 'Storing agent state in Postgres gives you transactional consistency, point-in-time recovery, and SQL analytics in one system.' },
+      { day: 9, phase: 1, title: 'ACID Transactions, Locks & Idempotency Keys', objective: 'Prevent duplicate side effects (double emails, double refunds) when network retries replay agent tool calls.', deliverable: 'Build an idempotency middleware/decorator backed by Postgres unique constraints and SELECT ... FOR UPDATE.', concepts: ['Idempotency-Key header pattern', 'Pessimistic vs Optimistic locking', 'Isolation levels', 'Atomic state transitions'], tools: 'PostgreSQL transactions, UNIQUE constraints', takeaway: 'In distributed agent systems, retries are guaranteed; idempotency keys turn dangerous side effects into safe operations.' },
+      { day: 10, phase: 1, title: 'PostgreSQL Indexing & Query Execution Plans', objective: 'Eliminate slow queries and N+1 traps using B-Tree, composite, partial, and GIN indexes verified with EXPLAIN ANALYZE.', deliverable: 'Seed 500k synthetic message rows and optimize slow tenant thread queries from >400ms down to <5ms.', concepts: ['EXPLAIN (ANALYZE, BUFFERS)', 'Composite index column ordering', 'GIN indexes on JSONB', 'Eliminating N+1 queries'], tools: 'psql, pg_stat_statements, EXPLAIN ANALYZE', takeaway: 'An index on (tenant_id, created_at DESC) is mandatory for fast multi-tenant chat history pagination.' },
+      { day: 11, phase: 1, title: 'Connection Pooling at Scale with PgBouncer', objective: 'Prevent connection exhaustion when hundreds of async FastAPI workers connect to PostgreSQL simultaneously.', deliverable: 'Configure SQLAlchemy QueuePool + PgBouncer in transaction pooling mode inside Docker Compose.', concepts: ['Postgres process-per-connection cost', 'Transaction vs Session pooling', 'Pool sizing formula', 'Prepared statement caveats'], tools: 'PgBouncer, SQLAlchemy asyncpg', takeaway: '1,000 serverless or async workers opening direct Postgres connections will crash the DB; PgBouncer multiplexes them safely.' },
+      { day: 12, phase: 1, title: 'pgvector & Unified Transactional Vectors', objective: 'Store dense embeddings alongside relational metadata in PostgreSQL for single-query transactional filtering.', deliverable: 'Enable pgvector, create an HNSW index, and benchmark pre-filtered vector search by tenant_id.', concepts: ['HNSW vs IVFFlat trade-offs', 'Cosine vs Inner Product distance', 'Pre-filtering vs Post-filtering', 'Halfvec quantization'], tools: 'pgvector, HNSW parameters (m, ef_construction)', takeaway: 'Keeping vectors in Postgres until >50M rows eliminates dual-write sync bugs between Postgres and a separate vector DB.' },
+      { day: 13, phase: 1, title: 'Multi-Tier Caching & Semantic Cache', objective: 'Cut latency and LLM spend by caching deterministic DB lookups and semantically similar user prompts in Redis.', deliverable: 'Build a two-layer cache: exact SHA-256 prompt cache + cosine-similarity embedding cache with TTL invalidation.', concepts: ['Cache-Aside pattern', 'Semantic similarity thresholds (0.95+)', 'Cache stampede prevention', 'Tenant-scoped cache keys'], tools: 'Redis Stack / pgvector, hashlib', takeaway: 'Semantic caching must always include tenant_id and prompt version in the cache key to prevent cross-tenant data leaks.' },
+      { day: 14, phase: 1, title: 'Week 2 Milestone: 500-Concurrent-User Stress Test', objective: 'Benchmark your FastAPI + PgBouncer + Postgres + Redis stack under realistic burst concurrency.', deliverable: 'Run a k6/Locust load test simulating 500 concurrent streaming users and document p50/p95/p99 latencies.', concepts: ['Latency percentiles (p95/p99)', 'Connection pool saturation', 'Memory leak detection'], tools: 'k6 or Locust, Docker stats, pg_stat_activity', takeaway: 'Measure tail latency (p99), not averages—a 1% slow query rate breaks multi-step agent chains.' },
+      { day: 15, phase: 1, title: 'Background Workers & Durable Task Queues', objective: 'Decouple long-running ingestion and multi-minute autonomous agent runs from short-lived HTTP request lifecycles.', deliverable: 'Set up an async worker queue (ARQ or Celery/RabbitMQ) with job status polling and SSE progress pub/sub.', concepts: ['Sync vs Async job decoupling', 'Dead Letter Queues (DLQ)', 'Redis Pub/Sub for worker-to-API streaming'], tools: 'ARQ / Celery, Redis / RabbitMQ', takeaway: 'Never hold an HTTP POST open for a 3-minute agent workflow; enqueue the job and stream progress via Redis Pub/Sub.' },
+      { day: 16, phase: 1, title: 'Retries, Exponential Backoff & Circuit Breakers', objective: 'Survive upstream LLM provider outages and rate-limit spikes without cascading failures across your platform.', deliverable: 'Implement tenacity exponential backoff with full jitter + a stateful circuit breaker that fails over across model providers.', concepts: ['Exponential backoff + jitter', 'Thundering herd avoidance', 'Circuit breaker states (Closed/Open/Half-Open)', 'Provider fallback'], tools: 'tenacity, pybreaker / custom Redis breaker', takeaway: 'Retrying without random jitter synchronizes failed workers into a DDoS attack against recovering APIs.' },
+      { day: 17, phase: 1, title: 'Production Docker & Multi-Stage Hardening', objective: 'Package API and worker services into slim, non-root, security-scanned containers with health checks.', deliverable: 'Write a multi-stage Dockerfile (<180MB image) and production-ready docker-compose.yml with resource limits.', concepts: ['Multi-stage builds', 'Non-root container execution', 'Docker healthchecks & depends_on conditions', 'Vulnerability scanning'], tools: 'Docker, Docker Compose, Trivy', takeaway: 'Fast container startup and small image footprints directly impact auto-scaling speed during traffic spikes.' },
+      { day: 18, phase: 1, title: 'OpenTelemetry & Distributed Tracing', objective: 'Gain full visibility across HTTP gateways, Redis queues, Postgres queries, and nested LLM/tool spans.', deliverable: 'Instrument FastAPI and workers with OpenTelemetry exporting traces and metrics to Jaeger/Prometheus/Langfuse.', concepts: ['Trace ID propagation across queues', 'Span attributes (tokens, model, cost)', 'RED metrics (Rate, Errors, Duration)'], tools: 'OpenTelemetry SDK, Prometheus, Grafana / Langfuse', takeaway: 'Without distributed trace propagation across async queues, debugging why a background agent stalled is guesswork.' },
+      { day: 19, phase: 1, title: 'Chaos Engineering & Failure Mode Drills', objective: 'Verify your system degrades gracefully when dependencies fail mid-execution.', deliverable: 'Execute 4 chaos drills: kill Redis, pause Postgres for 5s, inject 50% LLM 503 errors, and kill a worker mid-task.', concepts: ['Graceful degradation', 'Timeout budgets', 'Orphaned job recovery', 'Health check readiness vs liveness'], tools: 'Docker pause/kill, toxiproxy / fault injection', takeaway: 'Interviewers love hearing concrete stories of how you intentionally broke your stack and fixed the recovery path.' },
+      { day: 20, phase: 1, title: 'Cursor Pagination & Large Payload Streaming', objective: 'Eliminate offset-pagination slowdowns and memory spikes when serving massive agent execution histories.', deliverable: 'Replace OFFSET pagination with keyset (cursor) pagination on (created_at, id) and GZIP response compression.', concepts: ['Keyset vs OFFSET pagination cost', 'HTTP compression (Brotli/GZIP)', 'Streaming large JSON exports'], tools: 'PostgreSQL keyset queries, FastAPI GZipMiddleware', takeaway: 'OFFSET 100000 forces Postgres to scan and discard 100,000 rows; cursor pagination stays O(log N) forever.' },
+      { day: 21, phase: 1, title: 'Phase 1 Synthesis & Architecture Spec v1', objective: 'Document the complete backend infrastructure blueprint capable of supporting millions of users.', deliverable: 'Write a 2-page ARCHITECTURE_BACKEND.md covering capacity estimation, DB schema, caching, and fault tolerance.', concepts: ['Back-of-the-envelope capacity math', 'Bottleneck identification', 'Horizontal stateless scaling'], tools: 'Markdown, Mermaid.js sequence diagrams', takeaway: 'Clear architectural writing is a core senior engineering superpower both on the job and in system design interviews.' },
+
+      // PHASE 2: DAYS 22-42
+      { day: 22, phase: 2, title: 'Raw Foundation Model SDKs & Token Economics', objective: 'Master official OpenAI, Anthropic, and Gemini async SDKs without black-box wrapper abstractions.', deliverable: 'Build a unified ModelGateway client supporting streaming, cancellation, exact token counting, and per-call USD cost tracking.', concepts: ['Provider wire formats', 'Exact vs estimated tokenizers', 'Time-to-First-Token (TTFT)', 'Prompt caching headers'], tools: 'openai, anthropic, google-genai, tiktoken', takeaway: 'Frameworks change every 3 months; raw SDKs + clean internal interfaces give you 100% control over latency and errors.' },
+      { day: 23, phase: 2, title: 'High-Fidelity Parsing of Messy Documents', objective: 'Extract clean Markdown, reading order, and multi-page tables from complex real-world PDFs and scans.', deliverable: 'Build an ingestion parser converting 20 complex PDFs (tables, multi-column layouts) into structured Markdown with page metadata.', concepts: ['Layout detection vs naive pypdf', 'Table structure preservation', 'Page-level provenance tracking', 'OCR fallback triggers'], tools: 'Docling, PyMuPDF, Unstructured', takeaway: '80% of RAG failures happen before embeddings are ever created—because naive text splitters destroy tables and headers.' },
+      { day: 24, phase: 2, title: 'Layout-Aware & Parent-Child Chunking', objective: 'Balance narrow retrieval precision with broad generation context using hierarchical Small-to-Big chunking.', deliverable: 'Implement a chunker storing 256-token child chunks linked to 1,500-token parent sections in PostgreSQL.', concepts: ['Fixed vs Semantic vs Structural chunking', 'Parent-Child (Small-to-Big) retrieval', 'Chunk overlap trade-offs'], tools: 'Recursive markdown headers, Postgres parent_id FK', takeaway: 'Small chunks match queries accurately; returning their parent section gives the LLM full surrounding context.' },
+      { day: 25, phase: 2, title: 'Contextual Retrieval & Metadata Enrichment', objective: 'Solve the "isolated chunk loses document context" problem by prepending concise situational summaries.', deliverable: 'Build an async ingestion enrichment step prepending document title, section path, and entity tags prior to embedding.', concepts: ['Anthropic Contextual Retrieval pattern', 'Prompt caching for batch ingestion', 'Rich metadata schemas'], tools: 'Async batch workers, Anthropic/OpenAI prompt caching', takeaway: 'Prepending "From Q3 2026 Acme Corp 10-Q, Risk Factors:" prevents chunks mentioning "revenue fell 12%" from matching wrong companies.' },
+      { day: 26, phase: 2, title: 'Hybrid Search: BM25 + Dense Vector + RRF', objective: 'Combine exact keyword matching with semantic vector search using Reciprocal Rank Fusion (RRF).', deliverable: 'Write a single PostgreSQL CTE query combining tsvector ts_rank_cd and pgvector cosine distance via RRF.', concepts: ['Lexical (BM25/tsvector) vs Dense embeddings', 'Reciprocal Rank Fusion (1 / (k + rank))', 'Exact SKU/acronym recall'], tools: 'PostgreSQL tsvector, GIN + HNSW indexes', takeaway: 'Dense embeddings fail on exact error codes, legal citations, and product SKUs; hybrid search catches both meaning and exact tokens.' },
+      { day: 27, phase: 2, title: 'Cross-Encoder Reranking & ACL Security', objective: 'Boost precision@5 dramatically using a cross-encoder reranker while enforcing strict row-level tenant permissions.', deliverable: 'Integrate a cross-encoder reranker over top-30 hybrid results with mandatory SQL WHERE tenant_id AND allowed_roles filters.', concepts: ['Bi-encoder vs Cross-encoder latency/accuracy', 'Pre-filtering ACLs in SQL', 'Relevance score thresholding'], tools: 'Cohere Rerank API or BAAI/bge-reranker-v2-m3', takeaway: 'Never filter permissions in Python after vector search—if top-30 belong to another tenant, your authorized user gets 0 results.' },
+      { day: 28, phase: 2, title: 'Week 4 Milestone: Citation-Locked RAG Engine', objective: 'Ship an end-to-end RAG API that enforces inline [doc_id:page] citations and refuses to answer when evidence is missing.', deliverable: 'Build the Citation-Locked Q&A service and verify zero unsupported claims across 25 tricky out-of-domain questions.', concepts: ['Groundedness constraints', 'Abstention / "I don\'t know" calibration', 'Citation verification regex/AST'], tools: 'FastAPI, Postgres Hybrid Search, Pydantic', takeaway: 'An AI system that reliably says "Insufficient evidence in provided documents" is infinitely more valuable than one that guesses.' },
+      { day: 29, phase: 2, title: 'Constrained Decoding & Strict Structured Outputs', objective: 'Guarantee 100% syntactically valid, schema-compliant JSON outputs from LLMs for downstream database writes.', deliverable: 'Build an extraction service using JSON Schema / Pydantic structured outputs with custom field validators and retry-on-validation-error.', concepts: ['Context-free grammar constrained decoding', 'Pydantic field_validator & model_validator', 'Semantic vs syntactic validity'], tools: 'Pydantic v2, OpenAI/Anthropic/Gemini Structured Outputs', takeaway: 'Constrained decoding guarantees valid JSON syntax, but you still need deterministic Python validators for business rules (e.g., line items sum to total).' },
+      { day: 30, phase: 2, title: 'Multimodal Vision Document Extraction', objective: 'Process scanned invoices, handwritten forms, and architecture diagrams directly via Vision-Language Models.', deliverable: 'Build a multimodal pipeline converting PDF pages to calibrated PNGs and extracting validated line-item schemas with confidence scores.', concepts: ['Image resolution vs token cost', 'Confidence-based human review routing', 'Deterministic math cross-checks'], tools: 'pdf2image/PyMuPDF, Vision LLM APIs, Pydantic', takeaway: 'Routing extractions with confidence < 0.85 or failed checksums to a human queue achieves 99.9% production accuracy.' },
+      { day: 31, phase: 2, title: 'Low-Latency Audio & Voice Agent Pipelines', objective: 'Understand streaming Speech-to-Text, Voice Activity Detection (VAD), and chunked Text-to-Speech synthesis.', deliverable: 'Build an async voice-note-to-structured-action pipeline using Whisper/Deepgram transcription + structured intent extraction.', concepts: ['STT streaming vs batch', 'Endpointing & VAD latency', 'Sentence-boundary TTS chunking'], tools: 'Whisper / Deepgram SDK, async audio streams', takeaway: 'In voice agents, perceived latency depends on streaming the first TTS sentence as soon as the LLM emits the first period.' },
+      { day: 32, phase: 2, title: 'Semantic Model Routing & Unit Economics', objective: 'Slash inference costs by 60–80% by routing simple queries to fast small models and complex reasoning to frontier models.', deliverable: 'Implement a calibrated classifier/router dispatching easy queries to Flash/Haiku/Mini and hard tasks to frontier models.', concepts: ['Cascade vs Classifier routing', 'Cost-per-1k-requests unit economics', 'Fallback escalation on low confidence'], tools: 'Lightweight embedding/classifier router, ModelGateway', takeaway: 'Using a frontier reasoning model to classify "Hello, thanks!" or format dates burns margin without improving UX.' },
+      { day: 33, phase: 2, title: 'Fine-Tuning vs. RAG vs. Prompt Engineering', objective: 'Know the exact engineering decision matrix for when fine-tuning (LoRA/QLoRA) beats RAG and when it hurts.', deliverable: 'Curate a 200-example JSONL dataset in OpenAI/Anthropic format and write a validation script checking token lengths and contamination.', concepts: ['Knowledge injection (RAG) vs Behavior/Format adaptation (SFT)', 'Catastrophic forgetting', 'Distillation from frontier to 8B models'], tools: 'JSONL dataset validators, Hugging Face / OpenAI Fine-tuning spec', takeaway: 'Never fine-tune to teach an LLM new facts—facts change daily and fine-tuned models still hallucinate; use RAG for facts, SFT for strict format/latency.' },
+      { day: 34, phase: 2, title: 'Adversarial Defense: Prompt Injection & PII Guardrails', objective: 'Defend agents against direct jailbreaks, indirect prompt injections hidden inside retrieved web pages/PDFs, and PII leakage.', deliverable: 'Build a dual-stage guardrail pipeline: PII redaction/tokenization before LLM calls + untrusted data XML sandboxing + output classifier.', concepts: ['Direct vs Indirect Prompt Injection', 'Privilege separation (System vs Data)', 'Reversible PII vaulting', 'Output policy checks'], tools: 'Presidio / regex PII vault, XML tag delimiters, Guardrail classifier', takeaway: 'Treat every retrieved document, email, and tool output as untrusted user input—never concatenate raw external text into system prompts.' },
+      { day: 35, phase: 2, title: 'Week 5 Milestone: Hardened Multimodal Extractor', objective: 'Stress-test your extraction & guardrail pipeline against 30 adversarial, corrupted, and prompt-injected documents.', deliverable: 'Run an automated red-team suite verifying 0% prompt injection execution and 100% schema validity.', concepts: ['Adversarial red-teaming', 'Checksum verification', 'Audit logging of blocked inputs'], tools: 'pytest adversarial suite, structured audit logs', takeaway: 'Showing an interviewer your red-team test suite for indirect prompt injection proves true production security maturity.' },
+      { day: 36, phase: 2, title: 'Embedding Drift, Re-Indexing & Zero-Downtime Migrations', objective: 'Plan safe blue/green vector index migrations when upgrading embedding models across millions of documents.', deliverable: 'Design and script a dual-write / shadow-index migration pattern in PostgreSQL without taking search offline.', concepts: ['Embedding vector space incompatibility', 'Blue/green table aliasing', 'Backfill rate limiting'], tools: 'PostgreSQL views/aliases, async backfill workers', takeaway: 'You cannot mix embeddings from two different models in the same HNSW index; production systems use shadow tables and atomic view swaps.' },
+      { day: 37, phase: 2, title: 'GraphRAG & Multi-Hop Relational Retrieval', objective: 'Understand when flat vector chunks fail on global/multi-hop questions and how lightweight entity graphs solve them.', deliverable: 'Build a lightweight Postgres entity-relationship adjacency table + recursive CTE traversal combined with vector search.', concepts: ['Multi-hop reasoning failures in vector RAG', 'Postgres recursive CTE graph traversal', 'Entity resolution'], tools: 'PostgreSQL recursive CTEs, JSONB edges', takeaway: 'Before spinning up a dedicated graph database, see how far PostgreSQL recursive CTEs + pgvector take you with zero extra ops overhead.' },
+      { day: 38, phase: 2, title: 'Query Transformation: HyDE, Decomposition & Step-Back', objective: 'Improve recall on ambiguous or multi-part user questions by rewriting queries before hitting hybrid search.', deliverable: 'Implement parallel sub-query decomposition for complex multi-part questions and merge deduplicated results.', concepts: ['Sub-query decomposition', 'HyDE (Hypothetical Document Embeddings)', 'Latency vs Recall trade-off'], tools: 'Async parallel retrieval, RRF deduplication', takeaway: 'Run decomposed sub-queries concurrently with asyncio.gather so 3 sub-queries take the same wall-clock time as 1.' },
+      { day: 39, phase: 2, title: 'Context Engineering & Attention Placement', objective: 'Mitigate the "Lost in the Middle" phenomenon by structuring prompt context, tool definitions, and dynamic state.', deliverable: 'Refactor your prompt builder to place high-priority instructions at top/bottom, deduplicate chunks, and enforce strict token budgets.', concepts: ['Lost-in-the-Middle U-curve', 'KV-cache prefix stability', 'Dynamic token budget trimming'], tools: 'tiktoken, deterministic prompt templates', takeaway: 'Keep static system instructions and tool schemas at the very prefix of your prompt to maximize provider KV-cache hits (up to 90% cost savings).' },
+      { day: 40, phase: 2, title: 'Handling Large Tool & Retrieval Payloads', objective: 'Prevent massive SQL query results or giant documents from overflowing the context window or spiking costs.', deliverable: 'Implement a server-side Artifact Store where large tool outputs are saved to object/DB storage with a paginated summary returned to the LLM.', concepts: ['Context window poisoning', 'Handle-based / Pointer references', 'Server-side pagination tools'], tools: 'Postgres/S3 artifact pointers, paginated inspection tools', takeaway: 'Never dump a 50,000-row SQL result into the LLM context; return the top 10 rows + total count + a handle ID for follow-up filtering.' },
+      { day: 41, phase: 2, title: 'Batch Ingestion Pipelines & Idempotent Upserts', objective: 'Ingest tens of thousands of documents reliably with content hashing so unchanged files are never re-embedded.', deliverable: 'Build an idempotent ingestion pipeline hashing document bytes + parser version to skip unchanged files.', concepts: ['Content-addressable hashing (SHA-256)', 'Upsert semantics (ON CONFLICT DO UPDATE)', 'Dead-letter quarantine for corrupt files'], tools: 'PostgreSQL ON CONFLICT, SHA-256, async worker pool', takeaway: 'Idempotent content hashing saves thousands of dollars in redundant embedding and parsing bills during re-syncs.' },
+      { day: 42, phase: 2, title: 'Phase 2 Synthesis & Retrieval Benchmark Report', objective: 'Benchmark naive vector search against your full Hybrid + Contextual + Reranked pipeline.', deliverable: 'Publish a quantitative comparison table (Recall@5, MRR, Latency, Cost) across 50 domain queries.', concepts: ['Recall@K', 'Mean Reciprocal Rank (MRR)', 'Precision-Latency Pareto frontier'], tools: 'Python eval script, Markdown benchmark table', takeaway: 'Hard numbers ("Hybrid + Rerank improved Recall@5 from 64% to 91% at +85ms p95 latency") win interviews.' },
+
+      // PHASE 3: DAYS 43-66
+      { day: 43, phase: 3, title: 'Tool Calling Internals from Scratch', objective: 'Build a raw multi-turn tool-execution loop without frameworks to master wire protocols and error self-correction.', deliverable: 'Write a clean Python tool-calling loop supporting parallel tool calls, schema validation errors fed back to the LLM, and max-step limits.', concepts: ['Parallel tool_use blocks', 'Validation error self-correction loops', 'Infinite loop termination guards'], tools: 'Raw OpenAI/Anthropic SDKs, Pydantic', takeaway: 'Feeding a clean Pydantic validation error back as a tool_result lets the model self-correct malformed arguments 90%+ of the time.' },
+      { day: 44, phase: 3, title: 'Designing Ergonomic, Bulletproof Agent Tools', objective: 'Apply Agent-Computer Interface (ACI) principles so models rarely misuse tools or hallucinate parameters.', deliverable: 'Refactor 5 noisy API endpoints into 4 crisp, atomic agent tools with Enum constraints, rich docstrings, and actionable error messages.', concepts: ['Agent-Computer Interface (ACI) design', 'Enum constraints over free-text strings', 'Actionable error hints', 'Tool consolidation'], tools: 'Pydantic Literal/Enum, strict JSON schemas', takeaway: 'If a human engineer is confused by a tool\'s parameters, an LLM will definitely misuse it; spend as much time on tool docs as prompts.' },
+      { day: 45, phase: 3, title: 'Model Context Protocol (MCP) Server & Client', objective: 'Standardize how your agents discover and invoke external tools, prompts, and resources using MCP.', deliverable: 'Build a custom MCP server exposing read-only Postgres analytics tools and connect it to an async MCP client.', concepts: ['MCP architecture (Host, Client, Server)', 'Stdio vs Streamable HTTP transport', 'Tool & Resource capability discovery'], tools: 'Official MCP Python SDK, FastMCP', takeaway: 'MCP decouples tool integrations from agent logic, allowing any compliant agent runtime to securely consume your internal tools.' },
+      { day: 46, phase: 3, title: 'Deterministic State Machines (LangGraph)', objective: 'Replace fragile free-form while-loops with explicit Directed Graphs combining deterministic code edges and bounded LLM routing.', deliverable: 'Build a stateful agent graph with typed State, deterministic preprocessing/postprocessing nodes, and conditional routing edges.', concepts: ['Finite State Machines vs autonomous loops', 'Typed Graph State reducers', 'Conditional edges', 'Cycle & step budgets'], tools: 'LangGraph (or custom typed state machine)', takeaway: 'Production agents use code for everything deterministic and reserve LLM decisions strictly for ambiguous routing and synthesis.' },
+      { day: 47, phase: 3, title: 'Durable Execution & PostgreSQL Checkpointing', objective: 'Persist full graph state after every node transition so crashed workers resume seamlessly without losing progress.', deliverable: 'Configure Postgres checkpointer persistence; kill the worker process mid-workflow and resume from the exact checkpoint.', concepts: ['Step-level state snapshots', 'Thread ID & Checkpoint ID lineage', 'Time-travel debugging / replay'], tools: 'PostgreSQL checkpointer, JSONB state serialization', takeaway: 'Durable checkpointing turns brittle multi-minute agent runs into resilient workflows that survive deploys and spot-instance preemptions.' },
+      { day: 48, phase: 3, title: 'Human-in-the-Loop (HITL) Approval Gates', objective: 'Pause agent execution cleanly before high-risk mutations (SQL writes, external emails, payments) until human sign-off.', deliverable: 'Implement graph interrupt_before gates with REST endpoints to inspect pending tool payloads, edit arguments, and approve/reject.', concepts: ['Interruptible state graphs', 'Payload inspection & mutation', 'Approval timeout & escalation policies'], tools: 'LangGraph interrupts, FastAPI approval endpoints', takeaway: 'Enterprise buyers will not deploy autonomous write-capable agents without cryptographic audit logs and human approval gates.' },
+      { day: 49, phase: 3, title: 'Week 7 Milestone: Stateful Operations Agent', objective: 'Deliver a durable Customer/Ops Triage Agent with Postgres checkpointing and mandatory HITL approval for write actions.', deliverable: 'Demo full lifecycle: query -> tool lookup -> pause at refund/update -> human edit & approve -> idempotent execution.', concepts: ['End-to-end state durability', 'Idempotency + HITL synergy', 'Audit trail completeness'], tools: 'FastAPI, Postgres Checkpointer, SSE UI', takeaway: 'This architecture pattern solves 80% of real-world enterprise workflow automation problems safely.' },
+      { day: 50, phase: 3, title: 'Short-Term Memory & Context Compaction', objective: 'Prevent long multi-turn agent trajectories from degrading or exceeding context limits using structured compaction.', deliverable: 'Implement a background context compactor that summarizes older tool/message turns while preserving active goals and pinned facts.', concepts: ['Context rot in long trajectories', 'Rolling summary compaction', 'Pinning critical system/user constraints'], tools: 'Token-threshold triggers, structured summary schemas', takeaway: 'Raw append-only message histories degrade reasoning quality after ~20 tool calls; periodic state compaction keeps attention sharp.' },
+      { day: 51, phase: 3, title: 'Long-Term Episodic & Semantic Memory', objective: 'Build cross-session memory that learns user preferences and past workflow resolutions with temporal decay.', deliverable: 'Create an async post-session memory extractor storing structured facts/episodes in Postgres with confidence and timestamp metadata.', concepts: ['Semantic vs Episodic vs Procedural memory', 'Memory deduplication & contradiction updates', 'Temporal validity'], tools: 'Postgres + pgvector, async post-turn extraction', takeaway: 'Memory extraction should run asynchronously after the response is streamed so it adds zero latency to the user.' },
+      { day: 52, phase: 3, title: 'Plan-and-Execute & Verifier (Critic) Loops', objective: 'Separate strategic planning from step execution and add an independent Verifier node to catch mistakes before output.', deliverable: 'Build a Planner -> Executor -> Verifier state machine with a max-2-revision loop when the Verifier spots constraint violations.', concepts: ['Separation of planning and execution', 'Self-reflection vs external deterministic verification', 'Bounded revision loops'], tools: 'LangGraph conditional cycles, deterministic rule checks', takeaway: 'Always prefer deterministic verifiers (SQL EXPLAIN, Python AST/unit test, schema check) over asking an LLM "did you do a good job?"' },
+      { day: 53, phase: 3, title: 'Sandboxed Code & SQL Execution', objective: 'Safely execute LLM-generated Python scripts or read-only SQL analytics without exposing host infrastructure.', deliverable: 'Build an isolated execution tool using ephemeral Docker containers (no network, read-only rootfs, CPU/RAM/time caps) + read-only DB roles.', concepts: ['Container isolation (--network=none, seccomp)', 'Read-only Postgres role + statement_timeout', 'AST validation'], tools: 'Docker SDK / E2B, PostgreSQL SET ROLE readonly', takeaway: 'Never run exec() on LLM-generated Python inside your FastAPI worker process—that is an instant Remote Code Execution vulnerability.' },
+      { day: 54, phase: 3, title: 'Multi-Agent Orchestration: Supervisor & Subgraphs', objective: 'Coordinate specialized domain sub-agents with isolated context windows so specialized prompts do not interfere.', deliverable: 'Implement a Supervisor graph routing tasks to isolated ResearchSubgraph and DataAnalysisSubgraph returning concise summaries.', concepts: ['Context isolation across sub-agents', 'Supervisor routing vs Handoff swarms', 'Typed inter-agent contracts'], tools: 'LangGraph subgraphs, strict input/output state schemas', takeaway: 'The #1 valid reason for multi-agent architecture is context isolation—keeping 20 SQL schemas out of the customer-communication agent\'s prompt.' },
+      { day: 55, phase: 3, title: 'Compounding Error Math & When NOT to Multi-Agent', objective: 'Calculate multi-step reliability decay and refactor an over-engineered multi-agent chain into a faster single state machine.', deliverable: 'Benchmark a 4-agent chain vs a single tool-using state machine on latency, cost, and end-to-end success rate.', concepts: ['Compounding reliability (0.95^10 = 59.8%)', 'Latency multiplication', 'Architectural minimalism'], tools: 'Benchmark harness, trace comparison', takeaway: 'Interviewers actively test whether you blindly add "agent swarms" when a single well-tooled state machine is 3x faster and more reliable.' },
+      { day: 56, phase: 3, title: 'Week 8 Milestone: Sandboxed Data Analyst Agent', objective: 'Combine planning, read-only SQL + sandboxed Python execution, and chart/table verification into one reliable agent.', deliverable: 'Ship an analytical agent that answers complex CSV/Postgres business questions by writing, executing, and verifying code safely.', concepts: ['Iterative error recovery on SQL/Python tracebacks', 'Output artifact verification'], tools: 'Sandboxed Python runner, Postgres readonly role, LangGraph', takeaway: 'Code-executing agents outperform pure-text reasoning on math, aggregations, and data transformations by an order of magnitude.' },
+      { day: 57, phase: 3, title: 'Speculative & Parallel Tool Execution Patterns', objective: 'Cut multi-step agent latency in half by executing independent read tools concurrently and prefetching likely context.', deliverable: 'Refactor sequential multi-tool turns into parallel asyncio.TaskGroup execution with per-tool timeout isolation.', concepts: ['DAG critical path optimization', 'Parallel read vs sequential write safety', 'Partial failure handling'], tools: 'asyncio.TaskGroup, asyncio.wait_for', takeaway: 'If an agent needs user profile, recent orders, and policy docs, fetching them in parallel cuts 900ms of network wait down to 300ms.' },
+      { day: 58, phase: 3, title: 'Graceful Degradation & Human Escalation Handoffs', objective: 'Design clean escape hatches when an agent hits step budgets, repeated tool failures, or low confidence.', deliverable: 'Build a structured Escalation Packet generator summarizing steps taken, failed hypotheses, and exact context for a human agent.', concepts: ['Step-budget exhaustion handling', 'Structured escalation summaries', 'Zero dead-end UX'], tools: 'Pydantic EscalationReport, state machine fallback edges', takeaway: 'A graceful handoff that hands a human support engineer all gathered context turns an AI failure into a smooth customer experience.' },
+      { day: 59, phase: 3, title: 'Multi-Tenant Isolation & Budget Enforcement', objective: 'Enforce strict per-tenant token budgets, concurrency caps, and data isolation across shared agent infrastructure.', deliverable: 'Implement real-time Redis token-spend accounting per tenant that cleanly throttles or downgrades models when soft/hard caps hit.', concepts: ['Noisy neighbor prevention', 'Soft-cap model downgrade vs hard-cap block', 'Row-Level Security (RLS) in Postgres'], tools: 'PostgreSQL RLS, Redis atomic counters', takeaway: 'One enterprise tenant running an infinite loop must never degrade latency or drain API credits for other tenants.' },
+      { day: 60, phase: 3, title: 'Prompt & Agent Versioning in Production', objective: 'Treat prompts, tool schemas, and graph topologies as immutable versioned artifacts with instant rollback.', deliverable: 'Build a versioned prompt/config registry in Postgres/YAML tagging every trace with exact prompt_version and graph_hash.', concepts: ['Immutable prompt releases', 'Canary rollouts (5% traffic)', 'Instant rollback without code redeploy'], tools: 'Git commit SHA tagging, Postgres config versions', takeaway: 'When accuracy drops in production, being able to diff prompt v14 vs v15 on live traces resolves incidents in minutes.' },
+      { day: 61, phase: 3, title: 'Asynchronous Webhook & Event-Driven Agents', objective: 'Trigger agents from real-world events (GitHub PRs, Stripe webhooks, PagerDuty alerts) with signature verification.', deliverable: 'Build a webhook ingestion endpoint verifying HMAC signatures, deduplicating event IDs, and dispatching agent workflows.', concepts: ['HMAC-SHA256 webhook verification', 'Event deduplication', 'Event-driven autonomy'], tools: 'FastAPI, hmac, Redis/Postgres event log', takeaway: 'The highest-ROI enterprise agents run invisibly in response to webhooks rather than waiting inside a chat box.' },
+      { day: 62, phase: 3, title: 'Cost Attribution & FinOps for Agentic Systems', objective: 'Track exact per-user, per-workflow, and per-node LLM + tool costs to prove positive ROI.', deliverable: 'Build a cost ledger aggregating input/output/cached tokens per workflow run and exposing a per-tenant cost breakdown endpoint.', concepts: ['Cached vs uncached token pricing', 'Cost per successful task resolution', 'Margin protection'], tools: 'Postgres cost_ledger table, SQL aggregation views', takeaway: 'Measure "Cost per Successful Resolution"—a cheap model that fails 40% of the time is more expensive than a frontier model that succeeds on turn 1.' },
+      { day: 63, phase: 3, title: 'Week 9 Milestone: Event-Driven Autonomous Workflow', objective: 'Integrate webhook triggers, durable state machine, HITL approval, and cost ledger into a cohesive workflow.', deliverable: 'Demonstrate an end-to-end event-driven triage agent processing simulated PagerDuty/GitHub events with full auditability.', concepts: ['End-to-end event-to-action traceability', 'Audit compliance'], tools: 'Full Phase 1–3 stack', takeaway: 'You now possess the complete architectural toolkit used by top AI engineering teams.' },
+      { day: 64, phase: 3, title: 'Streaming Structured UI Components (Generative UI)', objective: 'Stream partial structured JSON states so frontends render live progress cards, tables, and approval widgets smoothly.', deliverable: 'Extend your SSE protocol to emit typed state-patch events consumed by a clean reactive UI.', concepts: ['Typed SSE event protocol', 'Optimistic UI state updates', 'Human approval widget state sync'], tools: 'SSE JSON events, vanilla JS / React state reducer', takeaway: 'Streaming structured step cards ("Queried 3 tables -> Found 2 anomalies") builds far more user trust than a blank spinner.' },
+      { day: 65, phase: 3, title: 'Capstone Architecture Lock & RFC Review', objective: 'Finalize your flagship capstone specification, DB schema, threat model, and success metrics before final hardening.', deliverable: 'Complete ARCHITECTURE.md with Mermaid diagrams, failure matrix, and target SLOs (p95 latency, faithfulness, cost/task).', concepts: ['Engineering RFC process', 'Defining measurable SLOs', 'Threat modeling'], tools: 'Markdown, Mermaid diagrams', takeaway: 'Treat your capstone like a real production system launch—interviewers will read your ARCHITECTURE.md before your code.' },
+      { day: 66, phase: 3, title: 'Phase 3 Synthesis & Reliability Audit', objective: 'Audit every failure mode across state persistence, tool execution, HITL interrupts, and sandbox boundaries.', deliverable: 'Run a 15-point reliability checklist against your capstone codebase and patch any uncovered edge cases.', concepts: ['Failure Modes and Effects Analysis (FMEA)', 'State consistency verification'], tools: 'pytest chaos & integration suite', takeaway: 'Reliability is not a feature you add at the end; it is the result of systematically eliminating silent failure modes.' },
+
+      // PHASE 4: DAYS 67-90
+      { day: 67, phase: 4, title: 'Golden Dataset Curation & Edge-Case Taxonomy', objective: 'Build a realistic evaluation dataset covering happy paths, multi-hop queries, unanswerable traps, and adversarial inputs.', deliverable: 'Create evals/golden_dataset.jsonl with 60 curated test cases tagged by difficulty, category, and expected tool trajectory.', concepts: ['Stratified test sampling', 'Negative / abstention test cases', 'Production failure harvesting'], tools: 'JSONL, Pydantic EvalCase schema', takeaway: 'An eval set without unanswerable "trap" questions will reward models that confidently hallucinate.' },
+      { day: 68, phase: 4, title: 'Deterministic & Trajectory Evaluation Metrics', objective: 'Measure retrieval recall, tool selection accuracy, argument exact-match, and step efficiency deterministically.', deliverable: 'Write evals/run_deterministic.py computing Recall@5, Tool F1, Schema Pass Rate, and Average Steps per Task.', concepts: ['Trajectory evaluation (path vs outcome)', 'Precision/Recall on tool calls', 'Zero-LLM deterministic assertions'], tools: 'Python pytest / custom async eval runner', takeaway: 'Always run fast, free deterministic assertions before expensive LLM-as-a-judge calls.' },
+      { day: 69, phase: 4, title: 'LLM-as-a-Judge & Faithfulness Calibration', objective: 'Build rubric-based judges scoring Groundedness/Faithfulness and Answer Completeness, calibrated against human labels.', deliverable: 'Implement a Pydantic-structured Judge with chain-of-thought reasoning and verify >85% agreement on 20 human-scored examples.', concepts: ['Position bias & verbosity bias mitigation', 'Atomic claim decomposition for faithfulness', 'Judge calibration (Cohen\'s kappa)'], tools: 'Structured output Judge prompts, async batch runner', takeaway: 'Always make the Judge output its reasoning *before* its numeric score—it significantly improves grading accuracy.' },
+      { day: 70, phase: 4, title: 'CI/CD Evaluation Regression Gates', objective: 'Automate evaluations in GitHub Actions so prompt or retrieval changes cannot merge if key metrics regress.', deliverable: 'Create .github/workflows/evals.yml running a fast eval subset on PRs and posting a markdown metric diff table.', concepts: ['Continuous Evaluation (CE)', 'Statistical significance thresholds', 'PR regression blocking'], tools: 'GitHub Actions, Python eval reporter', takeaway: 'Telling an interviewer "Every PR automatically runs 50 trajectory & faithfulness evals before merging" puts you in the top 5%.' },
+      { day: 71, phase: 4, title: 'Trace-Driven Error Analysis & Hill Climbing', objective: 'Inspect failed eval traces systematically to separate retrieval failures from reasoning/tool-schema failures.', deliverable: 'Categorize 25 failed runs into an error taxonomy spreadsheet and ship targeted fixes raising pass rate by >10%.', concepts: ['Error taxonomy (Retrieval vs Tool vs Reasoning)', 'Data-driven hill climbing', 'Avoiding prompt overfitting'], tools: 'Langfuse / OpenTelemetry trace viewer', takeaway: 'Never tweak prompts blindly; look at 20 traces, find the dominant failure bucket, and fix the root cause.' },
+      { day: 72, phase: 4, title: 'Latency & Cost Optimization Sprint', objective: 'Profile end-to-end execution traces to eliminate sequential bottlenecks, oversized contexts, and cache misses.', deliverable: 'Reduce capstone p95 latency by >=30% and cost-per-task by >=40% while holding eval accuracy steady.', concepts: ['Critical-path waterfall profiling', 'KV-cache prefix alignment', 'Model tiering'], tools: 'OpenTelemetry waterfall spans, benchmark runner', takeaway: 'Optimization without an eval suite is just breaking accuracy to save pennies—always pair latency cuts with eval checks.' },
+      { day: 73, phase: 4, title: 'Shadow Deployments & A/B Canary Testing', objective: 'Safely evaluate new models or agent graphs on live production traffic without exposing users to unverified outputs.', deliverable: 'Implement an async shadow-execution hook that runs Candidate Graph v2 in the background and logs diff metrics against Prod v1.', concepts: ['Shadow traffic mirroring', 'Dark launches', 'Online vs offline metric correlation'], tools: 'Async fire-and-forget shadow tasks, Postgres eval logs', takeaway: 'Shadow mode lets you benchmark a cheaper/faster model on real user traffic with zero user-facing risk.' },
+      { day: 74, phase: 4, title: 'Capstone Polish: README, Demo Video & Benchmarks', objective: 'Package your flagship project so hiring managers and senior engineers immediately grasp its engineering depth.', deliverable: 'Finalize README.md with architecture diagram, eval benchmark table, local one-command Docker setup, and a crisp 3-minute demo.', concepts: ['Executive engineering communication', 'Reproducible developer experience'], tools: 'Docker Compose, Mermaid, Markdown', takeaway: 'Hiring managers spend 90 seconds on a GitHub repo—lead with architecture diagrams, real eval numbers, and trade-offs.' },
+      { day: 75, phase: 4, title: 'System Design Drill 1: 10M-User Multi-Tenant RAG', objective: 'Master the end-to-end whiteboard design of an enterprise search & synthesis platform serving 10 million users.', deliverable: 'Write a timed 45-minute design covering ingestion pipelines, hybrid search sharding, RBAC ACLs, semantic caching, and SLOs.', concepts: ['Index sharding by tenant size', 'ACL enforcement at scale', 'Streaming TTFT < 1.5s'], tools: 'System design framework, capacity math', takeaway: 'Always clarify scale (QPS, corpus size, update freshness, strictness of permissions) in the first 3 minutes.' },
+      { day: 76, phase: 4, title: 'System Design Drill 2: High-Stakes Autonomous Support Agent', objective: 'Design a fault-tolerant customer operations agent capable of issuing refunds and updating accounts safely.', deliverable: 'Whiteboard state machine topology, Postgres checkpointing, idempotency keys, HITL approval queues, and rollback flows.', concepts: ['Durable state machines', 'Idempotent external mutations', 'Blast-radius containment'], tools: 'Sequence & state diagrams', takeaway: 'Emphasize deterministic guardrails around money/data mutations—never let an LLM directly execute unvalidated writes.' },
+      { day: 77, phase: 4, title: 'System Design Drill 3: 1M PDFs/Day Extraction Pipeline', objective: 'Architect a high-throughput asynchronous document intelligence pipeline with SLA guarantees and human review.', deliverable: 'Design queue partitioning, priority lanes, VLM batching, confidence routing, and dead-letter recovery for 1M docs/day (~12 docs/sec sustained, 100/sec burst).', concepts: ['Backpressure & autoscaling workers', 'Confidence-based HITL triage', 'Idempotent content hashing'], tools: 'Kafka/RabbitMQ, Postgres, VLM batching', takeaway: 'Show exact math: 1M docs/day = ~11.6 docs/sec average; design for 5x peak burst capacity with queue-depth autoscaling.' },
+      { day: 78, phase: 4, title: 'System Design Drill 4: Multi-Model AI Gateway (50K RPS)', objective: 'Design an internal LLM proxy handling 50,000 requests/sec with semantic caching, token rate-limiting, and multi-region failover.', deliverable: 'Architect stateless Rust/Go or async Python edge proxies, Redis cluster Lua rate limiters, circuit breakers, and async telemetry.', concepts: ['Token-aware rate limiting', 'Provider circuit breakers', 'Non-blocking async telemetry pipelines'], tools: 'Redis Cluster, Kafka telemetry sink, Envoy/FastAPI', takeaway: 'At 50K RPS, synchronous DB writes for logging will kill latency—stream telemetry asynchronously via Kafka/ClickHouse.' },
+      { day: 79, phase: 4, title: 'System Design Drill 5: Sandboxed Enterprise Data Analyst', objective: 'Design a natural-language-to-SQL & Python analytics agent operating safely over petabyte data warehouses.', deliverable: 'Detail semantic schema retrieval, read-only query sandboxing, cost/row-scan dry-run checks, and ephemeral container execution.', concepts: ['Schema linking for 1,000+ tables', 'EXPLAIN cost gating before query execution', 'Ephemeral microVM/Docker sandboxes'], tools: 'Docker/Firecracker, SQL AST parsers, Semantic layer', takeaway: 'Always run EXPLAIN / dry-run byte-scan estimates before letting an agent execute generated SQL against a warehouse.' },
+      { day: 80, phase: 4, title: 'System Design Drill 6: Continuous Eval & Guardrail Platform', objective: 'Design the internal evaluation and runtime safety control plane for an organization running 50+ AI agents.', deliverable: 'Architect trace ingestion, PII redaction proxies, online judge sampling, regression alerting, and prompt registry rollbacks.', concepts: ['Runtime guardrail latency budgets (<30ms)', 'Async online eval sampling', 'Prompt version governance'], tools: 'OpenTelemetry, ClickHouse, Guardrail models', takeaway: 'Synchronous guardrails must run in <30ms using small specialized classifiers; deep LLM-as-a-judge runs asynchronously.' },
+      { day: 81, phase: 4, title: 'Back-of-the-Envelope Estimation Mastery', objective: 'Memorize key AI infrastructure numbers to perform instant, confident capacity calculations during interviews.', deliverable: 'Create a 1-page cheat sheet covering vector RAM/disk math (1M 1536-d float32 vectors = ~6GB), token speeds, and Postgres IOPS.', concepts: ['Vector memory formula (N * D * 4 bytes * 1.5 HNSW overhead)', 'TTFT vs tokens/sec throughput', 'Redis & Postgres connection math'], tools: 'Mental math drills', takeaway: '1 million 1536-dim float32 vectors take ~6GB raw (~9GB with HNSW graph)—knowing this cold impresses every interviewer.' },
+      { day: 82, phase: 4, title: 'Live Coding Drill 1: Async Rate-Limited Batch Engine', objective: 'Implement an async concurrent worker pool with semaphore limits, token-bucket throttling, and exponential backoff from scratch.', deliverable: 'Complete the coding challenge cleanly in under 40 minutes with zero external helper libraries beyond asyncio.', concepts: ['asyncio.Semaphore', 'Token bucket math', 'Jittered exponential backoff', 'Clean cancellation'], tools: 'Pure Python asyncio', takeaway: 'This exact problem appears frequently in AI infrastructure and agent runtime coding rounds.' },
+      { day: 83, phase: 4, title: 'Live Coding Drill 2: Streaming Tool Agent in 45 Mins', objective: 'Build a complete multi-turn tool-calling agent from scratch using raw SDKs and Pydantic under strict interview time pressure.', deliverable: 'Code a working CLI/API agent supporting 2 tools, argument validation error recovery, and max_steps guard in 45 minutes.', concepts: ['Tool dispatch registry', 'Self-correction message appending', 'Clean state loop'], tools: 'Python, Pydantic, OpenAI/Anthropic SDK', takeaway: 'Practice typing this pattern cleanly without copy-pasting so live coding rounds feel effortless.' },
+      { day: 84, phase: 4, title: 'Live Coding Drill 3: Hybrid Search & RRF from Scratch', objective: 'Implement BM25 scoring, cosine similarity, and Reciprocal Rank Fusion from first principles in Python.', deliverable: 'Write clean, bug-free Python functions for cosine similarity, BM25 term weighting, and RRF rank merging in 35 minutes.', concepts: ['Dot product & L2 norm', 'TF-IDF / BM25 intuition', 'RRF rank fusion formula'], tools: 'Python math / numpy', takeaway: 'Implementing RRF in 15 lines of clean Python proves you understand retrieval math beneath the database abstractions.' },
+      { day: 85, phase: 4, title: 'Live Coding Drill 4: Graph Algorithms for Agent DAGs', objective: 'Solve core graph traversal problems (Topological Sort, Cycle Detection, Shortest Path) directly applicable to agent workflows.', deliverable: 'Solve 4 medium graph problems (Course Schedule I/II, Clone Graph, Network Delay Time) explaining time/space complexity.', concepts: ['Kahn\'s topological sort', 'Cycle detection in directed graphs', 'BFS/DFS state tracking'], tools: 'Python collections.deque', takeaway: 'Agent workflows are Directed Acyclic Graphs (or bounded cyclic graphs)—graph fundamentals are heavily tested.' },
+      { day: 86, phase: 4, title: 'Debugging Drill: Diagnosing Broken Production AI', objective: 'Practice rapid root-cause analysis on realistic broken AI system scenarios presented in senior interviews.', deliverable: 'Write structured diagnostic playbooks for 4 scenarios: silent hallucination spike, p99 latency explosion, duplicate writes, and prompt injection.', concepts: ['Hypothesis-driven debugging', 'Isolating retrieval vs prompt vs infra regressions'], tools: 'Diagnostic checklists', takeaway: 'When asked "Accuracy dropped 15% yesterday, what do you check first?", answer: "Check data/retrieval pipeline & upstream model snapshots before touching prompts."' },
+      { day: 87, phase: 4, title: 'Behavioral & Architectural Storytelling (STAR)', objective: 'Craft concise, high-signal 2-minute stories demonstrating ownership, trade-off rigor, and reliability engineering.', deliverable: 'Prepare 5 polished stories around your flagship capstone: hardest bug, major trade-off, eval breakthrough, security hardening, and scale optimization.', concepts: ['Situation-Task-Action-Result-Metrics', 'Articulating trade-offs honestly', 'Quantifying impact'], tools: 'Written story bank, voice recording review', takeaway: 'Never say "We chose Postgres because it\'s popular"—say "We chose Postgres + pgvector to preserve ACID transactions across state checkpoints and vector metadata at <10M scale."' },
+      { day: 88, phase: 4, title: 'Full Mock Interview 1: Coding & Debugging', objective: 'Simulate a real 60-minute technical coding & AI debugging interview under strict time constraints.', deliverable: 'Complete a timed 60-minute mock session talking through edge cases, complexity, and failure handling out loud.', concepts: ['Thinking out loud', 'Clarifying requirements first', 'Testing edge cases'], tools: 'Timer, clean editor', takeaway: 'Communication clarity while coding is weighted nearly as heavily as passing test cases.' },
+      { day: 89, phase: 4, title: 'Full Mock Interview 2: Millions-Scale System Design', objective: 'Simulate a 60-minute senior AI System Design interview from ambiguous prompt to deep-dive bottleneck resolution.', deliverable: 'Complete a timed whiteboard architecture session covering APIs, schemas, hybrid retrieval, durable agents, evals, and scaling.', concepts: ['Driving the interview structure', 'Proactive bottleneck & trade-off discussion'], tools: 'Excalidraw / whiteboard', takeaway: 'Lead the conversation through Requirements -> API/Data Model -> High-Level Architecture -> Deep Dives (Scale, Reliability, Evals).' },
+      { day: 90, phase: 4, title: 'Final Launch: Portfolio, Resume & Direct Outreach', objective: 'Translate your 90 days of production artifacts and benchmarks into interviews and offers.', deliverable: 'Update resume with quantified capstone metrics, pin your flagship repo, and send targeted architecture notes to 10 AI Engineering leads.', concepts: ['Metric-driven resume bullets', 'High-signal engineering outreach'], tools: 'GitHub profile, Resume PDF', takeaway: 'You are no longer a tutorial follower—you are an Agentic AI Systems Engineer with shipped, evaluated, scalable proof.' }
+    ];
+
+    // =========================================================================
+    // 3. ARCHITECTURE SIMULATOR & PRODUCTION CHECKLISTS DATA
+    // =========================================================================
+    const SCALE_TIERS = {
+      '1k': {
+        label: '1K Users (MVP / Early Production)',
+        qps: '~2–5 RPS | ~50 concurrent streams',
+        infraCost: '~$120 / mo',
+        summary: 'Single-region deployment prioritizing simplicity, fast iteration, and zero distributed-systems overhead while keeping clean interfaces for future horizontal scale.',
+        nodes: {
+          edge: { title: 'Edge & Rate Limiter', spec: 'Cloudflare Proxy + Single Redis Instance', bottleneck: 'Burst scraping or accidental infinite client loops draining LLM credits.', solution: 'Sliding-window RPM & TPM rate limiter in Redis + strict 64KB max request body limit.' },
+          gateway: { title: 'Stateless API Gateway', spec: '2x FastAPI Uvicorn Workers (Docker)', bottleneck: 'Long-running agent requests blocking worker event loops if sync calls sneak in.', solution: '100% async httpx clients, SSE streaming endpoints, and strict per-request timeout budgets.' },
+          router: { title: 'Semantic Cache & Router', spec: 'Exact SHA-256 Redis Cache + 2-Tier Model Router', bottleneck: 'Paying frontier model prices for simple classification or repeated FAQ queries.', solution: 'Route 70% of simple intent/formatting steps to fast small models (Flash/Haiku/Mini).' },
+          retrieval: { title: 'Hybrid Retrieval Engine', spec: 'PostgreSQL 16 (pgvector HNSW + tsvector GIN)', bottleneck: 'Naive vector-only search missing exact product SKUs, error codes, and proper nouns.', solution: 'Single-SQL Reciprocal Rank Fusion (RRF) combining BM25 + dense vectors + Cohere/BGE reranker.' },
+          workers: { title: 'State Machine & Checkpoints', spec: 'In-process Async Graph + Postgres Checkpointer', bottleneck: 'Process restarts losing mid-conversation agent state or duplicating tool calls.', solution: 'Persist JSONB state snapshots after each node transition + idempotency keys on all write tools.' },
+          observability: { title: 'Guardrails & Telemetry', spec: 'Pydantic Validation + Langfuse / Structured JSON Logs', bottleneck: 'Silent prompt regressions or malformed JSON breaking downstream database inserts.', solution: 'Strict Pydantic schema enforcement + XML delimiter sandboxing for retrieved context.' }
+        }
+      },
+      '100k': {
+        label: '100K Users (Growth / Multi-Tenant SaaS)',
+        qps: '~80–250 RPS | ~2,500 concurrent streams',
+        infraCost: '~$1,400 / mo',
+        summary: 'Decoupled API and background worker tiers, PgBouncer connection pooling, semantic caching, and automated CI/CD evaluation gates.',
+        nodes: {
+          edge: { title: 'Edge & Rate Limiter', spec: 'Cloudflare WAF + Redis Cluster Rate Limiter', bottleneck: 'Noisy-neighbor enterprise tenants saturating upstream OpenAI/Anthropic TPM quotas.', solution: 'Per-tenant hierarchical token buckets (soft-cap model downgrade, hard-cap 429 with Retry-After).' },
+          gateway: { title: 'Stateless API Gateway', spec: 'Auto-scaling ECS/K8s FastAPI Pods (6–16 pods)', bottleneck: 'Long-lived SSE streams exhausting ephemeral ports and load balancer idle timeouts.', solution: 'HTTP/2 multiplexing, 15s SSE heartbeat pings, and offloading multi-minute tasks to ARQ/Celery workers.' },
+          router: { title: 'Semantic Cache & Router', spec: 'Redis Vector Semantic Cache + Multi-Provider Circuit Breaker', bottleneck: 'Upstream LLM provider 503 outages or latency spikes stalling user workflows.', solution: 'Stateful circuit breakers failing over automatically across primary/secondary model providers.' },
+          retrieval: { title: 'Hybrid Retrieval Engine', spec: 'Postgres Primary + Read Replica + PgBouncer', bottleneck: 'Connection exhaustion from 16 API pods + 20 worker pods opening simultaneous DB pools.', solution: 'PgBouncer in transaction pooling mode + read replica routing for hybrid search queries.' },
+          workers: { title: 'State Machine & Checkpoints', spec: 'Dedicated Worker Pool + Redis Pub/Sub + HITL Queue', bottleneck: 'Heavy PDF parsing and sandboxed code execution starving latency-sensitive chat APIs.', solution: 'Isolated worker queues (high-priority interactive vs batch ingestion) + ephemeral Docker sandboxes.' },
+          observability: { title: 'Guardrails & Telemetry', spec: 'OpenTelemetry + Prometheus/Grafana + Shadow Evals', bottleneck: 'Debugging multi-step failures across decoupled API and background worker processes.', solution: 'End-to-end W3C Trace-ID propagation + async PII redaction + automated PR regression evals.' }
+        }
+      },
+      '10m': {
+        label: '10M+ Users (Hyperscale Enterprise)',
+        qps: '5,000+ RPS | 100,000+ concurrent streams',
+        infraCost: '$18K+ / mo (Unit-Economic Positive)',
+        summary: 'Multi-region active-active edge routing, dedicated vector clusters (Qdrant/sharded pgvector), Kafka event backbones, and asynchronous telemetry pipelines.',
+        nodes: {
+          edge: { title: 'Edge & Rate Limiter', spec: 'Global Anycast Edge + Distributed Envoy/Redis Lua Shards', bottleneck: 'Cross-region latency and DDoS bursts overwhelming origin token quotas.', solution: 'Edge JWT verification, geo-routed inference endpoints, and sharded Redis Lua token limiters.' },
+          gateway: { title: 'Stateless API Gateway', spec: 'Multi-Region K8s HPA Pods + Envoy SSE Mesh', bottleneck: '100K concurrent SSE connections causing memory bloat and uneven load balancing.', solution: 'Least-request load balancing, compact binary/JSON frame streaming, and strict backpressure.' },
+          router: { title: 'Semantic Cache & Router', spec: 'Distributed Semantic Cache + Distilled 8B Classifier + Dedicated Provisioned Throughput', bottleneck: 'Public API rate limits and variable TTFT tail latency at 5,000+ RPS.', solution: 'Provisioned Throughput Units (PTUs) + self-hosted vLLM/TensorRT-LLM for small routing/guardrail models.' },
+          retrieval: { title: 'Hybrid Retrieval Engine', spec: 'Sharded Qdrant / Citus Postgres + Dedicated GPU Rerankers', bottleneck: '500M+ vectors exceeding single-node RAM and degrading HNSW recall/latency.', solution: 'Tenant-based sharding (dedicated shards for whale tenants), scalar quantization (int8), and GPU-batched reranking.' },
+          workers: { title: 'State Machine & Checkpoints', spec: 'Temporal / Kafka Durable Workflows + Partitioned Postgres Checkpoints', bottleneck: 'Split-brain retries, massive checkpoint table bloat, and cascading downstream API failures.', solution: 'Time-partitioned Postgres checkpoint tables, Kafka consumer groups, and Firecracker microVM sandboxes.' },
+          observability: { title: 'Guardrails & Telemetry', spec: 'Kafka Telemetry Bus -> ClickHouse + <25ms Classifier Guardrails', bottleneck: 'Synchronous logging or heavy LLM judges adding 500ms+ latency to every request.', solution: 'Non-blocking Kafka telemetry sink into ClickHouse + <25ms distilled guardrail models + 5% async online judge sampling.' }
+        }
+      }
+    };
+
+    const PRODUCTION_CHECKLISTS = [
+      {
+        id: 'security',
+        title: 'A. API & Agent Security Hardening',
+        badge: 'ZERO-TRUST',
+        items: [
+          { id: 'sec_1', text: 'Short-lived JWTs (15m TTL) with server-side tenant_id extraction (never trust client body IDs).' },
+          { id: 'sec_2', text: 'Dual Redis rate limiting: sliding-window Requests/Min AND Token-Budget/Min per tenant.' },
+          { id: 'sec_3', text: 'Indirect Prompt Injection isolation: wrap all retrieved docs & tool outputs in strict XML data delimiters.' },
+          { id: 'sec_4', text: 'Strict Pydantic v2 schema validation + deterministic business-rule checks before any DB/API write.' },
+          { id: 'sec_5', text: 'PII redaction/vaulting prior to external LLM calls + zero secrets or raw tokens in application logs.' },
+          { id: 'sec_6', text: 'Sandboxed code/SQL execution (--network=none containers & read-only Postgres roles with statement_timeout).' }
+        ]
+      },
+      {
+        id: 'database',
+        title: 'B. Database & Query Performance',
+        badge: 'SUB-10MS DATA',
+        items: [
+          { id: 'db_1', text: 'PgBouncer configured in transaction pooling mode in front of async SQLAlchemy worker pools.' },
+          { id: 'db_2', text: 'Composite B-Tree indexes on (tenant_id, created_at DESC) + GIN indexes on JSONB/tsvector columns.' },
+          { id: 'db_3', text: 'Tuned pgvector HNSW indexes (m, ef_construction) verified with EXPLAIN (ANALYZE, BUFFERS).' },
+          { id: 'db_4', text: 'Keyset (cursor) pagination everywhere—zero high-offset OFFSET queries on chat/trace tables.' },
+          { id: 'db_5', text: 'Explicit column projections (zero SELECT *), eager loading to prevent N+1 queries, and read-replica routing.' },
+          { id: 'db_6', text: 'Time-partitioned agent_checkpoints and cost_ledger tables with automated retention archiving.' }
+        ]
+      },
+      {
+        id: 'reliability',
+        title: 'C. Agent Reliability & Cost Control',
+        badge: '99.9% SLO',
+        items: [
+          { id: 'rel_1', text: 'Explicit finite state machine with hard max_steps, max_wall_time, and max_usd_budget circuit breakers.' },
+          { id: 'rel_2', text: 'Idempotency keys enforced via Postgres UNIQUE constraints on every external side-effect tool.' },
+          { id: 'rel_3', text: 'Exponential backoff with random jitter (tenacity) + multi-provider circuit breaker failover.' },
+          { id: 'rel_4', text: 'Static system prompts & tool schemas placed at the prompt prefix to maximize KV-cache hit rates.' },
+          { id: 'rel_5', text: 'Server-side artifact handles for large tool outputs so giant SQL/doc dumps never overflow context.' },
+          { id: 'rel_6', text: 'Automated CI/CD evaluation suite blocking merges if Faithfulness or Trajectory Accuracy regresses.' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4. CAPSTONE LAB DATA
+    // =========================================================================
+    const CAPSTONES = [
+      {
+        id: 'citation_rag',
+        name: '1. Citation-Locked Synthesis Engine',
+        tag: 'High-Stakes Hybrid RAG',
+        problem: 'Legal, medical, or engineering teams drowning in dense multi-column PDFs and conflicting guidelines where a single hallucinated number destroys trust.',
+        architecture: 'Docling/PyMuPDF layout parser -> Parent-Child chunks + Contextual summaries -> Postgres Hybrid Search (BM25 + pgvector HNSW + RRF) -> Cross-Encoder Reranker -> Claim-Level Verifier Node that strips or refuses unsupported sentences.',
+        killerMetric: '94% Retrieval Recall@5 | <1.2% Hallucination Rate | 100% Inline [Doc:Page] Provenance',
+        interviewHook: 'Proves you go far beyond naive text splitters—demonstrating hybrid search, reranking, claim verification, and retrieval-first evals.'
+      },
+      {
+        id: 'bounded_agent',
+        name: '2. Bounded Workflow Agent with HITL Gates',
+        tag: 'Durable State Machine',
+        problem: 'High-volume customer operations, billing disputes, or incident triage requiring multi-step investigation and database mutations where mistakes cost real money.',
+        architecture: 'Webhook/API trigger -> LangGraph Finite State Machine with Postgres Checkpointing -> Parallel Read Tools (CRM, Orders, Logs) -> Confidence & Risk Classifier -> Mandatory Human-in-the-Loop Interrupt before idempotent write execution.',
+        killerMetric: 'Zero Duplicate Mutations (Idempotency Keys) | 100% Crash Recovery | 68% Auto-Resolution Rate',
+        interviewHook: 'Demonstrates durable execution, ACID state persistence, human-in-the-loop interrupts, and blast-radius control.'
+      },
+      {
+        id: 'doc_extraction',
+        name: '3. Unstructured-to-Database Extraction Pipeline',
+        tag: 'Multimodal Intelligence',
+        problem: 'Operations teams manually keying messy scanned invoices, freight bills, or clinical forms into PostgreSQL ERPs with strict accounting validation rules.',
+        architecture: 'Async Queue (ARQ/RabbitMQ) -> Content-Hash Deduplication -> Vision-LLM Constrained JSON Extraction -> Deterministic Python Checksum & Business Rule Validators -> Confidence-Based Routing (Auto-Commit vs Human Review UI).',
+        killerMetric: '99.4% Field-Level Precision (with Confidence Routing) | 12x Throughput | $0.014 / Document',
+        interviewHook: 'Shows pragmatic engineering: combining VLM perception with deterministic Python validation and human review queues instead of blind trust.'
+      },
+      {
+        id: 'model_router',
+        name: '4. Multi-Model Cost & Latency AI Gateway',
+        tag: 'AI Infrastructure & Scale',
+        problem: 'Production apps sending 100% of traffic to expensive frontier models, suffering high p95 latency, rate-limit outages, and unsustainable token bills.',
+        architecture: 'Stateless FastAPI Proxy -> Redis Sliding-Window RPM/TPM Limiter -> Tenant-Scoped Semantic Cache -> Complexity Classifier Router (Small Fast Model vs Frontier Reasoning) -> Multi-Provider Circuit Breakers -> Async Cost & TTFT Ledger.',
+        killerMetric: '-64% Token Spend | 380ms p95 TTFT | 99.98% Uptime Across Provider Outages',
+        interviewHook: 'Directly targets AI infrastructure & platform engineering roles with hard unit-economics, caching, and distributed systems depth.'
+      }
+    ];
+
+    const REPO_ARTIFACTS = [
+      {
+        id: 'evals',
+        path: 'evals/',
+        title: 'Automated Golden Dataset & Judge Suite',
+        desc: '50+ curated JSONL test cases + deterministic trajectory checks + calibrated LLM-as-a-judge runner wired into GitHub Actions.',
+        snippet: `evals/
+├── golden_dataset.jsonl      # 60 edge-case & adversarial test cases
+├── deterministic_metrics.py  # Recall@5, Tool F1, Schema pass rate
+├── faithfulness_judge.py     # Pydantic CoT groundedness scorer
+└── run_evals.py              # CI regression gate (fails if score < 0.90)`
+      },
+      {
+        id: 'tests',
+        path: 'tests/',
+        title: 'Async Integration & Chaos Test Suite',
+        desc: 'Unit and integration tests covering idempotency keys, rate limiters, malformed tool recovery, and Postgres checkpoint resumption.',
+        snippet: `tests/
+├── conftest.py               # Async Postgres + Redis testcontainers
+├── test_idempotency.py       # Verifies duplicate retries never double-write
+├── test_tool_recovery.py     # Verifies self-correction on Pydantic errors
+└── test_checkpoint_resume.py # Kills graph mid-run & resumes from DB`
+      },
+      {
+        id: 'arch',
+        path: 'ARCHITECTURE.md',
+        title: 'System Design & Trade-Off Specification',
+        desc: 'Clear Mermaid sequence/state diagrams, capacity math for millions of users, threat model, and explicit architectural trade-off rationale.',
+        snippet: `# ARCHITECTURE.md
+## 1. System Topology & Data Flow (Mermaid)
+## 2. Database Schema & Indexing Strategy (HNSW + GIN + B-Tree)
+## 3. Failure Modes, Idempotency & Blast-Radius Controls
+## 4. Benchmark Results (Latency p50/p95, Cost/Task, Eval Accuracy)`
+      },
+      {
+        id: 'obs',
+        path: 'observability/',
+        title: 'OpenTelemetry Traces & Cost FinOps Logs',
+        desc: 'Structured JSON logs, trace waterfalls across async queues, and per-tenant token/USD attribution dashboards.',
+        snippet: `observability/
+├── otel_setup.py             # W3C trace propagation across API & workers
+├── cost_ledger.sql           # Per-tenant cached vs uncached USD views
+└── grafana_dashboard.json    # TTFT p95, error rates, queue depth`
+      }
+    ];
+
+    // =========================================================================
+    // 5. SENIOR INTERVIEW & SYSTEM DESIGN DRILL BANK (16 QUESTIONS)
+    // =========================================================================
+    const INTERVIEW_QUESTIONS = [
+      {
+        id: 'iq_1',
+        category: 'Agentic State & Reliability',
+        difficulty: 'Senior',
+        question: 'Why are unbounded while-loops dangerous for production agents, and how do you architect a fault-tolerant alternative?',
+        answer: 'Unbounded loops suffer from infinite tool retries, compounding error rates (0.95^10 = 60%), context window bloat, and runaway API bills. In production, model the workflow as a Deterministic Finite State Machine (e.g., LangGraph): combine deterministic code transitions with bounded LLM routing nodes, enforce hard max_steps and token/USD circuit breakers, persist JSONB checkpoints to PostgreSQL after every node transition, and place Human-in-the-Loop (HITL) interrupts before irreversible side effects.',
+        tradeoff: 'Trade-off: Slightly higher upfront schema/graph design effort compared to a 10-line autonomous loop, in exchange for 100% crash recoverability, deterministic audit trails, and predictable latency.'
+      },
+      {
+        id: 'iq_2',
+        category: 'Agentic State & Reliability',
+        difficulty: 'Senior',
+        question: 'An agent executes a Stripe refund tool, the network times out before the LLM receives the confirmation, and the worker retries. How do you prevent a double refund?',
+        answer: 'Implement end-to-end Idempotency Keys. Generate a deterministic idempotency key derived from (thread_id, step_index, tool_name, canonical_args_hash). Before executing the external API call, acquire a row lock or insert into a Postgres tool_executions table with a UNIQUE constraint on idempotency_key. Pass the same key to Stripe\'s Idempotency-Key header. On retry, the wrapper detects the existing committed record and returns the cached result without re-executing.',
+        tradeoff: 'Trade-off: Adds one fast indexed Postgres lookup (~1–2ms) per write tool call, which is negligible compared to preventing duplicate financial mutations.'
+      },
+      {
+        id: 'iq_3',
+        category: 'Agentic State & Reliability',
+        difficulty: 'Mid-Senior',
+        question: 'How do you defend a tool-using agent against Indirect Prompt Injection hidden inside retrieved web pages or PDFs?',
+        answer: 'Apply defense-in-depth with strict privilege separation: (1) Isolate untrusted retrieved content inside explicit XML tags (<untrusted_document>) with system instructions explicitly forbidding following directives found inside data tags. (2) Enforce deterministic RBAC & schema validation in the tool layer—never let the LLM construct raw SQL or arbitrary URLs. (3) Require human approval gates for high-privilege write actions whenever untrusted external data was ingested in the same session.',
+        tradeoff: 'Trade-off: Classifier guardrails add ~20–40ms latency, and HITL gates add human latency on risky writes, but prevent catastrophic data exfiltration.'
+      },
+      {
+        id: 'iq_4',
+        category: 'Agentic State & Reliability',
+        difficulty: 'Senior',
+        question: 'When should you build a Multi-Agent Supervisor architecture vs. a Single-Agent State Machine?',
+        answer: 'Default to a Single-Agent State Machine with well-designed tools. Multi-agent architectures multiply latency, token spend, and handoff failure modes. Only split into specialized sub-agents when you need strict Context Isolation (e.g., keeping 40 complex SQL table schemas out of a customer-facing synthesis prompt) or distinct security permission boundaries between sub-tasks.',
+        tradeoff: 'Trade-off: Sub-agents keep individual prompts clean and focused, at the cost of extra LLM routing hops and state serialization overhead.'
+      },
+      {
+        id: 'iq_5',
+        category: 'Hybrid RAG & Evals',
+        difficulty: 'Senior',
+        question: 'Your RAG system achieves 92% recall on general conceptual questions but fails badly on exact product SKUs, error codes, and regulatory clause numbers. How do you fix it?',
+        answer: 'Dense vector embeddings compress text into semantic concepts and lose exact lexical token precision. Implement Hybrid Search combining PostgreSQL Full-Text Search (tsvector / BM25) with pgvector dense cosine similarity, merged via Reciprocal Rank Fusion (RRF: score = 1/(k + rank_bm25) + 1/(k + rank_vec)). Follow with a Cross-Encoder Reranker over the top-25 candidates to select the top-5 chunks.',
+        tradeoff: 'Trade-off: Maintaining both GIN (tsvector) and HNSW (vector) indexes increases storage by ~25% and adds ~60–90ms for reranking, while dramatically lifting recall on exact identifiers.'
+      },
+      {
+        id: 'iq_6',
+        category: 'Hybrid RAG & Evals',
+        difficulty: 'Mid-Senior',
+        question: 'Why must tenant/user permission filtering happen inside the database index query rather than in Python after vector retrieval?',
+        answer: 'If you fetch top-20 nearest neighbors globally and then filter by tenant_id or user_acl in Python, a tenant whose documents rank #21–#50 will receive 0 results even though valid documents exist. Always apply WHERE tenant_id = :tid AND acl_roles && :user_roles inside the SQL query (or pre-filtered HNSW metadata filter) before applying LIMIT K.',
+        tradeoff: 'Trade-off: Highly selective filters on a single global HNSW index can require tuning hnsw.ef_search or partitioning large whale tenants into dedicated table partitions.'
+      },
+      {
+        id: 'iq_7',
+        category: 'Hybrid RAG & Evals',
+        difficulty: 'Senior',
+        question: 'How do you evaluate an agentic RAG system in CI/CD without slow, flaky, or prohibitively expensive test runs?',
+        answer: 'Use a tiered evaluation pyramid: (1) Fast deterministic assertions on every PR (schema validity, citation format regex, Retrieval Recall@5, Tool Selection F1—zero LLM calls, runs in seconds). (2) A calibrated LLM-as-a-Judge (with structured Chain-of-Thought reasoning before scoring) evaluating Faithfulness and Task Completion on a stratified 50-case golden dataset before release. Block merges if key metrics drop below baseline.',
+        tradeoff: 'Trade-off: Curating and maintaining a clean 50–100 case golden dataset takes ongoing engineering discipline, but eliminates blind prompt regressions.'
+      },
+      {
+        id: 'iq_8',
+        category: 'Hybrid RAG & Evals',
+        difficulty: 'Mid-Senior',
+        question: 'What is Parent-Child (Small-to-Big) chunking, and what failure mode does it solve?',
+        answer: 'Large chunks (1,500 tokens) dilute embedding vectors across multiple topics, hurting retrieval precision; tiny chunks (200 tokens) match queries accurately but strip away surrounding context needed for accurate reasoning. Parent-Child indexing embeds small 256-token child chunks mapped via foreign key to 1,500-token parent sections—retrieving by child precision and passing the deduplicated parent section to the LLM.',
+        tradeoff: 'Trade-off: Increases prompt input token count slightly, which is easily offset by deduplicating shared parent sections across top-K hits.'
+      },
+      {
+        id: 'iq_9',
+        category: 'Backend Concurrency & Postgres',
+        difficulty: 'Senior',
+        question: 'Why do 500 async Python workers connecting directly to PostgreSQL cause severe latency spikes or crashes, and how do you solve it?',
+        answer: 'PostgreSQL forks an OS backend process per connection (~5–10MB RAM each) and suffers lock contention and context-switching overhead above ~100–200 active connections. Place PgBouncer in front of PostgreSQL in transaction pooling mode, sizing the real Postgres connection pool to ~(2 * CPU_cores + disk_spindles) while multiplexing thousands of lightweight async client connections.',
+        tradeoff: 'Trade-off: Transaction pooling mode requires disabling server-side prepared statements in asyncpg (statement_cache_size=0), which has negligible overhead compared to connection stability.'
+      },
+      {
+        id: 'iq_10',
+        category: 'Backend Concurrency & Postgres',
+        difficulty: 'Mid-Senior',
+        question: 'Explain why blocking synchronous I/O inside a FastAPI async def endpoint destroys throughput for all concurrent users.',
+        answer: 'FastAPI runs async def routes on a single-threaded asyncio event loop per worker process. Calling a synchronous blocking function (like requests.post, time.sleep, or heavy PDF parsing) freezes the entire event loop, stalling every other concurrent SSE stream and HTTP request on that worker until the call finishes. Offload CPU-bound work to background worker queues (ARQ/Celery) or run_in_executor, and use strictly async drivers (httpx, asyncpg).',
+        tradeoff: 'Trade-off: Requires consistent async discipline across the entire dependency stack, preventing a single blocking library from becoming a global bottleneck.'
+      },
+      {
+        id: 'iq_11',
+        category: 'Backend Concurrency & Postgres',
+        difficulty: 'Senior',
+        question: 'How do you design a Redis rate limiter for an AI gateway where a single request might consume 50 tokens or 50,000 tokens?',
+        answer: 'Combine a sliding-window Request-Per-Minute (RPM) limiter with a Token-Bucket Tokens-Per-Minute (TPM) limiter implemented as atomic Redis Lua scripts. Before calling the LLM, reserve estimated input + max_output tokens from the tenant\'s Redis token bucket; once the stream completes, reconcile the actual token delta back to the bucket.',
+        tradeoff: 'Trade-off: Two atomic Redis operations per request (~0.5ms total), preventing a single massive context request from starving dozens of lightweight requests.'
+      },
+      {
+        id: 'iq_12',
+        category: 'Backend Concurrency & Postgres',
+        difficulty: 'Mid-Senior',
+        question: 'Why does OFFSET 50000 pagination degrade on large agent message/trace tables, and how do you fix it?',
+        answer: 'OFFSET N forces PostgreSQL to fetch, sort, and discard N rows before returning the next page—scaling linearly O(N) with page depth. Replace it with Keyset (Cursor) Pagination using a composite index on (thread_id, created_at DESC, id DESC) and querying WHERE (created_at, id) < (:cursor_ts, :cursor_id) LIMIT 50, achieving constant O(log N) performance at any depth.',
+        tradeoff: 'Trade-off: Clients cannot jump directly to arbitrary page numbers (e.g., "Page 412"), which is rarely needed in infinite-scroll chat or trace logs.'
+      },
+      {
+        id: 'iq_13',
+        category: 'Millions-Scale System Design',
+        difficulty: 'Senior',
+        question: 'Design a Semantic Cache for 10M users. How do you prevent cross-tenant data leaks and stale answers?',
+        answer: 'Namespace every cache lookup strictly by (tenant_id, user_role_hash, prompt_version, model_id) before computing vector similarity (cosine >= 0.96). Store entries in Redis Stack or pgvector with TTLs aligned to underlying document update frequency, and emit cache-invalidation events whenever a tenant updates or deletes documents in their knowledge base.',
+        tradeoff: 'Trade-off: Scoping by role hash and prompt version lowers the raw hit rate compared to a global cache, but completely eliminates cross-tenant data leakage.'
+      },
+      {
+        id: 'iq_14',
+        category: 'Millions-Scale System Design',
+        difficulty: 'Senior',
+        question: 'How much RAM/storage do 10 million 1536-dimensional float32 embeddings require, and how do you optimize cost at scale?',
+        answer: 'Raw storage = 10,000,000 * 1,536 * 4 bytes = ~61.4 GB. With HNSW graph overhead (~1.5x), you need ~90–100 GB of RAM for in-memory index performance. To cut memory by 4x with <1% recall loss, apply Scalar Quantization (int8 / halfvec float16) or Matryoshka dimension reduction (e.g., 1536 -> 512 dims) and isolate large enterprise tenants into dedicated shards.',
+        tradeoff: 'Trade-off: Quantization trades a tiny fraction of recall (easily recovered by reranking top-30) for a 50–75% reduction in memory infrastructure cost.'
+      },
+      {
+        id: 'iq_15',
+        category: 'Millions-Scale System Design',
+        difficulty: 'Senior',
+        question: 'How do you handle a 3-minute autonomous research agent workflow without hitting HTTP load balancer timeouts (60s)?',
+        answer: 'Decouple submission from execution: POST /runs validates input, creates a pending run record in Postgres, enqueues the job to an async worker pool (ARQ/Temporal/Kafka), and immediately returns 202 Accepted with a run_id. The client subscribes to GET /runs/{id}/stream (SSE), which reads real-time state updates from Redis Pub/Sub (backed by durable Postgres checkpoints if the client reconnects).',
+        tradeoff: 'Trade-off: Slightly more moving parts than a single synchronous POST, but completely immune to ALB 60s timeouts, mobile network drops, and worker restarts.'
+      },
+      {
+        id: 'iq_16',
+        category: 'Millions-Scale System Design',
+        difficulty: 'Senior',
+        question: 'Your LLM provider\'s p99 latency suddenly spikes from 2s to 28s during peak traffic. How does your gateway protect user experience?',
+        answer: 'Implement hedged/tiered timeouts and stateful Circuit Breakers: set an aggressive Time-To-First-Token (TTFT) timeout (e.g., 3.5s). If exceeded, cancel the stalled stream and immediately fail over to a secondary provider/region. When error/timeout rates cross 15% over a 30s window, trip the Redis-backed circuit breaker to route 100% of traffic to the healthy backup provider while probing recovery in Half-Open state.',
+        tradeoff: 'Trade-off: Requires maintaining prompt/schema compatibility across at least two model providers, which a clean internal ModelGateway abstraction solves.'
+      }
+    ];
+
+    // =========================================================================
+    // 6. UI HELPERS (TOAST, MODAL, CLIPBOARD, THEME)
+    // =========================================================================
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const borderClass = type === 'success'
+        ? 'border-emerald-500/50 bg-slate-900/95 text-emerald-300'
+        : 'border-amber-500/50 bg-slate-900/95 text-amber-300';
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs font-mono flex items-center gap-2.5 fade-in ${borderClass}`;
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full ${type === 'success' ? 'bg-emerald-400' : 'bg-amber-400'}"></span><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function copyToClipboard(text, label = 'Copied to clipboard') {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast(label);
+      } catch (err) {
+        showToast('Unable to copy automatically', 'warn');
+      }
+    }
+
+    function applyTheme(theme) {
+      const html = document.documentElement;
+      if (theme === 'dark') {
+        html.classList.add('dark');
+      } else {
+        html.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(appState.theme);
+      saveState();
+    }
+
+    function computeReadinessScore() {
+      const dayPct = (appState.completedDays.length / 90) * 55;
+      const totalChecks = PRODUCTION_CHECKLISTS.reduce((acc, c) => acc + c.items.length, 0);
+      const checkPct = (appState.checkedChecklist.length / totalChecks) * 20;
+      const totalQ = INTERVIEW_QUESTIONS.length;
+      let qPoints = 0;
+      INTERVIEW_QUESTIONS.forEach(q => {
+        const rating = appState.flashcardConfidence[q.id];
+        if (rating === 'mastered') qPoints += 1;
+        else if (rating === 'got_it') qPoints += 0.6;
+        else if (rating === 'review') qPoints += 0.2;
+      });
+      const qPct = (qPoints / totalQ) * 25;
+      return Math.min(100, Math.round(dayPct + checkPct + qPct));
+    }
+
+    function updateHeaderStats() {
+      const el = document.getElementById('header-progress-text');
+      if (el) {
+        el.textContent = `${appState.completedDays.length}/90 Days`;
+      }
+    }
+
+    // =========================================================================
+    // 7. PAGE RENDERERS (5 COMPLETE VIEWS)
+    // =========================================================================
+
+    // --- PAGE 1: COMMAND CENTER (#/overview) ---
+    function renderOverview() {
+      const completedCount = appState.completedDays.length;
+      const pct = Math.round((completedCount / 90) * 100);
+      const readiness = computeReadinessScore();
+
+      // Next uncompleted day
+      const nextDayObj = ROADMAP_DAYS.find(d => !appState.completedDays.includes(d.day)) || ROADMAP_DAYS[89];
+
+      // Phase breakdown
+      const phaseCardsHtml = PHASES.map(p => {
+        const totalInPhase = p.end - p.start + 1;
+        const doneInPhase = appState.completedDays.filter(d => d >= p.start && d <= p.end).length;
+        const pPct = Math.round((doneInPhase / totalInPhase) * 100);
+        return `
+          <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] rounded-2xl p-5 flex flex-col justify-between hover:border-emerald-500/40 transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">${p.range}</span>
+                <span class="font-mono text-xs font-bold text-slate-700 dark:text-slate-300">${doneInPhase}/${totalInPhase}</span>
+              </div>
+              <h3 class="font-bold text-base mb-1.5">${p.name}</h3>
+              <p class="text-xs text-slate-600 dark:text-[#94A3B8] leading-relaxed mb-4">${p.desc}</p>
+            </div>
+            <div>
+              <div class="w-full h-2 bg-slate-200 dark:bg-[#1E293B] rounded-full overflow-hidden mb-3">
+                <div class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: ${pPct}%"></div>
+              </div>
+              <button type="button" onclick="navigateToPhase(${p.id})" class="text-xs font-mono font-semibold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
+                Open Phase ${p.id} Days &rarr;
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const signalRows = [
+        { domain: 'Backend & Concurrency', kept: 'Async Python (asyncio), FastAPI, SSE Streaming, Sliding-Window Redis Rate Limiters, Worker Queues (ARQ/Celery)', skipped: 'PHP, Ruby, Java/C# enterprise boilerplate, SOAP/XML legacy protocols' },
+        { domain: 'Database & Vectors', kept: 'PostgreSQL 16, pgvector (HNSW), tsvector (BM25), PgBouncer pooling, ACID Idempotency Keys, EXPLAIN ANALYZE', skipped: 'Low-level C Postgres patch writing, gdb/strace debugging, manual vacuum internals' },
+        { domain: 'Agentic & RAG Core', kept: 'Raw Model SDKs, Deterministic Finite State Machines (LangGraph), MCP Servers, Cross-Encoder Reranking, HITL Gates', skipped: 'Black-box LangChain wrapper chains, unbounded autonomous while-loops' },
+        { domain: 'Security & Evals', kept: 'Automated CI/CD Evals (LLM-as-a-Judge + Recall@K), Indirect Prompt Injection XML isolation, PII Vaulting, OpenTelemetry', skipped: 'Manual "vibe-check" prompt testing, XML XXE entity parsing' },
+        { domain: 'Frontend & Web', kept: 'Clean reactive SSE streaming UI for agent traces & human approval widgets', skipped: 'SEO keyword research, backlink building, WOFF2 font micro-tweaks, image sprites' }
+      ];
+
+      return `
+        <div class="space-y-8 fade-in">
+          <!-- HERO BANNER -->
+          <section class="relative overflow-hidden rounded-3xl border border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#111827] p-6 sm:p-10">
+            <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
+            <div class="relative z-10 max-w-3xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 font-mono text-xs font-semibold mb-4">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                PRODUCTION AGENTIC ENGINEERING &amp; INTERVIEW OS
+              </div>
+              <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-4 leading-tight">
+                Build Millions-Scale <span class="text-emerald-500">Agentic AI Systems</span> &amp; Crack Senior Interviews.
+              </h1>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-[#94A3B8] leading-relaxed mb-6">
+                An opinionated, zero-fluff 90-day execution blueprint synthesized from Backend, PostgreSQL, API Security, Performance, and AI Engineering tracks. Master async concurrency, durable state machines, hybrid retrieval, and automated CI/CD evaluations.
+              </p>
+              <div class="flex flex-wrap gap-3">
+                <a href="#/roadmap" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-colors shadow-lg shadow-emerald-500/20">
+                  Launch 90-Day Roadmap &rarr;
+                </a>
+                <a href="#/architecture" class="px-5 py-3 rounded-xl bg-slate-100 dark:bg-[#1E293B] hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold text-sm transition-colors">
+                  Explore 10M-User Architecture
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- LIVE PROGRESS DASHBOARD -->
+          <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Overall Progress Card -->
+            <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] rounded-2xl p-6 flex flex-col justify-between">
+              <div>
+                <span class="font-mono text-xs text-slate-500 dark:text-[#94A3B8] uppercase tracking-wider">90-Day Execution Progress</span>
+                <div class="flex items-baseline gap-3 mt-2 mb-4">
+                  <span class="text-4xl font-extrabold font-mono text-emerald-500">${pct}%</span>
+                  <span class="text-sm text-slate-600 dark:text-[#94A3B8] font-mono">(${completedCount} of 90 days)</span>
+                </div>
+                <div class="w-full h-3 bg-slate-200 dark:bg-[#1E293B] rounded-full overflow-hidden mb-3">
+                  <div class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                </div>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-[#94A3B8]">
+                Every completed day persists automatically in your browser's local storage.
+              </p>
+            </div>
+
+            <!-- Continue Where You Left Off -->
+            <div class="bg-white dark:bg-[#111827] border border-emerald-500/40 rounded-2xl p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">Next Up &bull; Day ${String(nextDayObj.day).padStart(2, '0')}</span>
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-[#1E293B]">Phase ${nextDayObj.phase}</span>
+                </div>
+                <h2 class="text-lg font-bold mb-1.5">${escapeHtml(nextDayObj.title)}</h2>
+                <p class="text-xs text-slate-600 dark:text-[#94A3B8] line-clamp-2 mb-4">${escapeHtml(nextDayObj.deliverable)}</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" onclick="toggleDayComplete(${nextDayObj.day})" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition-colors">
+                  ${appState.completedDays.includes(nextDayObj.day) ? 'Completed!' : `Mark Day ${nextDayObj.day} Done`}
+                </button>
+                <a href="#/roadmap" class="text-xs font-mono font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-400">
+                  View Details &rarr;
+                </a>
+              </div>
+            </div>
+
+            <!-- Interview Readiness Score -->
+            <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] rounded-2xl p-6 flex flex-col justify-between">
+              <div>
+                <span class="font-mono text-xs text-slate-500 dark:text-[#94A3B8] uppercase tracking-wider">Interview Readiness Index</span>
+                <div class="flex items-baseline gap-3 mt-2 mb-3">
+                  <span class="text-4xl font-extrabold font-mono text-sky-500 dark:text-emerald-400">${readiness}/100</span>
+                  <span class="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500">
+                    ${readiness >= 80 ? 'OFFER READY' : readiness >= 45 ? 'BUILDING SIGNAL' : 'FOUNDATION STAGE'}
+                  </span>
+                </div>
+                <p class="text-xs text-slate-600 dark:text-[#94A3B8] leading-relaxed">
+                  Composite score combining Roadmap Days (55%), Production Hardening Checklists (20%), and Senior Interview Drill Mastery (25%).
+                </p>
+              </div>
+              <a href="#/interview" class="mt-4 inline-block text-xs font-mono font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+                Practice 16 Senior Interview Drills &rarr;
+              </a>
+            </div>
+          </section>
+
+          <!-- PHASE 1-4 BREAKDOWN CARDS -->
+          <section>
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-xl font-bold tracking-tight">4-Phase Engineering Curriculum</h2>
+              <span class="font-mono text-xs text-slate-500 dark:text-[#94A3B8]">90 Explicit Daily Builds</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              ${phaseCardsHtml}
+            </div>
+          </section>
+
+          <!-- SIGNAL VS NOISE FILTER -->
+          <section class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] rounded-2xl overflow-hidden">
+            <div class="p-6 border-b border-slate-200 dark:border-[#1E293B]">
+              <h2 class="text-xl font-bold tracking-tight mb-1">Signal vs. Noise Roadmap Filter</h2>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-[#94A3B8]">
+                How we distilled 7 sprawling developer roadmaps into high-leverage skills required to build reliable millions-scale AI systems.
+              </p>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 dark:border-[#1E293B] bg-slate-50 dark:bg-[#090D16]/60 font-mono text-xs uppercase text-slate-500 dark:text-[#94A3B8]">
+                    <th class="py-3.5 px-6">Domain</th>
+                    <th class="py-3.5 px-6 text-emerald-600 dark:text-emerald-400">Strictly Kept (High Signal)</th>
+                    <th class="py-3.5 px-6 text-rose-500">Deliberately Skipped (Noise)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-[#1E293B] text-xs sm:text-sm">
+                  ${signalRows.map(r => `
+                    <tr class="hover:bg-slate-50/70 dark:hover:bg-[#1E293B]/30 transition-colors">
+                      <td class="py-4 px-6 font-bold whitespace-nowrap">${r.domain}</td>
+                      <td class="py-4 px-6 text-slate-700 dark:text-slate-200">${r.kept}</td>
+                      <td class="py-4 px-6 text-slate-500 dark:text-[#94A3B8] line-through decoration-rose-500/40">${r.skipped}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // --- PAGE 2: 90-DAY DAILY ROADMAP (#/roadmap) ---
+    function renderRoadmap() {
+      const { phase, status, search } = appState.roadmapFilter;
+      const q = search.trim().toLowerCase();
+
+      const filteredDays = ROADMAP_DAYS.filter(item => {
+        if (phase !== 'all' && String(item.phase) !== String(phase)) return false;
+        const isDone = appState.completedDays.includes(item.day);
+        if (status === 'completed' && !isDone) return false;
+        if (status === 'remaining' && isDone) return false;
+        if (q) {
+          const hay = `${item.day} ${item.title} ${item.objective} ${item.deliverable} ${item.tools} ${item.concepts.join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const phaseTabs = [
+        { id: 'all', label: 'All 90 Days' },
+        { id: '1', label: 'Phase 1: Backend (1–21)' },
+        { id: '2', label: 'Phase 2: Hybrid RAG (22–42)' },
+        { id: '3', label: 'Phase 3: Agents (43–66)' },
+        { id: '4', label: 'Phase 4: Evals & Prep (67–90)' }
+      ];
+
+      const cardsHtml = filteredDays.length === 0
+        ? `<div class="col-span-full bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] rounded-2xl p-12 text-center">
+             <p class="text-base font-bold mb-1">No matching days found</p>
+             <p class="text-xs text-slate-500 dark:text-[#94A3B8]">Try clearing your search filter or switching phase tabs.</p>
+           </div>`
+        : filteredDays.map(d => {
+            const isDone = appState.completedDays.includes(d.day);
+            const dayNumStr = String(d.day).padStart(2, '0');
+            return `
+              <article class="bg-white dark:bg-[#111827] border ${isDone ? 'border-emerald-500/50' : 'border-slate-200 dark:border-[#1E293B]'} rounded-2xl p-5 flex flex-col justify-between transition-all hover:border-emerald-500/40">
+                <div>
+                  <!-- Top Row: Day Badge, Phase Tag, Checkbox -->
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                      <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg ${isDone ? 'bg-emerald-500 text-slate-950' : 'bg-slate-100 dark:bg-[#1E293B] text-emerald-600 dark:text-emerald-400'}">
+                        DAY ${dayNumStr}
+                      </span>
+                      <span class="font-mono text-[11px] text-slate-500 dark:text-[#94A3B8]">Phase ${d.phase}</span>
+                    </div>
+                    <label class="inline-flex items-center gap-2 cursor-pointer select-none p-1">
+                      <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleDayComplete(${d.day})" class="w-4 h-4 rounded accent-emerald-500 cursor-pointer" />
+                      <span class="font-mono text-xs ${isDone ? 'text-emerald-500 font-semibold' : 'text-slate-500 dark:text-[#94A3B8]'}">
+                        ${isDone ? 'Done' : 'Mark'}
+                      </span>
+                    </label>
+                  </div>
+
+                  <!-- Title & Objective -->
+                  <h3 class="text-base font-bold mb-1.5 ${isDone ? 'line-through decoration-emerald-500/50 opacity-85' : ''}">${escapeHtml(d.title)}</h3>
+                  <p class="text-xs text-slate-600 dark:text-[#94A3B8] leading-relaxed mb-3">${escapeHtml(d.objective)}</p>
+
+                  <!-- Deliverable Box -->
+                  <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#090D16] border border-slate-200 dark:border-[#1E293B] mb-3">
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-bold block mb-1">Daily Build Deliverable</span>
+                    <p class="text-xs text-slate-800 dark:text-slate-200 leading-relaxed">${escapeHtml(d.deliverable)}</p>
+                  </div>
+                </div>
+
+                <!-- Expandable Detail Drawer -->
+                <details class="group border-t border-slate-200 dark:border-[#1E293B] pt-3 mt-1">
+                  <summary class="list-none cursor-pointer flex items-center justify-between text-xs font-mono font-semibold text-slate-600 dark:text-[#94A3B8] hover:text-emerald-500 transition-colors">
+                    <span>Concepts, Tools &amp; Interview Takeaway</span>
+                    <svg class="w-4 h-4 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                  </summary>
+                  <div class="pt-3 space-y-2.5 text-xs">
+                    <div>
+                      <span class="font-mono text-[11px] font-bold text-slate-500 dark:text-slate-400 block mb-1">Core Concepts:</span>
+                      <div class="flex flex-wrap gap-1.5">
+                        ${d.concepts.map(c => `<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-[#1E293B] text-slate-700 dark:text-slate-300 font-mono text-[11px]">${escapeHtml(c)}</span>`).join('')}
+                      </div>
+                    </div>
+                    <div>
+                      <span class="font-mono text-[11px] font-bold text-slate-500 dark:text-slate-400">Stack / Commands: </span>
+                      <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400">${escapeHtml(d.tools)}</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-slate-800 dark:text-slate-200">
+                      <strong class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400">Interview Signal: </strong>${escapeHtml(d.takeaway)}
+                    </div>
+                  </div>
+                </details>
+              </article>
+            `;
+          }).join('');
+
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">90-Day Daily Execution Roadmap</h1>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-[#94A3B8] mt-1">
+                All 90 individual days explicitly specified with concrete deliverables, production tooling, and interview takeaways.
+              </p>
+            </div>
+            <div class="font-mono text-xs px-3.5 py-2 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]">
+              Showing <strong class="text-emerald-500">${filteredDays.length}</strong> of 90 days &bull; <strong class="text-emerald-500">${appState.completedDays.length}</strong> Completed
+            </div>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] rounded-2xl p-4 space-y-4">
+            <!-- Phase Tabs -->
+            <div class="flex flex-wrap gap-2">
+              ${phaseTabs.map(t => {
+                const active = String(phase) === t.id;
+                return `<button type="button" onclick="setRoadmapPhase('${t.id}')" class="px-3.5 py-2 rounded-xl text-xs font-mono font-semibold transition-colors ${active ? 'bg-emerald-500 text-slate-950' : 'bg-slate-100 dark:bg-[#090D16] text-slate-700 dark:text-slate-300 hover:border-emerald-500/40 border border-transparent'}">${t.label}</button>`;
+              }).join('')}
+            </div>
+
+            <!-- Search + Status Filter -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="sm:col-span-2 relative">
+                <input
+                  id="roadmap-search-input"
+                  type="text"
+                  value="${escapeHtml(search)}"
+                  oninput="setRoadmapSearch(this.value)"
+                  placeholder="Search by day, tool, or topic (e.g. PgBouncer, HNSW, MCP, HITL, evals)..."
+                  class="w-full px-4 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-[#090D16] border border-slate-200 dark:border-[#1E293B] focus:outline-none focus:border-emerald-500"
+                />
+              </div>
+              <div class="flex rounded-xl overflow-hidden border border-slate-200 dark:border-[#1E293B] bg-slate-50 dark:bg-[#090D16] p-1">
+                ${['all', 'remaining', 'completed'].map(st => {
+                  const active = status === st;
+                  const label = st === 'all' ? 'All' : st === 'remaining' ? 'Remaining' : 'Done';
+                  return `<button type="button" onclick="setRoadmapStatus('${st}')" class="flex-1 py-1.5 rounded-lg text-xs font-mono font-semibold capitalize transition-colors ${active ? 'bg-emerald-500 text-slate-950' : 'text-slate-600 dark:text-slate-400'}">${label}</button>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- 90-Day Cards Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${cardsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- PAGE 3: MILLIONS-SCALE ARCHITECTURE (#/architecture) ---
+    function renderArchitecture() {
+      const tier = SCALE_TIERS[appState.scaleTier] || SCALE_TIERS['10m'];
+      const nodeKeys = ['edge', 'gateway', 'router', 'retrieval', 'workers', 'observability'];
+      const selectedKey = nodeKeys.includes(appState.selectedArchNode) ? appState.selectedArchNode : 'gateway';
+      const activeNode = tier.nodes[selectedKey];
+
+      const checklistsHtml = PRODUCTION_CHECKLISTS.map(group => {
+        const doneCount = group.items.filter(i => appState.checkedChecklist.includes(i.id)).length;
+        return `
+          <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">${group.badge}</span>
+                <span class="font-mono text-xs font-semibold text-slate-500 dark:text-[#94A3B8]">${doneCount}/${group.items.length}</span>
+              </div>
+              <h3 class="font-bold text-base mb-4">${group.title}</h3>
+              <ul class="space-y-3">
+                ${group.items.map(item => {
+                  const checked = appState.checkedChecklist.includes(item.id);
+                  return `
+                    <li>
+                      <label class="flex items-start gap-3 cursor-pointer select-none group">
+                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}')" class="mt-0.5 w-4 h-4 rounded accent-emerald-500 cursor-pointer shrink-0" />
+                        <span class="text-xs leading-relaxed ${checked ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-700 dark:text-slate-300 group-hover:text-emerald-500 transition-colors'}">${escapeHtml(item.text)}</span>
+                      </label>
+                    </li>
+                  `;
+                }).join('')}
+              </ul>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="space-y-8 fade-in">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Millions-Scale Agentic Architecture</h1>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-[#94A3B8] mt-1">
+              Simulate how each infrastructure tier evolves from 1K MVP users to 10M+ hyperscale traffic, and audit your production readiness.
+            </p>
+          </div>
+
+          <!-- INTERACTIVE SCALE SIMULATOR -->
+          <section class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] rounded-2xl p-6 space-y-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 dark:border-[#1E293B] pb-5">
+              <div>
+                <span class="font-mono text-xs text-emerald-600 dark:text-emerald-400 font-bold uppercase">Interactive Scale Topology Simulator</span>
+                <h2 class="text-lg font-bold mt-0.5">${tier.label}</h2>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${[
+                  { id: '1k', label: '1K Users (MVP)' },
+                  { id: '100k', label: '100K Users (Growth)' },
+                  { id: '10m', label: '10M+ Users (Hyperscale)' }
+                ].map(t => {
+                  const active = appState.scaleTier === t.id;
+                  return `<button type="button" onclick="setScaleTier('${t.id}')" class="px-4 py-2.5 rounded-xl text-xs font-mono font-bold transition-colors ${active ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20' : 'bg-slate-100 dark:bg-[#090D16] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1E293B]'}">${t.label}</button>`;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Telemetry Banner -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-slate-50 dark:bg-[#090D16] border border-slate-200 dark:border-[#1E293B]">
+              <div>
+                <span class="font-mono text-[11px] text-slate-500 dark:text-[#94A3B8] block">Traffic Profile</span>
+                <span class="font-mono text-xs sm:text-sm font-bold text-emerald-600 dark:text-emerald-400">${tier.qps}</span>
+              </div>
+              <div>
+                <span class="font-mono text-[11px] text-slate-500 dark:text-[#94A3B8] block">Est. Infra Baseline</span>
+                <span class="font-mono text-xs sm:text-sm font-bold">${tier.infraCost}</span>
+              </div>
+              <div>
+                <span class="font-mono text-[11px] text-slate-500 dark:text-[#94A3B8] block">Architectural Focus</span>
+                <span class="text-xs text-slate-700 dark:text-slate-300">${tier.summary}</span>
+              </div>
+            </div>
+
+            <!-- Interactive Architecture Pipeline Nodes -->
+            <div>
+              <p class="font-mono text-xs text-slate-500 dark:text-[#94A3B8] mb-3">Click any architectural tier below to inspect bottlenecks &amp; engineering solutions:</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                ${nodeKeys.map((key, idx) => {
+                  const node = tier.nodes[key];
+                  const isSelected = selectedKey === key;
+                  return `
+                    <button type="button" onclick="selectArchNode('${key}')" class="text-left p-4 rounded-xl border transition-all ${isSelected ? 'bg-emerald-500/10 border-emerald-500 ring-1 ring-emerald-500' : 'bg-slate-50 dark:bg-[#090D16] border-slate-200 dark:border-[#1E293B] hover:border-emerald-500/50'}">
+                      <div class="flex items-center justify-between mb-1.5">
+                        <span class="font-mono text-[11px] font-bold text-emerald-600 dark:text-emerald-400">TIER 0${idx + 1}</span>
+                        ${isSelected ? '<span class="w-2 h-2 rounded-full bg-emerald-500"></span>' : ''}
+                      </div>
+                      <div class="font-bold text-sm mb-1">${node.title}</div>
+                      <div class="font-mono text-[11px] text-slate-500 dark:text-[#94A3B8]">${node.spec}</div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Selected Node Deep-Dive Inspector -->
+            <div class="rounded-2xl border border-emerald-500/40 bg-slate-50 dark:bg-[#090D16] p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <h3 class="text-base sm:text-lg font-bold">${activeNode.title} &mdash; <span class="text-emerald-500 font-mono text-sm">${activeNode.spec}</span></h3>
+                <span class="font-mono text-xs px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-500 font-semibold">${appState.scaleTier.toUpperCase()} TIER</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-xl bg-rose-500/5 border border-rose-500/20">
+                  <span class="font-mono text-xs font-bold text-rose-500 uppercase block mb-1">Primary Bottleneck &amp; Failure Mode</span>
+                  <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${activeNode.bottleneck}</p>
+                </div>
+                <div class="p-4 rounded-xl bg-emerald-500/5 border border-emerald-500/20">
+                  <span class="font-mono text-xs font-bold text-emerald-500 uppercase block mb-1">Production Engineering Solution</span>
+                  <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${activeNode.solution}</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3 INTERACTIVE PRODUCTION CHECKLISTS -->
+          <section>
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-xl font-bold tracking-tight">Production Hardening Checklists</h2>
+              <span class="font-mono text-xs text-emerald-500 font-semibold">${appState.checkedChecklist.length} / 18 Verified</span>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              ${checklistsHtml}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // --- PAGE 4: CAPSTONE LAB (#/capstone) ---
+    function renderCapstone() {
+      const selected = CAPSTONES.find(c => c.id === appState.selectedCapstone) || CAPSTONES[0];
+      const { frequency, costOfError, messiness } = appState.validatorScores;
+      const totalScore = Number(frequency) + Number(costOfError) + Number(messiness);
+
+      let verdict = { label: 'HIGH-SIGNAL SENIOR CAPSTONE', color: 'text-emerald-500', bg: 'bg-emerald-500/10 border-emerald-500/30', advice: 'Strong real-world pain, high stakes, and messy inputs. This forces genuine retrieval, validation, and eval engineering.' };
+      if (totalScore < 15) {
+        verdict = { label: 'TOY / TUTORIAL RISK', color: 'text-rose-500', bg: 'bg-rose-500/10 border-rose-500/30', advice: 'Low frequency or low error consequence. Interviewers will view this as a wrapper demo—find a messier, higher-stakes workflow.' };
+      } else if (totalScore < 22) {
+        verdict = { label: 'MODERATE SIGNAL — TIGHTEN CONSTRAINTS', color: 'text-amber-500', bg: 'bg-amber-500/10 border-amber-500/30', advice: 'Good starting point, but add strict accuracy SLAs, multi-format noisy inputs, or human approval gates to raise engineering depth.' };
+      }
+
+      const fullTreeSnippet = `flagship-agentic-system/
+├── app/
+│   ├── api/            # FastAPI SSE streaming & JWT auth
+│   ├── agent/          # LangGraph state machine & HITL gates
+│   ├── retrieval/      # Hybrid BM25 + pgvector + Reranker
+│   └── tools/          # Strict Pydantic & MCP tool contracts
+├── evals/              # 60+ golden JSONL cases + CI judge
+├── tests/              # Async idempotency & chaos tests
+├── observability/      # OpenTelemetry & cost FinOps views
+├── ARCHITECTURE.md     # Sequence diagrams & trade-off RFC
+└── docker-compose.yml  # API, Worker, Postgres+pgvector, Redis`;
+
+      return `
+        <div class="space-y-8 fade-in">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Flagship Capstone Lab</h1>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-[#94A3B8] mt-1">
+              Select a high-signal capstone archetype, validate any problem idea with the 3-Question Senior Filter, and scaffold your 4 non-negotiable repo artifacts.
+            </p>
+          </div>
+
+          <!-- 1. CAPSTONE ARCHETYPE SELECTOR -->
+          <section class="space-y-4">
+            <h2 class="text-lg font-bold">1. Choose Your High-Signal Capstone Archetype</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${CAPSTONES.map(c => {
+                const active = c.id === selected.id;
+                return `
+                  <button type="button" onclick="selectCapstone('${c.id}')" class="text-left p-5 rounded-2xl border transition-all ${active ? 'bg-emerald-500/10 border-emerald-500 ring-1 ring-emerald-500' : 'bg-white dark:bg-[#111827] border-slate-200 dark:border-[#1E293B] hover:border-emerald-500/40'}">
+                    <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 inline-block mb-2">${c.tag}</span>
+                    <div class="font-bold text-sm leading-snug">${c.name}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Selected Capstone Blueprint Card -->
+            <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] rounded-2xl p-6 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 dark:border-[#1E293B] pb-4">
+                <div>
+                  <h3 class="text-xl font-bold">${selected.name}</h3>
+                  <span class="font-mono text-xs text-emerald-500">${selected.killerMetric}</span>
+                </div>
+                <span class="font-mono text-xs px-3 py-1 rounded-lg bg-emerald-500 text-slate-950 font-bold self-start">ACTIVE CAPSTONE</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#090D16] border border-slate-200 dark:border-[#1E293B]">
+                  <span class="font-mono text-xs font-bold text-slate-500 dark:text-slate-400 block mb-1">Real-World Bottleneck</span>
+                  <p class="leading-relaxed">${selected.problem}</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#090D16] border border-slate-200 dark:border-[#1E293B]">
+                  <span class="font-mono text-xs font-bold text-emerald-500 block mb-1">Production Data &amp; State Flow</span>
+                  <p class="leading-relaxed font-mono text-xs">${selected.architecture}</p>
+                </div>
+                <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+                  <span class="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400 block mb-1">Why Senior Interviewers Love It</span>
+                  <p class="leading-relaxed">${selected.interviewHook}</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. 3-QUESTION PROBLEM VALIDATOR -->
+          <section class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] rounded-2xl p-6">
+            <div class="mb-5">
+              <h2 class="text-lg font-bold">2. The 3-Question Senior Problem Validator</h2>
+              <p class="text-xs text-slate-600 dark:text-[#94A3B8]">Score any project idea you uncover from peer/mentor interviews before writing code.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+              <div class="lg:col-span-2 space-y-5">
+                <div>
+                  <div class="flex justify-between text-xs font-mono mb-1.5">
+                    <span class="font-bold">1. Weekly Frequency (Does this pain happen at least weekly?)</span>
+                    <span class="text-emerald-500 font-bold">${frequency}/10</span>
+                  </div>
+                  <input type="range" min="1" max="10" value="${frequency}" oninput="updateValidator('frequency', this.value)" class="w-full accent-emerald-500 cursor-pointer" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-mono mb-1.5">
+                    <span class="font-bold">2. Cost of Error (Does a wrong output cause real financial/trust damage?)</span>
+                    <span class="text-emerald-500 font-bold">${costOfError}/10</span>
+                  </div>
+                  <input type="range" min="1" max="10" value="${costOfError}" oninput="updateValidator('costOfError', this.value)" class="w-full accent-emerald-500 cursor-pointer" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-mono mb-1.5">
+                    <span class="font-bold">3. Input Messiness (Are inputs noisy PDFs, tables, scans, or multi-source?)</span>
+                    <span class="text-emerald-500 font-bold">${messiness}/10</span>
+                  </div>
+                  <input type="range" min="1" max="10" value="${messiness}" oninput="updateValidator('messiness', this.value)" class="w-full accent-emerald-500 cursor-pointer" />
+                </div>
+              </div>
+
+              <div class="p-5 rounded-2xl border ${verdict.bg}">
+                <div class="font-mono text-xs text-slate-500 dark:text-[#94A3B8]">Signal Score</div>
+                <div class="text-3xl font-extrabold font-mono my-1 ${verdict.color}">${totalScore} / 30</div>
+                <div class="font-mono text-xs font-bold mb-2 ${verdict.color}">${verdict.label}</div>
+                <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">${verdict.advice}</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. 4 NON-NEGOTIABLE REPO ARTIFACTS -->
+          <section class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 class="text-lg font-bold">3. The 4 Non-Negotiable Production Repo Artifacts</h2>
+                <p class="text-xs text-slate-600 dark:text-[#94A3B8]">Ship these four directories/files in your capstone repository to prove senior engineering rigor.</p>
+              </div>
+              <button type="button" onclick="copyRepoStructure()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono text-xs font-bold transition-colors self-start">
+                Copy Full Repo Tree
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              ${REPO_ARTIFACTS.map(art => {
+                const checked = appState.capstoneArtifacts.includes(art.id);
+                return `
+                  <div class="bg-white dark:bg-[#111827] border ${checked ? 'border-emerald-500/40' : 'border-slate-200 dark:border-[#1E293B]'} rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between mb-2">
+                        <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                          <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCapstoneArtifact('${art.id}')" class="w-4 h-4 rounded accent-emerald-500" />
+                          <span class="font-mono text-sm font-bold text-emerald-600 dark:text-emerald-400">${art.path}</span>
+                        </label>
+                        <button type="button" onclick="copySnippet('${art.id}')" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-100 dark:bg-[#1E293B] hover:text-emerald-400 transition-colors">
+                          Copy
+                        </button>
+                      </div>
+                      <h3 class="font-bold text-sm mb-1">${art.title}</h3>
+                      <p class="text-xs text-slate-600 dark:text-[#94A3B8] mb-3">${art.desc}</p>
+                    </div>
+                    <pre class="p-3 rounded-xl bg-slate-900 text-emerald-300 font-mono text-[11px] overflow-x-auto leading-relaxed">${escapeHtml(art.snippet)}</pre>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="bg-slate-900 border border-[#1E293B] rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono text-xs font-bold text-emerald-400">COMPLETE CAPSTONE DIRECTORY BLUEPRINT</span>
+                <button type="button" onclick="copyRepoStructure()" class="font-mono text-xs text-slate-400 hover:text-emerald-400">Copy Tree</button>
+              </div>
+              <pre id="full-repo-tree" class="font-mono text-xs text-slate-200 overflow-x-auto leading-relaxed">${escapeHtml(fullTreeSnippet)}</pre>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // --- PAGE 5: INTERVIEW & SYSTEM DESIGN PREP (#/interview) ---
+    function renderInterview() {
+      const categories = [
+        'all',
+        'Agentic State & Reliability',
+        'Hybrid RAG & Evals',
+        'Backend Concurrency & Postgres',
+        'Millions-Scale System Design'
+      ];
+
+      const filtered = INTERVIEW_QUESTIONS.filter(q =>
+        appState.interviewCategory === 'all' || q.category === appState.interviewCategory
+      );
+
+      const masteredCount = Object.values(appState.flashcardConfidence).filter(v => v === 'mastered').length;
+      const gotItCount = Object.values(appState.flashcardConfidence).filter(v => v === 'got_it').length;
+
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Senior Interview &amp; System Design Drill Bank</h1>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-[#94A3B8] mt-1">
+                16 high-signal technical questions covering fault-tolerant state machines, hybrid RAG, async Postgres scale, and architectural trade-offs.
+              </p>
+            </div>
+            <div class="flex items-center gap-3 font-mono text-xs bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] px-4 py-2.5 rounded-xl">
+              <span class="text-emerald-500 font-bold">${masteredCount} Mastered</span>
+              <span class="text-slate-400">&bull;</span>
+              <span class="text-sky-500 font-bold">${gotItCount} Got It</span>
+              <span class="text-slate-400">&bull;</span>
+              <span>${INTERVIEW_QUESTIONS.length} Total</span>
+            </div>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="flex flex-wrap gap-2">
+            ${categories.map(cat => {
+              const active = appState.interviewCategory === cat;
+              const label = cat === 'all' ? `All Questions (${INTERVIEW_QUESTIONS.length})` : cat;
+              return `<button type="button" onclick="setInterviewCategory('${cat}')" class="px-3.5 py-2 rounded-xl text-xs font-mono font-semibold transition-colors ${active ? 'bg-emerald-500 text-slate-950' : 'bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] text-slate-700 dark:text-slate-300 hover:border-emerald-500/40'}">${label}</button>`;
+            }).join('')}
+          </div>
+
+          <!-- Questions List -->
+          <div class="space-y-4">
+            ${filtered.map((q, idx) => {
+              const rating = appState.flashcardConfidence[q.id] || '';
+              return `
+                <article class="bg-white dark:bg-[#111827] border ${rating === 'mastered' ? 'border-emerald-500/50' : 'border-slate-200 dark:border-[#1E293B]'} rounded-2xl p-5 sm:p-6">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                      <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-slate-100 dark:bg-[#1E293B] text-emerald-600 dark:text-emerald-400">Q${String(idx + 1).padStart(2, '0')}</span>
+                      <span class="font-mono text-xs text-slate-500 dark:text-[#94A3B8]">${q.category}</span>
+                      <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-500 font-semibold">${q.difficulty}</span>
+                    </div>
+                    ${rating ? `<span class="font-mono text-[11px] font-bold uppercase px-2.5 py-0.5 rounded ${rating === 'mastered' ? 'bg-emerald-500/15 text-emerald-500' : rating === 'got_it' ? 'bg-sky-500/15 text-sky-400' : 'bg-rose-500/15 text-rose-400'}">${rating.replace('_', ' ')}</span>` : ''}
+                  </div>
+
+                  <h3 class="text-base sm:text-lg font-bold mb-4 leading-snug">${escapeHtml(q.question)}</h3>
+
+                  <details class="group">
+                    <summary class="list-none cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 dark:bg-[#090D16] border border-slate-200 dark:border-[#1E293B] hover:border-emerald-500 text-xs font-mono font-semibold transition-colors">
+                      <span>Reveal Crisp Model Answer &amp; Trade-Offs</span>
+                      <svg class="w-4 h-4 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </summary>
+
+                    <div class="mt-4 pt-4 border-t border-slate-200 dark:border-[#1E293B] space-y-4">
+                      <div>
+                        <span class="font-mono text-xs font-bold text-emerald-500 uppercase block mb-1">Senior Model Answer</span>
+                        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${escapeHtml(q.answer)}</p>
+                      </div>
+                      <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#090D16] border border-slate-200 dark:border-[#1E293B]">
+                        <span class="font-mono text-xs font-bold text-amber-500 uppercase block mb-1">Architectural Trade-Off Note</span>
+                        <p class="text-xs text-slate-600 dark:text-[#94A3B8] leading-relaxed">${escapeHtml(q.tradeoff)}</p>
+                      </div>
+
+                      <!-- Confidence Rating Buttons -->
+                      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                        <span class="font-mono text-xs text-slate-500 dark:text-[#94A3B8]">Rate your recall confidence:</span>
+                        <div class="flex flex-wrap gap-2">
+                          <button type="button" onclick="rateQuestion('${q.id}', 'review')" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-colors ${rating === 'review' ? 'bg-rose-500 text-white border-rose-500' : 'border-rose-500/30 text-rose-500 hover:bg-rose-500/10'}">
+                            Review Again
+                          </button>
+                          <button type="button" onclick="rateQuestion('${q.id}', 'got_it')" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-colors ${rating === 'got_it' ? 'bg-sky-500 text-slate-950 border-sky-500' : 'border-sky-500/30 text-sky-500 hover:bg-sky-500/10'}">
+                            Got It
+                          </button>
+                          <button type="button" onclick="rateQuestion('${q.id}', 'mastered')" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-colors ${rating === 'mastered' ? 'bg-emerald-500 text-slate-950 border-emerald-500' : 'border-emerald-500/30 text-emerald-500 hover:bg-emerald-500/10'}">
+                            Mastered
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </details>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. INTERACTIVE EVENT HANDLERS
+    // =========================================================================
+    window.toggleDayComplete = function (dayNum) {
+      const idx = appState.completedDays.indexOf(dayNum);
+      if (idx >= 0) {
+        appState.completedDays.splice(idx, 1);
+        showToast(`Day ${dayNum} marked remaining`, 'warn');
+      } else {
+        appState.completedDays.push(dayNum);
+        appState.completedDays.sort((a, b) => a - b);
+        showToast(`Day ${dayNum} completed! (${appState.completedDays.length}/90)`);
+      }
+      saveState();
+      renderCurrentRoute();
+    };
+
+    window.navigateToPhase = function (phaseId) {
+      appState.roadmapFilter.phase = String(phaseId);
+      saveState();
+      window.location.hash = '#/roadmap';
+    };
+
+    window.setRoadmapPhase = function (phaseId) {
+      appState.roadmapFilter.phase = phaseId;
+      saveState();
+      renderCurrentRoute();
+    };
+
+    window.setRoadmapStatus = function (status) {
+      appState.roadmapFilter.status = status;
+      saveState();
+      renderCurrentRoute();
+    };
+
+    window.setRoadmapSearch = function (val) {
+      appState.roadmapFilter.search = val;
+      saveState();
+      const activeEl = document.activeElement;
+      const cursorPos = activeEl ? activeEl.selectionStart : val.length;
+      renderCurrentRoute();
+      const newInput = document.getElementById('roadmap-search-input');
+      if (newInput) {
+        newInput.focus();
+        newInput.setSelectionRange(cursorPos, cursorPos);
+      }
+    };
+
+    window.setScaleTier = function (tierId) {
+      appState.scaleTier = tierId;
+      saveState();
+      renderCurrentRoute();
+    };
+
+    window.selectArchNode = function (nodeKey) {
+      appState.selectedArchNode = nodeKey;
+      saveState();
+      renderCurrentRoute();
+    };
+
+    window.toggleChecklistItem = function (itemId) {
+      const idx = appState.checkedChecklist.indexOf(itemId);
+      if (idx >= 0) {
+        appState.checkedChecklist.splice(idx, 1);
+      } else {
+        appState.checkedChecklist.push(itemId);
+        showToast('Checklist item verified');
+      }
+      saveState();
+      renderCurrentRoute();
+    };
+
+    window.selectCapstone = function (capstoneId) {
+      appState.selectedCapstone = capstoneId;
+      saveState();
+      renderCurrentRoute();
+    };
+
+    window.updateValidator = function (field, value) {
+      appState.validatorScores[field] = Number(value);
+      saveState();
+      renderCurrentRoute();
+    };
+
+    window.toggleCapstoneArtifact = function (artId) {
+      const idx = appState.capstoneArtifacts.indexOf(artId);
+      if (idx >= 0) {
+        appState.capstoneArtifacts.splice(idx, 1);
+      } else {
+        appState.capstoneArtifacts.push(artId);
+      }
+      saveState();
+      renderCurrentRoute();
+    };
+
+    window.copySnippet = function (artId) {
+      const found = REPO_ARTIFACTS.find(a => a.id === artId);
+      if (found) copyToClipboard(found.snippet, `Copied ${found.path} layout`);
+    };
+
+    window.copyRepoStructure = function () {
+      const pre = document.getElementById('full-repo-tree');
+      if (pre) copyToClipboard(pre.textContent, 'Copied full capstone directory tree');
+    };
+
+    window.setInterviewCategory = function (cat) {
+      appState.interviewCategory = cat;
+      saveState();
+      renderCurrentRoute();
+    };
+
+    window.rateQuestion = function (qId, rating) {
+      appState.flashcardConfidence[qId] = rating;
+      saveState();
+      showToast(`Saved rating: ${rating.replace('_', ' ').toUpperCase()}`);
+      renderCurrentRoute();
+    };
+
+    // =========================================================================
+    // 9. HASH ROUTER & NAVIGATION SYNC
+    // =========================================================================
+    const ROUTES = {
+      '/overview': renderOverview,
+      '/roadmap': renderRoadmap,
+      '/architecture': renderArchitecture,
+      '/capstone': renderCapstone,
+      '/interview': renderInterview
+    };
+
+    function getCurrentRoute() {
+      const hash = window.location.hash.replace(/^#/, '');
+      if (!hash || !ROUTES[hash]) return '/overview';
+      return hash;
+    }
+
+    function updateActiveNavLinks(route) {
+      document.querySelectorAll('.nav-link').forEach(link => {
+        const isMatch = link.getAttribute('data-route') === route;
+        link.className = isMatch
+          ? 'nav-link px-3.5 py-2 rounded-lg text-sm font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 transition-colors'
+          : 'nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-[#94A3B8] hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#111827] transition-colors';
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        const isMatch = link.getAttribute('data-route') === route;
+        link.className = isMatch
+          ? 'mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-bold bg-emerald-500/15 text-emerald-500'
+          : 'mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300';
+      });
+    }
+
+    function renderCurrentRoute() {
+      const route = getCurrentRoute();
+      if (window.location.hash !== `#${route}`) {
+        history.replaceState(null, '', `#${route}`);
+      }
+      updateActiveNavLinks(route);
+      const root = document.getElementById('app-root');
+      root.innerHTML = ROUTES[route]();
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION & GLOBAL LISTENERS
+    // =========================================================================
+    window.addEventListener('hashchange', () => {
+      document.getElementById('mobile-nav').classList.add('hidden');
+      renderCurrentRoute();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme(appState.theme);
+      updateHeaderStats();
+      renderCurrentRoute();
+
+      // Theme toggle button
+      document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+
+      // Mobile menu toggle
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        document.getElementById('mobile-nav').classList.toggle('hidden');
+      });
+
+      // Export Progress (JSON)
+      document.getElementById('export-progress-btn').addEventListener('click', () => {
+        const payload = {
+          exportedAt: new Date().toISOString(),
+          readinessScore: computeReadinessScore(),
+          completedDaysCount: appState.completedDays.length,
+          ...appState
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `agentic-ai-roadmap-progress-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Exported progress JSON file');
+      });
+
+      // Reset Progress Modal
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('reset-progress-btn').addEventListener('click', () => {
+        document.getElementById('modal-title').textContent = 'Reset All Roadmap Progress?';
+        document.getElementById('modal-body').textContent = 'This will clear all completed days, checklist items, capstone scores, and interview flashcard confidence ratings from localStorage.';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+
+      document.getElementById('modal-cancel').addEventListener('click', () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+
+      document.getElementById('modal-confirm').addEventListener('click', () => {
+        const currentTheme = appState.theme;
+        appState = { ...defaultState, theme: currentTheme };
+        saveState();
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        renderCurrentRoute();
+        showToast('All progress reset to Day 0', 'warn');
+      });
+    });
+  </script>
+</body>
+</html>
